@@ -18,7 +18,7 @@
     label="Framerate"
     bind:value={framerate}
     min={minFramerate}
-    max={200}
+    max={60}
     step={1}
   />
 
