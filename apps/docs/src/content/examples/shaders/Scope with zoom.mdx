@@ -47,7 +47,7 @@ let scope: Group
 
 useTask(() => {
   if (!scope || !$scoping) return
-  const cam = camera.current
+  const cam = camera.current as PerspectiveCamera
 
   scope.visible = false
   cam.fov = zoomedFov.current

@@ -225,7 +225,7 @@ effects using the library
 
   const setupEffectComposer = (camera) => {
     composer.removeAllPasses()
-    composer.addPass(new RenderPass(scene, camera))
+    composer.addPass(new RenderPass(scene.current, camera))
     composer.addPass(
       new EffectPass(
         camera,
