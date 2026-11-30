@@ -46,7 +46,7 @@
     "@theatre/studio": ">=0.6",
     "@threlte/core": ">=9.0.0",
     "@threlte/extras": ">=10.0.0",
-    "svelte": ">=4",
+    "svelte": ">=5",
     "three": ">=0.160"
   },
   "type": "module",

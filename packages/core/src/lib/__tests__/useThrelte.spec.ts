@@ -62,6 +62,19 @@ describe('useThrelte', () => {
     expect(scene.getObjectByProperty('type', 'Group')).toBeDefined()
   })
 
+  it('invalidates the frame when the scene changes', async () => {
+    // Nothing is attached to the scene, so only the scene change itself can invalidate
+    const { context, advance } = render(T.Group, { props: { attach: false } })
+    // Let the initial size measurement settle, then consume its frame
+    await tick()
+    advance()
+    expect(context.shouldRender()).toBe(false)
+
+    context.scene.set(new Scene())
+    await tick()
+    expect(context.shouldRender()).toBe(true)
+  })
+
   it('allows switching renderMode', () => {
     const { context } = render(T.Group)
     expect(context.renderMode.current).toBe('on-demand')
