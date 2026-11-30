@@ -20,6 +20,10 @@ export { useFollow } from './hooks/useFollow.svelte.js'
 export { useMask } from './hooks/useMask.js'
 export { useViewport } from './hooks/useViewport.svelte.js'
 export { useTrailTexture } from './hooks/useTrailTexture.svelte.js'
+export { useCameraControls } from './components/CameraControls/useCameraControls.js'
+export { useOrbitControls } from './components/controls/OrbitControls/useOrbitControls.js'
+export { useTrackballControls } from './components/controls/TrackballControls/useTrackballControls.js'
+export { useTransformControls } from './components/controls/TransformControls/useTransformControls.js'
 export { meshBounds } from './utilities/meshBounds.js'
 
 // abstractions
@@ -35,7 +39,7 @@ export { default as HUD } from './components/HUD/HUD.svelte'
 export { default as Float } from './components/Float/Float.svelte'
 export { default as GLTF } from './components/GLTF/GLTF.svelte'
 export { default as Gizmo } from './components/Gizmo/Gizmo.svelte'
-export type { GizmoOptions } from 'three-viewport-gizmo'
+export type { GizmoOptions, GizmoAxisOptions } from './components/Gizmo/viewportGizmo/index.js'
 export { default as ContactShadows } from './components/ContactShadows/ContactShadows.svelte'
 export { default as CubeEnvironment } from './components/environment/CubeEnvironment/CubeEnvironment.svelte'
 export { default as Environment } from './components/environment/Environment/Environment.svelte'
@@ -135,7 +139,6 @@ export {
 // bvh
 export { bvh } from './bvh/bvh.svelte.js'
 export type { BVHOptions, BVHProps } from './bvh/types.js'
-import { SAH, CENTER, AVERAGE } from 'three-mesh-bvh'
-export const BVHSplitStrategy = { SAH, CENTER, AVERAGE }
+export { BVHSplitStrategy } from './bvh/splitStrategy.js'
 
 export type { ThrelteGltf } from './types/types.js'

@@ -1,15 +1,10 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import { untrack } from 'svelte'
   import { usePortalContext } from './usePortalContext.svelte.js'
   import { SvelteSet } from 'svelte/reactivity'
+  import type { PortalProps } from './types.js'
 
-  interface Props {
-    id?: string
-    object?: never
-    children?: Snippet
-  }
-
-  let { id = 'default', object, children }: Props = $props()
+  let { id = 'default', object, children }: PortalProps = $props()
 
   // @Todo Remove in Threlte 9
   $effect.pre(() => {
@@ -25,13 +20,16 @@
 
     const currentId = id
 
-    if (!portals.has(currentId)) {
-      portals.set(currentId, new SvelteSet())
-    }
+    return untrack(() => {
+      let contents = portals.get(currentId)
 
-    portals.get(currentId)?.add(children)
-    return () => {
-      portals.get(currentId)?.delete(children)
-    }
+      if (contents === undefined) {
+        contents = new SvelteSet()
+        portals.set(currentId, contents)
+      }
+
+      contents.add(children)
+      return () => contents.delete(children)
+    })
   })
 </script>

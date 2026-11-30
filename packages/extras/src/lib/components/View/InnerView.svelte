@@ -10,7 +10,7 @@
     useTask,
     useThrelte
   } from '@threlte/core'
-  import type { Snippet } from 'svelte'
+  import { untrack, type Snippet } from 'svelte'
   import { Scene, Vector4 } from 'three'
 
   let {
@@ -34,14 +34,20 @@
   })
 
   const parentContext = useThrelte()
+  const defaultScene = new Scene()
+  const currentScene = $derived(providedScene ?? defaultScene)
 
   createDOMContext(() => ({ dom, canvas: parentContext.canvas }))
   createCacheContext()
-  const { scene } = createSceneContext(providedScene)
-  createParentContext(scene)
-  createParentObject3DContext(scene)
+  const sceneContext = createSceneContext(untrack(() => currentScene))
+  createParentContext(() => currentScene)
+  createParentObject3DContext(() => currentScene)
   const { camera } = createCameraContext()
   createUserContext()
+
+  $effect(() => {
+    sceneContext.scene = currentScene
+  })
 
   const { renderer, renderStage, canvas } = useThrelte()
 
@@ -54,10 +60,14 @@
     () => {
       if (isOffscreen) return
 
-      const { left: trackLeft, bottom: trackBottom, width, height } = dom.getBoundingClientRect()
-      const { bottom: canvasBottom, left: canvasLeft } = canvas.getBoundingClientRect()
-      const bottom = canvasBottom - trackBottom
-      const left = trackLeft - canvasLeft
+      const track = dom.getBoundingClientRect()
+      const bounds = canvas.getBoundingClientRect()
+      const left = track.left - bounds.left
+      const y =
+        'isWebGPURenderer' in renderer && renderer.isWebGPURenderer
+          ? track.top - bounds.top
+          : bounds.bottom - track.bottom
+      const { width, height } = track
 
       // save original state
       renderer.getScissor(originalScissor)
@@ -65,12 +75,12 @@
       originalScissorTest = renderer.getScissorTest()
 
       // apply scissor
-      renderer.setViewport(left, bottom, width, height)
-      renderer.setScissor(left, bottom, width, height)
+      renderer.setViewport(left, y, width, height)
+      renderer.setScissor(left, y, width, height)
       renderer.setScissorTest(true)
 
       // render
-      renderer.render(scene, camera.current)
+      renderer.render(currentScene, camera.current)
 
       // reset state
       renderer.setViewport(originalViewport)

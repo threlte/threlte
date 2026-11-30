@@ -2,20 +2,10 @@
 category: '@threlte/extras'
 group: 'Staging'
 title: '<Portal>'
-sourcePath: 'packages/extras/src/lib/components/portals/Portal/Portal.svelte'
+sourcePath: 'packages/extras/src/lib/components/portals/Portal.svelte'
 type: 'component'
-componentSignature:
-  {
-    props:
-      [
-        {
-          name: 'id',
-          type: 'string',
-          default: '"default"',
-          description: 'The id of the portal to render into.'
-        }
-      ]
-  }
+webgl: true
+webgpu: true
 ---
 
 A component that renders its children as children of an object that can exist **anywhere in your Threlte application**.
@@ -31,7 +21,7 @@ You can use the prop `id` to render into a `<PortalTarget>`.
 Some objects such as the [`THREE.DirectionalLightHelper`](https://threejs.org/docs/index.html#api/en/helpers/DirectionalLightHelper)
 need to be added to the scene itself to be functional.
 
-In this case, the portal target is easily accessible, and passing the `scene` object to the `<T>` component's [attach](http://localhost:4321/docs/reference/core/t#attach) property can accomplish everything we need.
+In this case, the portal target is easily accessible, and passing the `scene` object to the `<T>` component's [attach](/docs/reference/core/t#attach) property can accomplish everything we need.
 
 <Example path="extras/portals/helper" />
 

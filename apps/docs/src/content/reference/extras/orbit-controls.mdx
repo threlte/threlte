@@ -4,11 +4,12 @@ group: 'Interaction'
 sourcePath: 'packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte'
 title: '<OrbitControls>'
 type: 'component'
+webgl: true
+webgpu: true
 componentSignature:
   {
     extends:
-      { type: 'OrbitControls', url: 'https://threejs.org/docs/#examples/controls/OrbitControls' },
-    props: [{ name: 'camera', type: 'THREE.Camera' }]
+      { type: 'OrbitControls', url: 'https://threejs.org/docs/#examples/controls/OrbitControls' }
   }
 ---
 
@@ -33,6 +34,10 @@ This example shows off just a few of the configurable properties of
 `<OrbitControls>`. To see all 30+ properties, consult the [Three.js
 docs](https://threejs.org/docs/#examples/en/controls/OrbitControls).
 
+Enable `autoRotate` and adjust `autoRotateSpeed` to change the automatic orbit
+speed. The `rotateSpeed` setting controls how fast the camera rotates when
+you drag.
+
 ## Usage
 
 ```svelte
@@ -52,3 +57,20 @@ docs](https://threejs.org/docs/#examples/en/controls/OrbitControls).
 `<OrbitControls>` is a light wrapper that will use its parent as the target
 camera (or the default camera if not a child of one) and the DOM element the
 renderer is rendering to as the DOM element to listen to pointer events.
+
+## `useOrbitControls`
+
+To access the underlying `OrbitControls` instance from another component —
+without a `bind:ref` — use the `useOrbitControls` hook. It returns a reactive
+accessor whose `current` is the instance registered by the nearest
+`<OrbitControls>` within the `<Canvas>`, or `undefined` until it has mounted.
+
+```svelte title="ResetButton.svelte"
+<script lang="ts">
+  import { useOrbitControls } from '@threlte/extras'
+
+  const controls = useOrbitControls()
+</script>
+
+<button onclick={() => controls.current?.reset()}>Reset camera</button>
+```
