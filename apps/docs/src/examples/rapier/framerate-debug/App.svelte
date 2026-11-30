@@ -1,11 +1,12 @@
 <script lang="ts">
   import { Canvas } from '@threlte/core'
   import { Debug, World } from '@threlte/rapier'
-  import { Pane, Slider, Textarea } from 'svelte-tweakpane-ui'
+  import { Button, Pane, Slider, Textarea } from 'svelte-tweakpane-ui'
   import Scene from './Scene.svelte'
 
   let minFramerate = 5
   let framerate = $state(minFramerate)
+  let scene = $state<ReturnType<typeof Scene>>()
 </script>
 
 <Pane
@@ -17,8 +18,13 @@
     label="Framerate"
     bind:value={framerate}
     min={minFramerate}
-    max={200}
+    max={60}
     step={1}
+  />
+
+  <Button
+    title="Reset box"
+    on:click={() => scene?.reset()}
   />
 
   <Textarea
@@ -32,7 +38,7 @@
   <Canvas>
     <World {framerate}>
       <Debug />
-      <Scene />
+      <Scene bind:this={scene} />
     </World>
   </Canvas>
 </main>
