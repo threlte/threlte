@@ -1,4 +1,4 @@
-export const VERSION = 8
+export const VERSION = 9
 
 // canvas component
 export { default as Canvas } from './Canvas.svelte'
