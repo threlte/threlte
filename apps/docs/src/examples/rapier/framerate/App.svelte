@@ -81,27 +81,29 @@
 </Pane>
 
 <main>
-  {#key `${iteration}-${resets}-${framerate}`}
-    <div
-      class="threlte"
-      use:getThrelteCanvas
+  <div
+    class="threlte"
+    use:getThrelteCanvas
+  >
+    <Canvas
+      createRenderer={(canvas) => {
+        return new WebGLRenderer({
+          canvas,
+          preserveDrawingBuffer: true,
+          alpha: true,
+          antialias: true
+        })
+      }}
     >
-      <Canvas
-        createRenderer={(canvas) => {
-          return new WebGLRenderer({
-            canvas,
-            preserveDrawingBuffer: true,
-            alpha: true,
-            antialias: true
-          })
-        }}
-      >
-        <World {framerate}>
+      <!-- Only the scene is recreated for each run. The canvas and its renderer
+        stay alive, so the browser does not run out of WebGL contexts. -->
+      <World {framerate}>
+        {#key `${iteration}-${resets}-${framerate}`}
           <Scene {sleeping} />
-        </World>
-      </Canvas>
-    </div>
-  {/key}
+        {/key}
+      </World>
+    </Canvas>
+  </div>
 
   {#key `${resets}-${framerate}`}
     <canvas bind:this={otherCanvas}></canvas>
