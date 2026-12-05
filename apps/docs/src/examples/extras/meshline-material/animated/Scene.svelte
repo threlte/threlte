@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useTask } from '@threlte/core'
   import {
     MeshLineMaterial,
@@ -74,7 +75,7 @@
   }}
 >
   <OrbitControls
-    autoRotate={true}
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={2}
     enableDamping
     enableZoom={false}

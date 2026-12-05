@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useThrelte } from '@threlte/core'
   import { OrbitControls, View } from '@threlte/extras'
   import { Color } from 'three'
@@ -30,5 +31,5 @@
   dom={minimap}
   {scene}
 >
-  <OrbitControls autoRotate />
+  <OrbitControls autoRotate={!prefersReducedMotion.current} />
 </View>

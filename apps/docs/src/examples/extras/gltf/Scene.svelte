@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { Environment, GLTF, OrbitControls } from '@threlte/extras'
 </script>
@@ -11,7 +12,7 @@
   fov={25}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enableDamping
     enableZoom={false}
   />
