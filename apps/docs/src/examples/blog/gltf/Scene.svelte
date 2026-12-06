@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useThrelte } from '@threlte/core'
   import { OrbitControls, useDraco, useGltf, useTexture } from '@threlte/extras'
   import { NoToneMapping } from 'three'
@@ -22,7 +23,7 @@
   fov={25}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enableDamping
   />
 </T.PerspectiveCamera>

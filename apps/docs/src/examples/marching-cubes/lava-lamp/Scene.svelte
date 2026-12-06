@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import MarchingCubes from './MarchingCubes.svelte'
   import MarchingPlane from './MarchingPlane.svelte'
   import type { MarchingPlaneAxis } from './types'
@@ -54,7 +55,7 @@
   makeDefault
   position.z={5}
 >
-  <OrbitControls autoRotate />
+  <OrbitControls autoRotate={!prefersReducedMotion.current} />
 </T.PerspectiveCamera>
 
 <Environment url="/textures/equirectangular/hdr/shanghai_riverside_1k.hdr" />

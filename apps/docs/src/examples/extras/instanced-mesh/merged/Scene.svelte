@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { InstancedMeshes, OrbitControls, Sky, useGltf } from '@threlte/extras'
   import { DoubleSide, Mesh, MathUtils, Vector3 } from 'three'
@@ -92,7 +93,7 @@
   oncreate={(ref) => ref.lookAt(0, 0.7, 0)}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enableZoom={false}
     enableDamping
     autoRotateSpeed={0.1}
