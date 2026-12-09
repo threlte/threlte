@@ -1,5 +1,11 @@
 # @threlte/extras
 
+## 9.23.2
+
+### Patch Changes
+
+- 56e91ec: Fix `<TransformControls>` dropping the grabbed axis on drag start when the target is passed via the `object` prop, which left the object unmovable
+
 ## 9.23.1
 
 ### Patch Changes
