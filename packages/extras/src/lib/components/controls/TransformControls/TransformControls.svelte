@@ -1,5 +1,6 @@
 <script lang="ts">
   import { T, useThrelte, type Props } from '@threlte/core'
+  import { untrack } from 'svelte'
   import { Group } from 'three'
   import {
     TransformControls,
@@ -33,13 +34,18 @@
   const pauseWhileDragging = (getControls: () => { enabled: boolean } | undefined) => {
     $effect(() => {
       const controls = getControls()
+      const dragging = isDragging
+      const pause = autoPauseControls
 
-      if (!controls || (!controls.enabled && isDragging)) return
+      // `enabled` may be reactive on custom controls, so read and write it untracked
+      return untrack(() => {
+        if (!controls || (!controls.enabled && dragging)) return
 
-      controls.enabled = !(isDragging && autoPauseControls)
-      return () => {
-        controls.enabled = true
-      }
+        controls.enabled = !(dragging && pause)
+        return () => {
+          controls.enabled = true
+        }
+      })
     })
   }
 

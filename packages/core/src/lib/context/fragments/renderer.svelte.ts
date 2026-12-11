@@ -179,6 +179,11 @@ export const createRendererContext = <T extends Renderer>(
   setContext<RendererContext<T>>('threlte-renderer-context', context)
 
   $effect.pre(() => {
+    void scene.current
+    invalidate()
+  })
+
+  $effect.pre(() => {
     renderer.outputColorSpace = colorSpace
     invalidate()
   })

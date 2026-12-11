@@ -68,7 +68,7 @@ or you can use a cube camera to generate the environment:
 
   useTask(() => {
     if (cubeCamera) {
-      cubeCamera.update(renderer, scene)
+      cubeCamera.update(renderer, scene.current)
     }
   })
 </script>

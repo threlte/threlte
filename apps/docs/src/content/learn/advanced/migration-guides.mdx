@@ -34,6 +34,28 @@ useTask(() => {
 })
 ```
 
+Unlike Threlte 8, reading `.current` inside `$effect` or `$derived` subscribes to the value. If an effect reads a context value and then writes it, for example to save and restore it, wrap the read in `untrack`. Otherwise the effect re-runs on its own write and Svelte throws `effect_update_depth_exceeded`.
+
+```ts
+// Threlte 8
+$effect(() => {
+  const before = autoRender.current
+  autoRender.set(false)
+  return () => autoRender.set(before)
+})
+```
+
+```ts
+// Threlte 9
+import { untrack } from 'svelte'
+
+$effect(() => {
+  const before = untrack(() => autoRender.current)
+  autoRender.set(false)
+  return () => autoRender.set(before)
+})
+```
+
 Replace `get(camera)` and `fromStore(camera).current` with `camera.current`. Writable context values still expose `.set(value)`. Replace calls to `.update(fn)` with a read followed by a write, such as `dpr.set(dpr.current * 2)`. If an integration requires a Svelte store, adapt the value with `toStore(() => camera.current)` from `svelte/store`.
 
 The camera context is typed as `PerspectiveCamera | OrthographicCamera`. If you pass a variable typed as Three.js `Camera` to `camera.set(...)`, narrow it to one of those types first.
