@@ -971,8 +971,8 @@ useTask(
 In the manual mode, you must manually trigger a re-render:
 
 ```ts
-const { advance } = useThrelte()
-advance()
+const { invalidate } = useThrelte()
+invalidate()
 ```
 
 This mode is useful when you want to have full control over when the scene is
@@ -1845,6 +1845,28 @@ const width = $derived(size.current.width)
 
 useTask(() => {
   updateScene(scene.current, camera.current)
+})
+```
+
+Unlike Threlte 8, reading `.current` inside `$effect` or `$derived` subscribes to the value. If an effect reads a context value and then writes it, for example to save and restore it, wrap the read in `untrack`. Otherwise the effect re-runs on its own write and Svelte throws `effect_update_depth_exceeded`.
+
+```ts
+// Threlte 8
+$effect(() => {
+  const before = autoRender.current
+  autoRender.set(false)
+  return () => autoRender.set(before)
+})
+```
+
+```ts
+// Threlte 9
+import { untrack } from 'svelte'
+
+$effect(() => {
+  const before = untrack(() => autoRender.current)
+  autoRender.set(false)
+  return () => autoRender.set(before)
 })
 ```
 
@@ -4513,7 +4535,10 @@ extracts all clips and prepares them as actions:
 ```ts
 const gltf = useGltf('/stacy.glb')
 
-export const { actions, mixer } = useGltfAnimations(() => $gltf)
+export const { actions, mixer } = useGltfAnimations(
+  () => $gltf,
+  () => ref
+)
 ```
 
 If you want to play an animation you can do so at any time:
@@ -7751,7 +7776,7 @@ effects using the library
 
   const setupEffectComposer = (camera) => {
     composer.removeAllPasses()
-    composer.addPass(new RenderPass(scene, camera))
+    composer.addPass(new RenderPass(scene.current, camera))
     composer.addPass(
       new EffectPass(
         camera,
@@ -14265,7 +14290,7 @@ or you can use a cube camera to generate the environment:
 
   useTask(() => {
     if (cubeCamera) {
-      cubeCamera.update(renderer, scene)
+      cubeCamera.update(renderer, scene.current)
     }
   })
 </script>
