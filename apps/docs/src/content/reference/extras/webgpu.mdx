@@ -42,6 +42,7 @@ Components written against WebGL fall into three groups.
 
 These match the behavior of their WebGL counterparts:
 
+- [`<AnimatedSpriteMaterial>`](/docs/reference/extras/animated-sprite-material)
 - [`<BakeShadows>`](/docs/reference/extras/bake-shadows)
 - [`<CSM>`](/docs/reference/extras/csm)
 - [`<CubeCamera>`](/docs/reference/extras/cube-camera)
@@ -62,14 +63,14 @@ import:
 
 ### Awaiting a WebGPU implementation
 
-|                            |                   |                     |
-| -------------------------- | ----------------- | ------------------- |
-| `<AnimatedSpriteMaterial>` | `<AsciiRenderer>` | `<ContactShadows>`  |
-| `<FakeGlowMaterial>`       | `<ImageMaterial>` | `<InstancedSprite>` |
-| `<MeshRefractionMaterial>` | `<Outlines>`      | `<PerfMonitor>`     |
-| `<PointsMaterial>`         | `<Sky>`           | `<SoftShadows>`     |
-| `<Sparkles>`               | `<Stars>`         | `<Text>`            |
-| `<VirtualEnvironment>`     | `<Wireframe>`     | `<Wobble>`          |
+|                   |                     |                            |
+| ----------------- | ------------------- | -------------------------- |
+| `<AsciiRenderer>` | `<ContactShadows>`  | `<FakeGlowMaterial>`       |
+| `<ImageMaterial>` | `<InstancedSprite>` | `<MeshRefractionMaterial>` |
+| `<Outlines>`      | `<PerfMonitor>`     | `<PointsMaterial>`         |
+| `<Sky>`           | `<SoftShadows>`     | `<Sparkles>`               |
+| `<Stars>`         | `<Text>`            | `<VirtualEnvironment>`     |
+| `<Wireframe>`     | `<Wobble>`          |                            |
 
 <Tip type="note">
   Migration to TSL is ongoing and each component is ported in place, so a future release can move

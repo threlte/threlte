@@ -28,6 +28,9 @@ export { meshBounds } from './utilities/meshBounds.js'
 
 // abstractions
 export { default as AnimatedSpriteMaterial } from './components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte'
+export { useAnimatedSpriteSheet } from './components/AnimatedSpriteMaterial/useAnimatedSpriteSheet.svelte.js'
+export type { AnimatedSpriteSheetSource } from './components/AnimatedSpriteMaterial/types.js'
+export { AnimatedSpriteSheet } from './components/AnimatedSpriteMaterial/AnimatedSpriteSheet.js'
 export { default as AsciiRenderer } from './components/AsciiRenderer/AsciiRenderer.svelte'
 export { default as BackdropGeometry } from './components/BackdropGeometry/BackdropGeometry.svelte'
 export { default as Decal } from './components/Decal/Decal.svelte'

@@ -43,13 +43,16 @@ export { default as Grid } from '../components/Grid/webgpu/Grid.svelte'
 export { default as MeshLineMaterial } from '../components/MeshLine/webgpu/MeshLineMaterial.svelte'
 export { default as HTML } from '../components/HTML/webgpu/HTML.svelte'
 export { default as MeshDiscardMaterial } from '../components/MeshDiscardMaterial/webgpu/MeshDiscardMaterial.svelte'
+export { default as AnimatedSpriteMaterial } from '../components/AnimatedSpriteMaterial/webgpu/AnimatedSpriteMaterial.svelte'
+export { useAnimatedSpriteSheet } from '../components/AnimatedSpriteMaterial/useAnimatedSpriteSheet.svelte.js'
+export type { AnimatedSpriteSheetSource } from '../components/AnimatedSpriteMaterial/types.js'
+export { AnimatedSpriteSheet } from '../components/AnimatedSpriteMaterial/AnimatedSpriteSheet.js'
 
 // abstractions replaced by a node material property on WebGPU
 export { default as ShadowAlpha } from '../components/ShadowAlpha/webgpu/ShadowAlpha.svelte'
 export { default as UvMaterial } from '../components/UvMaterial/webgpu/UvMaterial.svelte'
 
 // abstractions awaiting WebGPU implementations
-export { default as AnimatedSpriteMaterial } from '../components/AnimatedSpriteMaterial/webgpu/AnimatedSpriteMaterial.svelte'
 export { default as AsciiRenderer } from '../components/AsciiRenderer/webgpu/AsciiRenderer.svelte'
 export { default as ContactShadows } from '../components/ContactShadows/webgpu/ContactShadows.svelte'
 export { default as FakeGlowMaterial } from '../components/FakeGlowMaterial/webgpu/FakeGlowMaterial.svelte'
