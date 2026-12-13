@@ -53,7 +53,6 @@ export const useAnimatedSprite = (
 
   let sheet = $state.raw<AnimatedSpriteSheet>()
   let playing = $state(false)
-  let loading: Promise<unknown> = Promise.resolve()
   let loadToken = 0
   /** Whether `play` was called more recently than `pause`, or than the end of playback. */
   let playQueued = false
@@ -75,12 +74,11 @@ export const useAnimatedSprite = (
 
     if (given !== undefined || !textureUrl) {
       sheet = given
-      loading = Promise.resolve()
       if (given) untrack(() => props.onload?.())
       return
     }
 
-    loading = suspend(
+    suspend(
       loadSheet({ textureUrl, dataUrl, rows, columns, totalFrames }).then(
         (loaded) => {
           if (token !== loadToken) return
@@ -124,27 +122,18 @@ export const useAnimatedSprite = (
   )
 
   /**
-   * Plays the animation, once the spritesheet has loaded.
+   * Plays the animation. Before the spritesheet has loaded, playback starts once
+   * it has.
    */
-  const play = async () => {
+  const play = () => {
     playQueued = true
 
-    // Wait for the latest load, even if the source changes meanwhile.
-    while (true) {
-      const current = loading
-      try {
-        await current
-      } catch (error) {
-        if (current === loading) throw error
-        continue
-      }
-      if (current === loading) break
-    }
-
-    if (!playQueued) return
-
+    const previous = player.frame
     player.play(props.delay / 1000)
     playing = player.playing
+
+    // Playing again after the end starts over from the first frame.
+    if (player.frame !== previous) draw()
   }
 
   /**
