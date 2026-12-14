@@ -142,6 +142,9 @@ importers:
       '@astrojs/svelte':
         specifier: ^9.1.7
         version: 9.1.7(@types/node@24.12.2)(astro@7.5.1(@astrojs/markdown-remark@7.4.0)(@types/node@24.12.2)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1)
+      '@lucide/svelte':
+        specifier: ^1.91.0
+        version: 1.91.0(svelte@5.61.0(@typescript-eslint/types@8.76.0))
       '@markprompt/react':
         specifier: ^0.18.0
         version: 0.18.0(@types/react@18.2.55)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -166,9 +169,6 @@ importers:
       highlightjs-svelte:
         specifier: ^1.0.6
         version: 1.0.6
-      lucide-svelte:
-        specifier: ^1.0.1
-        version: 1.0.1(svelte@5.61.0(@typescript-eslint/types@8.76.0))
       preact:
         specifier: ^10.27.1
         version: 10.27.1
@@ -191,12 +191,6 @@ importers:
       '@inquirer/prompts':
         specifier: ^3.2.0
         version: 3.2.0
-      '@lumaai/luma-web':
-        specifier: ^0.1.15
-        version: 0.1.15(@types/three@0.187.0)(three@0.187.0)
-      '@pmndrs/vanilla':
-        specifier: ^1.25.0
-        version: 1.25.0(three@0.187.0)
       '@shikijs/langs':
         specifier: ^3.13.0
         version: 3.13.0
@@ -206,6 +200,9 @@ importers:
       '@shikijs/transformers':
         specifier: ^3.13.0
         version: 3.13.0
+      '@sparkjsdev/spark':
+        specifier: ^2.4.0
+        version: 2.4.0(three@0.187.0)
       '@stackblitz/sdk':
         specifier: ^1.8.2
         version: 1.8.2
@@ -2253,12 +2250,10 @@ packages:
     peerDependencies:
       tweakpane: ^4.0.0
 
-  '@lumaai/luma-web@0.1.15':
-    resolution: {integrity: sha512-gNI7qhwSDdvS6+IVFe9QpD2E/9VXRfO2dUn5CUVgvw+Ldus057ghBKdZ1AYO8Mgi/7J+OI4Nxd7r8YwzRf8/Pg==}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+  '@lucide/svelte@1.91.0':
+    resolution: {integrity: sha512-o/xI0YhNkMQrsvfRsYpIvIqYa62Z/1R5nXnsHISLUBJGKG47esEPv5wssKdEuqB06Lb0l47ivXxoY/qYamUAHQ==}
     peerDependencies:
-      '@types/three': ^0.157.2
-      three: ^0.157.0
+      svelte: ^5
 
   '@manypkg/find-root@3.1.0':
     resolution: {integrity: sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA==}
@@ -2569,11 +2564,6 @@ packages:
     resolution: {integrity: sha512-FQgF8sf46U6fmHnqOn32S04lnWiXVxQO6MatL7FgoLKJ74YIBgEHgwKHRwltgLrN/rcTu7LgJm7LgvXvMccEGA==}
     peerDependencies:
       three: '>=0.162'
-
-  '@pmndrs/vanilla@1.25.0':
-    resolution: {integrity: sha512-Dx3dLndPL5ibjyOCtkFMVYBvVK44xe8zxnVG1mjVOEytfBqNvfF8eMuCJyptZUMgiLl04UjXbytNeyIhIE9Shw==}
-    peerDependencies:
-      three: '>=0.137'
 
   '@pnpm/deps.graph-sequencer@1100.0.1':
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
@@ -3173,6 +3163,11 @@ packages:
 
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
+
+  '@sparkjsdev/spark@2.4.0':
+    resolution: {integrity: sha512-aUjgBfhwDRcF3nUwiAD6Nh7IwvxEmW9liz2qrAXIm2BlPYBmn81QbXIpGFLBSr/o0TKGvEXbNIsKujgPGV/7QQ==}
+    peerDependencies:
+      three: '>=0.180.0'
 
   '@stackblitz/sdk@1.8.2':
     resolution: {integrity: sha512-3aTg0Tb9dNs1huPkpdYxPEX/yc8A28eZneUMOEJzOLi7EJwl5onr9gCAVjIOkN4WLYu1iBSiJiGBYT629bZIJQ==}
@@ -4596,9 +4591,6 @@ packages:
     resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  glsl-noise@0.0.0:
-    resolution: {integrity: sha512-b/ZCF6amfAUb7dJM/MxRs7AetQEahYzJ8PtgfrmEdtw6uyGOr+ZSGtgjFm6mfsBkxJ4d2W7kg+Nlqzqvn3Bc0w==}
-
   glsl-tokenizer@2.1.5:
     resolution: {integrity: sha512-XSZEJ/i4dmz3Pmbnpsy3cKh7cotvFlBiZnDOwnj/05EwNp2XrhQ4XKJxT7/pDt4kp4YcpRSKz8eTV7S+mwV6MA==}
 
@@ -5095,12 +5087,6 @@ packages:
     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
     engines: {node: '>=10'}
 
-  lucide-svelte@1.0.1:
-    resolution: {integrity: sha512-WvzZgk0pqzgda+AErLvgWxHkfg/+GgUwqKMRHvzt0IqyMdmyEDzDCk3Z+Wo/3y753oIgx8u9Q4eUbWkghFa8Jg==}
-    deprecated: Package deprecated. Please use @lucide/svelte instead.
-    peerDependencies:
-      svelte: ^3 || ^4 || ^5.0.0-next.42
-
   maath@0.10.7:
     resolution: {integrity: sha512-zQ2xd7dNOIVTjAS+hj22fyj1EFYmOJX6tzKjZ92r6WDoq8hyFxjuGA2q950tmR4iC/EKXoMQdSipkaJVuUHDTg==}
     peerDependencies:
@@ -5232,11 +5218,6 @@ packages:
   meow@14.1.0:
     resolution: {integrity: sha512-EDYo6VlmtnumlcBCbh1gLJ//9jvM/ndXHfVXIFrZVr6fGcwTUyCTFNTLCKuY3ffbK8L/+3Mzqnd58RojiZqHVw==}
     engines: {node: '>=20'}
-
-  meshline@3.3.1:
-    resolution: {integrity: sha512-/TQj+JdZkeSUOl5Mk2J7eLcYTLiQm2IDzmlSvYm7ov15anEcDJ92GHqqazxTSreeNgfnYu24kiEvvv0WlbCdFQ==}
-    peerDependencies:
-      three: '>=0.137'
 
   meshoptimizer@0.25.0:
     resolution: {integrity: sha512-ewwuAo3ujPZ7T3Y2oTkEoLlXvNOqnr0cjyAxfv5djXJqwD9QlxDDO0qGtsqB4Z9QUVvhruKXg9q/xfK9I5S1xQ==}
@@ -8560,10 +8541,9 @@ snapshots:
       '@tweakpane/core': 2.0.5
       tweakpane: 4.0.5
 
-  '@lumaai/luma-web@0.1.15(@types/three@0.187.0)(three@0.187.0)':
+  '@lucide/svelte@1.91.0(svelte@5.61.0(@typescript-eslint/types@8.76.0))':
     dependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
+      svelte: 5.61.0(@typescript-eslint/types@8.76.0)
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -8869,12 +8849,6 @@ snapshots:
       '@zappar/msdf-generator': 1.2.4
       three: 0.187.0
       yoga-layout: 3.2.1
-
-  '@pmndrs/vanilla@1.25.0(three@0.187.0)':
-    dependencies:
-      glsl-noise: 0.0.0
-      meshline: 3.3.1(three@0.187.0)
-      three: 0.187.0
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
@@ -9386,6 +9360,10 @@ snapshots:
   '@shikijs/vscode-textmate@10.0.2': {}
 
   '@shikijs/vscode-textmate@10.1.0': {}
+
+  '@sparkjsdev/spark@2.4.0(three@0.187.0)':
+    dependencies:
+      three: 0.187.0
 
   '@stackblitz/sdk@1.8.2': {}
 
@@ -11022,8 +11000,6 @@ snapshots:
     dependencies:
       picomatch: 4.0.7
 
-  glsl-noise@0.0.0: {}
-
   glsl-tokenizer@2.1.5:
     dependencies:
       through2: 0.6.5
@@ -11558,10 +11534,6 @@ snapshots:
       yallist: 4.0.0
     optional: true
 
-  lucide-svelte@1.0.1(svelte@5.61.0(@typescript-eslint/types@8.76.0)):
-    dependencies:
-      svelte: 5.61.0(@typescript-eslint/types@8.76.0)
-
   maath@0.10.7(@types/three@0.187.0)(three@0.187.0):
     dependencies:
       '@types/three': 0.187.0
@@ -11879,10 +11851,6 @@ snapshots:
   mdn-data@2.12.2: {}
 
   meow@14.1.0: {}
-
-  meshline@3.3.1(three@0.187.0):
-    dependencies:
-      three: 0.187.0
 
   meshoptimizer@0.25.0: {}
 

@@ -30,5 +30,11 @@
       'type-fest': '^6.0.3',
       'typescript-eslint': '^8.76.0',
       '@threlte/test': '^2.1.0'
+    },
+  'overrides': { 'vite': 'catalog:' },
+  'patchedDependencies':
+    {
+      '@theatre/studio': 'patches/@theatre__studio.patch',
+      'mitt': 'patches/mitt.patch'
     }
 }

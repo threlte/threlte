@@ -26,15 +26,6 @@
     "turbo": "^2.11.14",
     "typescript": "catalog:"
   },
-  "pnpm": {
-    "overrides": {
-      "vite": "catalog:"
-    },
-    "patchedDependencies": {
-      "@theatre/studio": "patches/@theatre__studio.patch",
-      "mitt": "patches/mitt.patch"
-    }
-  },
   "engines": {
     "pnpm": ">=10",
     "node": ">=22.23.4"
