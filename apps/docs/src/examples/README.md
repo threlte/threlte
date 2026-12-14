@@ -18,6 +18,29 @@ This directory houses all examples that are part of the Threlte docs. Examples a
 
 Use the [template](./template) as a starting point for your example
 
+## Sharing files between steps of a tutorial
+
+A tutorial that builds up in steps usually keeps one directory per step
+(`my-tutorial/step-1`, `my-tutorial/step-2`, …). Files that every step uses —
+scene pieces, constants — go in a `my-tutorial/shared` directory next to them,
+and a step imports them with a relative path:
+
+```svelte
+import { FULL_POWER } from '../shared/cannon'
+```
+
+Imports like this are picked up by the `<Example>` component automatically and
+included in the code explorer and the StackBlitz export. A few things to keep in
+mind:
+
+- Sharing keys off the **parent** directory of the step, so it only works for step
+  directories nested one level down. An example at the top level of `examples/`
+  has no shared directory to reach.
+- Keep the `../shared/...` path as written. The prefix is what resolves the files
+  against the step in the exported project, so it must not be shortened.
+- `shared/` is convention, not configuration; anything the step imports relatively
+  is included.
+
 ## Placing an example in the docs
 
 To place an example in the docs, navigate to the `.md` file and insert your example as follows:
