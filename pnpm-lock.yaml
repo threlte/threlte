@@ -224,9 +224,6 @@ importers:
       '@types/webxr':
         specifier: 'catalog:'
         version: 0.5.24
-      animejs:
-        specifier: ^5.0.1
-        version: 5.0.1(@types/three@0.187.0)(three@0.187.0)
       astro-auto-import:
         specifier: ^0.6.0
         version: 0.6.0(astro@7.5.1(@astrojs/markdown-remark@7.4.0)(@types/node@24.12.2)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
@@ -705,8 +702,8 @@ importers:
         specifier: ^4.1.5
         version: 4.1.5
       magic-string:
-        specifier: ^0.30.10
-        version: 0.30.10
+        specifier: ^1.4.5
+        version: 1.4.5
       svelte-tweakpane-ui:
         specifier: 'catalog:'
         version: 1.6.4(svelte@5.61.0(@typescript-eslint/types@8.76.0))
@@ -2150,9 +2147,6 @@ packages:
 
   '@jridgewell/source-map@0.3.6':
     resolution: {integrity: sha512-1ZJTZebgqllO79ue2bm3rIGud/bOe0pP5BjSRCRxxYkEZS8STV7zN84UBbiYu7jy+eCKSnVIUgoWWE/tt+shMQ==}
-
-  '@jridgewell/sourcemap-codec@1.4.15':
-    resolution: {integrity: sha512-eF2rxCRulEKXHTRiDrDy6erMYWqNw4LPdQ8UQA4huuxaQsVeRPFl2oM8oDGxMFhJUWZf9McpLtJasDDZb/Bpeg==}
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -3676,17 +3670,6 @@ packages:
     resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
     hasBin: true
 
-  animejs@5.0.1:
-    resolution: {integrity: sha512-GHtCu9uDUcVxDjGFiZ5VGN5OZSt3KExdMrtITnRXYQIZXt8GmHeImjI5uno6lDXhdEQ0SIoWbqX73m1kFaDYhw==}
-    peerDependencies:
-      '@types/three': '>=0.150.0'
-      three: '>=0.150.0'
-    peerDependenciesMeta:
-      '@types/three':
-        optional: true
-      three:
-        optional: true
-
   ansi-regex@6.0.1:
     resolution: {integrity: sha512-n5M855fKb2SsfMIiFFoVrABHJC8QtHwVx+mHWP3QcEqBHYienj5dHSgjbxtC0WEZXYt4wcD6zrQElDPhFuZgfA==}
     engines: {node: '>=12'}
@@ -4960,9 +4943,6 @@ packages:
     peerDependencies:
       '@types/three': '>=0.144.0'
       three: '>=0.144.0'
-
-  magic-string@0.30.10:
-    resolution: {integrity: sha512-iIRwTIf0QKV3UAnYK4PU8uiEc4SRh5jX0mwpIwETPpHdhVM4f53RSwS/vXvN1JhGX+Cs7B8qIq3d6AH49O5fAQ==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -8245,8 +8225,6 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
     optional: true
 
-  '@jridgewell/sourcemap-codec@1.4.15': {}
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
@@ -9783,11 +9761,6 @@ snapshots:
     dependencies:
       process-ancestry: 0.1.0
 
-  animejs@5.0.1(@types/three@0.187.0)(three@0.187.0):
-    optionalDependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
-
   ansi-regex@6.0.1: {}
 
   ansi-regex@6.2.2: {}
@@ -11172,10 +11145,6 @@ snapshots:
     dependencies:
       '@types/three': 0.187.0
       three: 0.187.0
-
-  magic-string@0.30.10:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.4.15
 
   magic-string@0.30.21:
     dependencies:

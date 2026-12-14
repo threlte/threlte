@@ -131,7 +131,7 @@
     "flexible-tree": "^0.1.6",
     "json5": "^2.2.3",
     "kleur": "^4.1.5",
-    "magic-string": "^0.30.10",
+    "magic-string": "^1.4.5",
     "svelte-tweakpane-ui": "catalog:",
     "vite-dev-rpc": "^2.0.0"
   }

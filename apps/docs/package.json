@@ -59,7 +59,6 @@
     "@threlte/xr": "workspace:*",
     "@types/three": "catalog:",
     "@types/webxr": "catalog:",
-    "animejs": "^5.0.1",
     "astro-auto-import": "^0.6.0",
     "github-slugger": "^2.0.0",
     "launch-editor": "^2.14.2",
