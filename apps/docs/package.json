@@ -14,8 +14,8 @@
     "check:svelte": "svelte-check --tsconfig ./tsconfig.json",
     "check": "pnpm run check:astro && pnpm run check:svelte",
     "cleanup": "rimraf .astro node_modules",
-    "create:example": "tsx ./scripts/createExample",
-    "create:example-page": "tsx ./scripts/createExamplePage",
+    "create:example": "node ./scripts/createExample/index.ts",
+    "create:example-page": "node ./scripts/createExamplePage/index.ts",
     "lint": "prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run src/loaders"
@@ -78,12 +78,10 @@
     "shiki": "^3.13.0",
     "svelte": "catalog:",
     "svelte-check": "catalog:",
-    "svelte-portal": "^2.2.1",
     "svelte-tweakpane-ui": "catalog:",
     "tailwindcss": "^4.3.5",
     "three": "catalog:",
     "three.quarks": "^0.18.0",
-    "tsx": "^4.23.16",
     "vite": "catalog:",
     "vite-plugin-mkcert": "^2.1.0",
     "vitest": "catalog:"

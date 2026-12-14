@@ -1,8 +1,13 @@
 import type { Snippet } from 'svelte'
-import type { ConditionalKeys, Primitive } from 'type-fest'
 import type { Transformer } from '../transfomers/types.js'
 
 /* COPIED FROM @threlte/core START */
+type ConditionalKeys<Base, Condition> = {
+  [Key in keyof Base]-?: Base[Key] extends Condition ? Key : never
+}[keyof Base]
+
+export type Primitive = null | undefined | string | number | boolean | symbol | bigint
+
 type OmittedPropKeys =
   | 'type'
   | 'args'

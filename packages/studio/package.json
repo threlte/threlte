@@ -27,7 +27,6 @@
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
-    "@kitschpatrol/tweakpane-image-plugin": "^2.0.1",
     "@sveltejs/adapter-auto": "catalog:",
     "@sveltejs/kit": "catalog:",
     "@sveltejs/package": "catalog:",

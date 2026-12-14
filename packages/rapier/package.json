@@ -34,7 +34,6 @@
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
-    "type-fest": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:"

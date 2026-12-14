@@ -32,7 +32,6 @@
   } from 'three'
   import TransactionalBinding from './TransactionalBinding.svelte'
   import TransactionalList from './TransactionalList.svelte'
-  // import TransactionalTextureImage from './TransactionalTextureImage.svelte'
   import { haveProperty, mutualType } from './utils.js'
 
   type Props = {
@@ -48,14 +47,6 @@
   title="material {mutualType(materials)}"
   expanded
 >
-  <!-- {#if haveProperty(materials, 'map')}
-		<TransactionalTextureImage
-			objects={materials}
-			key="map"
-			label="map"
-		/>
-	{/if} -->
-
   {#if haveProperty(materials, 'visible')}
     <TransactionalBinding
       objects={materials}
