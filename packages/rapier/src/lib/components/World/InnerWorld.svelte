@@ -6,19 +6,6 @@
 
   let {
     gravity = [0, -9.81, 0],
-    rawIntegrationParameters,
-    rawIslands,
-    rawBroadPhase,
-    rawNarrowPhase,
-    rawBodies,
-    rawColliders,
-    rawImpulseJoints,
-    rawMultibodyJoints,
-    rawCCDSolver,
-    rawQueryPipeline,
-    rawPhysicsPipeline,
-    rawSerializationPipeline,
-    rawDebugRenderPipeline,
     framerate,
     autoStart = true,
     simulationStageOptions,
@@ -27,22 +14,7 @@
   }: WorldProps = $props()
 
   const rapierContext = createRapierContext(
-    [
-      { x: gravity[0], y: gravity[1], z: gravity[2] },
-      rawIntegrationParameters,
-      rawIslands,
-      rawBroadPhase,
-      rawNarrowPhase,
-      rawBodies,
-      rawColliders,
-      rawImpulseJoints,
-      rawMultibodyJoints,
-      rawCCDSolver,
-      rawQueryPipeline,
-      rawPhysicsPipeline,
-      rawSerializationPipeline,
-      rawDebugRenderPipeline
-    ],
+    { x: gravity[0], y: gravity[1], z: gravity[2] },
     {
       framerate,
       autoStart,

@@ -183,8 +183,8 @@ importers:
         version: 6.0.3
     devDependencies:
       '@dimforge/rapier3d-compat':
-        specifier: ^0.16.2
-        version: 0.16.2
+        specifier: ^0.21.0
+        version: 0.21.0
       '@floating-ui/dom':
         specifier: ^1.6.4
         version: 1.6.7
@@ -675,8 +675,8 @@ importers:
   packages/rapier:
     devDependencies:
       '@dimforge/rapier3d-compat':
-        specifier: ^0.16.2
-        version: 0.16.2
+        specifier: ^0.21.0
+        version: 0.21.0
       '@eslint/js':
         specifier: 'catalog:'
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
@@ -1646,8 +1646,8 @@ packages:
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
 
-  '@dimforge/rapier3d-compat@0.16.2':
-    resolution: {integrity: sha512-VM4pOmZbWUgXzuSJbNmoiDVhurCV8KnHhg0/MB7cNcJEjkrhwTSlnMSAe7OCUU0MXnSJciXdIFOgJU8eCzGGkQ==}
+  '@dimforge/rapier3d-compat@0.21.0':
+    resolution: {integrity: sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -8037,7 +8037,7 @@ snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
 
-  '@dimforge/rapier3d-compat@0.16.2': {}
+  '@dimforge/rapier3d-compat@0.21.0': {}
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:
