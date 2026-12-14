@@ -8,7 +8,7 @@
   interface Props {
     filePaths: string[]
     hidePreview: boolean
-    showFile: string | null
+    showFile?: string
     expanded?: boolean
     children: Snippet
   }
