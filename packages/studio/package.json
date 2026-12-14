@@ -123,13 +123,12 @@
     }
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.6.4",
+    "@floating-ui/dom": "^1.8.0",
     "@mdi/js": "^7.4.47",
     "@tweakpane/plugin-camerakit": "^0.3.0",
     "camera-controls": "^3.1.2",
     "estree-walker": "^3.0.3",
     "flexible-tree": "^0.1.6",
-    "index-to-position": "^1.0.0",
     "json5": "^2.2.3",
     "kleur": "^4.1.5",
     "magic-string": "^0.30.10",

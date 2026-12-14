@@ -8,7 +8,7 @@
       'typescript': '6.0.3',
       'vite': '^8.4.3',
       'vitest': '^5.1.2',
-      'playwright': '^1.64.1',
+      'playwright': '^1.66.0',
       '@types/node': '^22.20.8',
       '@types/webxr': '0.5.24',
       '@eslint/js': '^10.0.1',
