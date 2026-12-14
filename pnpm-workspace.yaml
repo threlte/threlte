@@ -2,8 +2,8 @@
   'packages': ['packages/*', 'apps/*'],
   'catalog':
     {
-      'three': '^0.185.0',
-      '@types/three': '^0.185.0',
+      'three': '^0.187.0',
+      '@types/three': '^0.187.0',
       'svelte': '5.61.0',
       'typescript': '6.0.3',
       'vite': '^8.4.3',

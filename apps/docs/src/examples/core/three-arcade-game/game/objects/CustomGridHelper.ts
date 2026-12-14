@@ -67,7 +67,7 @@ export class CustomGridHelper extends LineSegments {
     super(geometry, material)
   }
 
-  dispose() {
+  override dispose() {
     this.geometry.dispose()
     ;(this.material as any).dispose()
   }

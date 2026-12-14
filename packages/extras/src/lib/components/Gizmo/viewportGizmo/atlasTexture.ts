@@ -4,7 +4,6 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
   type ColorRepresentation,
-  type Source,
   type Texture
 } from 'three'
 import { axisKeys } from './constants.js'
@@ -33,7 +32,7 @@ interface AtlasLayout {
  * Keyed on the texture's source rather than the texture itself: every indicator
  * holds a clone of the one atlas, and clones share their source.
  */
-const layouts = new WeakMap<Source<unknown>, AtlasLayout>()
+const layouts = new WeakMap<Texture['source'], AtlasLayout>()
 
 /**
  * Draws every indicator state into a single canvas: one row per indicator, the

@@ -106,8 +106,8 @@
   "dependencies": {
     "@threejs-kit/instanced-sprite-mesh": "^2.5.1",
     "camera-controls": "^3.1.2",
-    "three-mesh-bvh": "^0.9.1",
+    "three-mesh-bvh": "^0.10.1",
     "three-perf": "^1.0.11",
-    "troika-three-text": "^0.52.4"
+    "troika-three-text": "^0.54.0"
   }
 }

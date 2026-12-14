@@ -28,8 +28,8 @@ catalogs:
       specifier: ^22.20.8
       version: 22.20.8
     '@types/three':
-      specifier: ^0.185.0
-      version: 0.185.4
+      specifier: ^0.187.0
+      version: 0.187.0
     '@types/webxr':
       specifier: 0.5.24
       version: 0.5.24
@@ -70,8 +70,8 @@ catalogs:
       specifier: ^1.6.4
       version: 1.6.4
     three:
-      specifier: ^0.185.0
-      version: 0.185.1
+      specifier: ^0.187.0
+      version: 0.187.0
     tslib:
       specifier: ^2.9.1
       version: 2.9.1
@@ -173,11 +173,11 @@ importers:
         specifier: ^10.27.1
         version: 10.27.1
       three-custom-shader-material:
-        specifier: ^6.3.7
-        version: 6.3.7(react@18.2.0)(three@0.185.1)
+        specifier: ^6.4.0
+        version: 6.4.0(react@18.2.0)(three@0.187.0)
       threlte-uikit:
         specifier: ^2.0.0
-        version: 2.0.0(@threlte/core@packages+core)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(three@0.185.1)
+        version: 2.0.0(@threlte/core@packages+core)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(three@0.187.0)
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -193,10 +193,10 @@ importers:
         version: 3.2.0
       '@lumaai/luma-web':
         specifier: ^0.1.15
-        version: 0.1.15(@types/three@0.185.4)(three@0.185.1)
+        version: 0.1.15(@types/three@0.187.0)(three@0.187.0)
       '@pmndrs/vanilla':
-        specifier: ^1.14.1
-        version: 1.14.1(three@0.185.1)
+        specifier: ^1.25.0
+        version: 1.25.0(three@0.187.0)
       '@shikijs/langs':
         specifier: ^3.13.0
         version: 3.13.0
@@ -244,7 +244,7 @@ importers:
         version: 3.1.7
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@types/webxr':
         specifier: 'catalog:'
         version: 0.5.24
@@ -270,8 +270,8 @@ importers:
         specifier: ^3.0.1
         version: 3.0.1
       postprocessing:
-        specifier: ^6.37.7
-        version: 6.37.7(three@0.185.1)
+        specifier: ^6.39.6
+        version: 6.39.6(three@0.187.0)
       prettier:
         specifier: 'catalog:'
         version: 3.10.3
@@ -319,10 +319,10 @@ importers:
         version: 5.51.4
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       three.quarks:
-        specifier: ^0.15.0
-        version: 0.15.0(three@0.185.1)
+        specifier: ^0.18.0
+        version: 0.18.0(three@0.187.0)
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -364,7 +364,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@vitest/browser-playwright':
         specifier: ^5.1.2
         version: 5.1.2(playwright@1.64.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
@@ -409,7 +409,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -430,19 +430,19 @@ importers:
     dependencies:
       '@threejs-kit/instanced-sprite-mesh':
         specifier: ^2.5.1
-        version: 2.5.1(@types/three@0.185.4)(three@0.185.1)
+        version: 2.5.1(@types/three@0.187.0)(three@0.187.0)
       camera-controls:
         specifier: ^3.1.2
-        version: 3.1.2(three@0.185.1)
+        version: 3.1.2(three@0.187.0)
       three-mesh-bvh:
-        specifier: ^0.9.1
-        version: 0.9.1(three@0.185.1)
+        specifier: ^0.10.1
+        version: 0.10.1(three@0.187.0)
       three-perf:
         specifier: ^1.0.11
-        version: 1.0.11(three@0.185.1)
+        version: 1.0.11(three@0.187.0)
       troika-three-text:
-        specifier: ^0.52.4
-        version: 0.52.4(three@0.185.1)
+        specifier: ^0.54.0
+        version: 0.54.0(three@0.187.0)
     devDependencies:
       '@eslint/js':
         specifier: 'catalog:'
@@ -470,7 +470,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@vitest/browser-playwright':
         specifier: ^5.1.2
         version: 5.1.2(playwright@1.64.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
@@ -512,7 +512,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -567,7 +567,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@yushijinhun/three-minifier-rollup':
         specifier: 'catalog:'
         version: 0.4.0
@@ -600,7 +600,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -700,7 +700,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@yushijinhun/three-minifier-rollup':
         specifier: 'catalog:'
         version: 0.4.0
@@ -733,7 +733,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -763,7 +763,7 @@ importers:
         version: 0.3.0(tweakpane@4.0.5)
       camera-controls:
         specifier: ^3.1.2
-        version: 3.1.2(three@0.185.1)
+        version: 3.1.2(three@0.187.0)
       estree-walker:
         specifier: ^3.0.3
         version: 3.0.3
@@ -821,7 +821,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@yushijinhun/three-minifier-rollup':
         specifier: 'catalog:'
         version: 0.4.0
@@ -857,7 +857,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -918,7 +918,7 @@ importers:
         version: 22.20.8
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@yushijinhun/three-minifier-rollup':
         specifier: 'catalog:'
         version: 0.4.0
@@ -951,7 +951,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -993,7 +993,7 @@ importers:
         version: link:../extras
       '@types/three':
         specifier: 'catalog:'
-        version: 0.185.4
+        version: 0.187.0
       '@types/webxr':
         specifier: 'catalog:'
         version: 0.5.24
@@ -1029,7 +1029,7 @@ importers:
         version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
       three:
         specifier: 'catalog:'
-        version: 0.185.1
+        version: 0.187.0
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -2570,8 +2570,8 @@ packages:
     peerDependencies:
       three: '>=0.162'
 
-  '@pmndrs/vanilla@1.14.1':
-    resolution: {integrity: sha512-I2gdXETqRIpD6crb5QdbhtU0A2WygqHG7KJGZUI1VLmImEAnFFWz9qGZeo+a9WVSL9t5LT4Hw6A9xzyJOqQ9lA==}
+  '@pmndrs/vanilla@1.25.0':
+    resolution: {integrity: sha512-Dx3dLndPL5ibjyOCtkFMVYBvVK44xe8zxnVG1mjVOEytfBqNvfF8eMuCJyptZUMgiLl04UjXbytNeyIhIE9Shw==}
     peerDependencies:
       three: '>=0.137'
 
@@ -3493,8 +3493,8 @@ packages:
   '@types/stats.js@0.17.0':
     resolution: {integrity: sha512-9w+a7bR8PeB0dCT/HBULU2fMqf6BAzvKbxFboYhmDtDkKPiyXYbjoe2auwsXlEFI7CFNMF1dCv3dFH5Poy9R1w==}
 
-  '@types/three@0.185.4':
-    resolution: {integrity: sha512-gAsBIC07NIFrxjbf7tH2t71c38uulFfk/RFoC7FNBSjMRAQ8J1x/RBvusX0N5PJouaYFJawXQqfCQ0RKUx/1nA==}
+  '@types/three@0.187.0':
+    resolution: {integrity: sha512-v+vKNarUtk4n2QRZ4+CN5ygMM0ARUjXjIQl0R/unMUfmStFeVqGbgqarbrpoGTXRZoulSH16ePrVJVxPJEbMUA==}
 
   '@types/unist@2.0.7':
     resolution: {integrity: sha512-cputDpIbFgLUaGQn6Vqg3/YsJwxUwHLO13v3i5ouxT4lat0khip9AEWxtERujXV9wxIB1EyF97BSJFt6vpdI8g==}
@@ -4466,9 +4466,6 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.2:
-    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
-
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
@@ -4598,6 +4595,9 @@ packages:
   globster@1.0.1:
     resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
     engines: {node: ^20.19.0 || >=22.12.0}
+
+  glsl-noise@0.0.0:
+    resolution: {integrity: sha512-b/ZCF6amfAUb7dJM/MxRs7AetQEahYzJ8PtgfrmEdtw6uyGOr+ZSGtgjFm6mfsBkxJ4d2W7kg+Nlqzqvn3Bc0w==}
 
   glsl-tokenizer@2.1.5:
     resolution: {integrity: sha512-XSZEJ/i4dmz3Pmbnpsy3cKh7cotvFlBiZnDOwnj/05EwNp2XrhQ4XKJxT7/pDt4kp4YcpRSKz8eTV7S+mwV6MA==}
@@ -5233,6 +5233,11 @@ packages:
     resolution: {integrity: sha512-EDYo6VlmtnumlcBCbh1gLJ//9jvM/ndXHfVXIFrZVr6fGcwTUyCTFNTLCKuY3ffbK8L/+3Mzqnd58RojiZqHVw==}
     engines: {node: '>=20'}
 
+  meshline@3.3.1:
+    resolution: {integrity: sha512-/TQj+JdZkeSUOl5Mk2J7eLcYTLiQm2IDzmlSvYm7ov15anEcDJ92GHqqazxTSreeNgfnYu24kiEvvv0WlbCdFQ==}
+    peerDependencies:
+      three: '>=0.137'
+
   meshoptimizer@0.25.0:
     resolution: {integrity: sha512-ewwuAo3ujPZ7T3Y2oTkEoLlXvNOqnr0cjyAxfv5djXJqwD9QlxDDO0qGtsqB4Z9QUVvhruKXg9q/xfK9I5S1xQ==}
 
@@ -5780,10 +5785,10 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  postprocessing@6.37.7:
-    resolution: {integrity: sha512-3mXzCyhHQvw6cMQKzvHUzQVsy21yC3PZMIeH7KUjx+EVqLWRFPnARh4DEnnFJ+tE08mmIHrrN7UtxVR1Gxbokw==}
+  postprocessing@6.39.6:
+    resolution: {integrity: sha512-HIVhnU8R9tF2YBMXOF2x+TKt3ia+caSHGsycSqrfkd426vH/jwm7w19YQCWsA8jMQJXvAsniLYMiJaNugxUFtA==}
     peerDependencies:
-      three: '>= 0.157.0 < 0.180.0'
+      three: '>= 0.168.0 < 0.188.0'
 
   powershell-utils@0.2.1:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
@@ -6441,8 +6446,8 @@ packages:
   thenify@3.3.1:
     resolution: {integrity: sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==}
 
-  three-custom-shader-material@6.3.7:
-    resolution: {integrity: sha512-u+REZFLqjCTFgKrBu9nFomwcmLwGkuz//Hk8NezXBnC1rVb+0knyxsoFisoltQRJLg4CoB0pJda9iYItlX4IuQ==}
+  three-custom-shader-material@6.4.0:
+    resolution: {integrity: sha512-dIbkwX1P4DcHMOZrywW+/TDp5qJhlyU6NP/2kmHw91UqC+TrK4JSBtAV3qGc6UnkqSOmR1i0O+Yz5EnTp2aQ1g==}
     peerDependencies:
       '@react-three/fiber': '>=8.0'
       react: '>=18.0'
@@ -6458,8 +6463,8 @@ packages:
     peerDependencies:
       three: '>=0.125.0'
 
-  three-mesh-bvh@0.9.1:
-    resolution: {integrity: sha512-WNT+m9jGQgtp4YdtwEnl4oFylNVifRf7iphlwWdJ4bJu7oNkY0xHIyntep9OzHuR1hpe/pyAP840gB/EsYDJfg==}
+  three-mesh-bvh@0.10.1:
+    resolution: {integrity: sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==}
     peerDependencies:
       three: '>= 0.159.0'
 
@@ -6468,16 +6473,16 @@ packages:
     peerDependencies:
       three: '>=0.170'
 
-  three.quarks@0.15.0:
-    resolution: {integrity: sha512-+tJjtW0LnJwFbu+9CxcvEt2C0bcoU25uquai3EGiVPBS8yO3NH69mAZbGRm0nocFt9UvYlIwIm2u3hDfPAH9MQ==}
+  three.quarks@0.18.0:
+    resolution: {integrity: sha512-Pp7TUHyIA6esrV/YVDma5dLn1lfGNd8rGW2usk9lRNZ7kRTT9aUlfVulwYhlHwHgwEWNL3ONQULK5XeMfTthHA==}
     peerDependencies:
-      three: '>=0.165.0'
+      three: '>=0.182.0'
 
   three@0.159.0:
     resolution: {integrity: sha512-eCmhlLGbBgucuo4VEA9IO3Qpc7dh8Bd4VKzr7WfW4+8hMcIfoAVi1ev0pJYN9PTTsCslbcKgBwr2wNZ1EvLInA==}
 
-  three@0.185.1:
-    resolution: {integrity: sha512-5aojFCXKwnjBRZvUnt3WFfEcvUJgkN5LlijRFN95hMy8WVkG4I0QNcJE+OuWvuJ0bOdStrbfXn0pkd6/QyiAlg==}
+  three@0.187.0:
+    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
 
   threlte-uikit@2.0.0:
     resolution: {integrity: sha512-vKFFhJxanO+10JcjJTijOF21aFes7ryYTd9nZK6Ms0PAe9f/EkZLFmTKuf/QN4u59XTmPUqF1B8YvNZHX754mg==}
@@ -6549,18 +6554,13 @@ packages:
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
 
-  troika-three-text@0.47.2:
-    resolution: {integrity: sha512-qylT0F+U7xGs+/PEf3ujBdJMYWbn0Qci0kLqI5BJG2kW1wdg4T1XSxneypnF05DxFqJhEzuaOR9S2SjiyknMng==}
-    peerDependencies:
-      three: '>=0.125.0'
-
   troika-three-text@0.52.4:
     resolution: {integrity: sha512-V50EwcYGruV5rUZ9F4aNsrytGdKcXKALjEtQXIOBfhVoZU9VAqZNIoGQ3TMiooVqFAbR1w15T+f+8gkzoFzawg==}
     peerDependencies:
       three: '>=0.125.0'
 
-  troika-three-utils@0.47.2:
-    resolution: {integrity: sha512-/28plhCxfKtH7MSxEGx8e3b/OXU5A0xlwl+Sbdp0H8FXUHKZDoksduEKmjQayXYtxAyuUiCRunYIv/8Vi7aiyg==}
+  troika-three-text@0.54.0:
+    resolution: {integrity: sha512-QaVQcG3VOflkjIznBmRWEMmksac/6dW3BxWtypS0fkjB0TmeZuI8BJfz4927/5bEjZIvIhESeMRLtt6X4CXMMw==}
     peerDependencies:
       three: '>=0.125.0'
 
@@ -6569,11 +6569,16 @@ packages:
     peerDependencies:
       three: '>=0.125.0'
 
-  troika-worker-utils@0.47.2:
-    resolution: {integrity: sha512-mzss4MeyzUkYBppn4x5cdAqrhBHFEuVmMMgLMTyFV23x6GvQMyo+/R5E5Lsbrt7WSt5RfvewjcwD1DChRTA9lA==}
+  troika-three-utils@0.54.0:
+    resolution: {integrity: sha512-J+QMbn6axRJbTW7UjLD5Xs7YAjsjeda2FKB/dwURSokKT593mu5FjsBGtfAtVDPy4+A9K62RDfkx9QncY2wdGg==}
+    peerDependencies:
+      three: '>=0.125.0'
 
   troika-worker-utils@0.52.0:
     resolution: {integrity: sha512-W1CpvTHykaPH5brv5VHLfQo9D1OYuo0cSBEUQFFT/nBUzM8iD6Lq2/tgG/f1OelbAS1WtaTPQzE5uM49egnngw==}
+
+  troika-worker-utils@0.54.0:
+    resolution: {integrity: sha512-J80blFJpQmM2dH9saOYBzVSnygf7k/R2+wKq496RA7unD6pH8Hnm/3dHuxvalOEoyqXsPvQAqrohNlEdvGn7Ew==}
 
   trough@2.1.0:
     resolution: {integrity: sha512-AqTiAOLcj85xS7vQ8QkAV41hPDIJ71XJB4RCUrzo/1GM2CQwhkJGaf9Hgr7BOugMRpgGUrqRg/DrBDl4H40+8g==}
@@ -8555,10 +8560,10 @@ snapshots:
       '@tweakpane/core': 2.0.5
       tweakpane: 4.0.5
 
-  '@lumaai/luma-web@0.1.15(@types/three@0.185.4)(three@0.185.1)':
+  '@lumaai/luma-web@0.1.15(@types/three@0.187.0)(three@0.187.0)':
     dependencies:
-      '@types/three': 0.185.4
-      three: 0.185.1
+      '@types/three': 0.187.0
+      three: 0.187.0
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -8832,23 +8837,23 @@ snapshots:
 
   '@pmndrs/msdfonts@1.0.64': {}
 
-  '@pmndrs/uikit-default@1.0.64(three@0.185.1)':
+  '@pmndrs/uikit-default@1.0.64(three@0.187.0)':
     dependencies:
-      '@pmndrs/uikit': 1.0.64(three@0.185.1)
-      '@pmndrs/uikit-lucide': 1.0.64(three@0.185.1)
+      '@pmndrs/uikit': 1.0.64(three@0.187.0)
+      '@pmndrs/uikit-lucide': 1.0.64(three@0.187.0)
     transitivePeerDependencies:
       - three
 
-  '@pmndrs/uikit-horizon@1.0.64(three@0.185.1)':
+  '@pmndrs/uikit-horizon@1.0.64(three@0.187.0)':
     dependencies:
-      '@pmndrs/uikit': 1.0.64(three@0.185.1)
-      '@pmndrs/uikit-lucide': 1.0.64(three@0.185.1)
+      '@pmndrs/uikit': 1.0.64(three@0.187.0)
+      '@pmndrs/uikit-lucide': 1.0.64(three@0.187.0)
     transitivePeerDependencies:
       - three
 
-  '@pmndrs/uikit-lucide@1.0.64(three@0.185.1)':
+  '@pmndrs/uikit-lucide@1.0.64(three@0.187.0)':
     dependencies:
-      '@pmndrs/uikit': 1.0.64(three@0.185.1)
+      '@pmndrs/uikit': 1.0.64(three@0.187.0)
     transitivePeerDependencies:
       - three
 
@@ -8856,19 +8861,20 @@ snapshots:
     dependencies:
       '@preact/signals-core': 1.14.1
 
-  '@pmndrs/uikit@1.0.64(three@0.185.1)':
+  '@pmndrs/uikit@1.0.64(three@0.187.0)':
     dependencies:
       '@pmndrs/msdfonts': 1.0.64
       '@pmndrs/uikit-pub-sub': 1.0.64
       '@preact/signals-core': 1.14.1
       '@zappar/msdf-generator': 1.2.4
-      three: 0.185.1
+      three: 0.187.0
       yoga-layout: 3.2.1
 
-  '@pmndrs/vanilla@1.14.1(three@0.185.1)':
+  '@pmndrs/vanilla@1.25.0(three@0.187.0)':
     dependencies:
-      three: 0.185.1
-      troika-three-text: 0.47.2(three@0.185.1)
+      glsl-noise: 0.0.0
+      meshline: 3.3.1(three@0.187.0)
+      three: 0.187.0
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
@@ -9545,14 +9551,14 @@ snapshots:
       '@theatre/core': 0.6.2
       '@theatre/dataverse': 0.6.2
 
-  '@threejs-kit/instanced-sprite-mesh@2.5.1(@types/three@0.185.4)(three@0.185.1)':
+  '@threejs-kit/instanced-sprite-mesh@2.5.1(@types/three@0.187.0)(three@0.187.0)':
     dependencies:
       diet-sprite: 0.0.1
       earcut: 2.2.4
-      maath: 0.10.7(@types/three@0.185.4)(three@0.185.1)
-      three: 0.185.1
-      three-instanced-uniforms-mesh: 0.52.4(three@0.185.1)
-      troika-three-utils: 0.52.4(three@0.185.1)
+      maath: 0.10.7(@types/three@0.187.0)(three@0.187.0)
+      three: 0.187.0
+      three-instanced-uniforms-mesh: 0.52.4(three@0.187.0)
+      troika-three-utils: 0.52.4(three@0.187.0)
     transitivePeerDependencies:
       - '@types/three'
 
@@ -9701,13 +9707,13 @@ snapshots:
 
   '@types/stats.js@0.17.0': {}
 
-  '@types/three@0.185.4':
+  '@types/three@0.187.0':
     dependencies:
       '@dimforge/rapier3d-compat': 0.12.0
       '@tweenjs/tween.js': 23.1.3
       '@types/stats.js': 0.17.0
       '@types/webxr': 0.5.24
-      fflate: 0.8.2
+      fflate: 0.8.4
       meshoptimizer: 1.1.1
 
   '@types/unist@2.0.7': {}
@@ -10339,9 +10345,9 @@ snapshots:
       keyv: 5.6.0
       qified: 0.10.1
 
-  camera-controls@3.1.2(three@0.185.1):
+  camera-controls@3.1.2(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      three: 0.187.0
 
   caniuse-lite@1.0.30001606: {}
 
@@ -10895,8 +10901,6 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.2: {}
-
   fflate@0.8.4: {}
 
   figures@3.2.0:
@@ -11017,6 +11021,8 @@ snapshots:
   globster@1.0.1:
     dependencies:
       picomatch: 4.0.7
+
+  glsl-noise@0.0.0: {}
 
   glsl-tokenizer@2.1.5:
     dependencies:
@@ -11556,10 +11562,10 @@ snapshots:
     dependencies:
       svelte: 5.61.0(@typescript-eslint/types@8.76.0)
 
-  maath@0.10.7(@types/three@0.185.4)(three@0.185.1):
+  maath@0.10.7(@types/three@0.187.0)(three@0.187.0):
     dependencies:
-      '@types/three': 0.185.4
-      three: 0.185.1
+      '@types/three': 0.187.0
+      three: 0.187.0
 
   magic-string@0.26.7:
     dependencies:
@@ -11873,6 +11879,10 @@ snapshots:
   mdn-data@2.12.2: {}
 
   meow@14.1.0: {}
+
+  meshline@3.3.1(three@0.187.0):
+    dependencies:
+      three: 0.187.0
 
   meshoptimizer@0.25.0: {}
 
@@ -12719,9 +12729,9 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  postprocessing@6.37.7(three@0.185.1):
+  postprocessing@6.39.6(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      three: 0.187.0
 
   powershell-utils@0.2.1: {}
 
@@ -13561,46 +13571,46 @@ snapshots:
     dependencies:
       any-promise: 1.3.0
 
-  three-custom-shader-material@6.3.7(react@18.2.0)(three@0.185.1):
+  three-custom-shader-material@6.4.0(react@18.2.0)(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      three: 0.187.0
     optionalDependencies:
       react: 18.2.0
 
-  three-instanced-uniforms-mesh@0.52.4(three@0.185.1):
+  three-instanced-uniforms-mesh@0.52.4(three@0.187.0):
     dependencies:
-      three: 0.185.1
-      troika-three-utils: 0.52.4(three@0.185.1)
+      three: 0.187.0
+      troika-three-utils: 0.52.4(three@0.187.0)
 
-  three-mesh-bvh@0.9.1(three@0.185.1):
+  three-mesh-bvh@0.10.1(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      three: 0.187.0
 
-  three-perf@1.0.11(three@0.185.1):
+  three-perf@1.0.11(three@0.187.0):
     dependencies:
-      three: 0.185.1
-      troika-three-text: 0.52.4(three@0.185.1)
+      three: 0.187.0
+      troika-three-text: 0.52.4(three@0.187.0)
       tweakpane: 3.1.10
 
-  three.quarks@0.15.0(three@0.185.1):
+  three.quarks@0.18.0(three@0.187.0):
     dependencies:
       quarks.core: 0.15.0
-      three: 0.185.1
+      three: 0.187.0
 
   three@0.159.0: {}
 
-  three@0.185.1: {}
+  three@0.187.0: {}
 
-  threlte-uikit@2.0.0(@threlte/core@packages+core)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(three@0.185.1):
+  threlte-uikit@2.0.0(@threlte/core@packages+core)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(three@0.187.0):
     dependencies:
-      '@pmndrs/uikit': 1.0.64(three@0.185.1)
-      '@pmndrs/uikit-default': 1.0.64(three@0.185.1)
-      '@pmndrs/uikit-horizon': 1.0.64(three@0.185.1)
-      '@pmndrs/uikit-lucide': 1.0.64(three@0.185.1)
+      '@pmndrs/uikit': 1.0.64(three@0.187.0)
+      '@pmndrs/uikit-default': 1.0.64(three@0.187.0)
+      '@pmndrs/uikit-horizon': 1.0.64(three@0.187.0)
+      '@pmndrs/uikit-lucide': 1.0.64(three@0.187.0)
       '@preact/signals-core': 1.14.1
       '@threlte/core': link:packages/core
       svelte: 5.61.0(@typescript-eslint/types@8.76.0)
-      three: 0.185.1
+      three: 0.187.0
 
   through2@0.6.5:
     dependencies:
@@ -13652,33 +13662,33 @@ snapshots:
 
   trim-lines@3.0.1: {}
 
-  troika-three-text@0.47.2(three@0.185.1):
+  troika-three-text@0.52.4(three@0.187.0):
     dependencies:
       bidi-js: 1.0.2
-      three: 0.185.1
-      troika-three-utils: 0.47.2(three@0.185.1)
-      troika-worker-utils: 0.47.2
-      webgl-sdf-generator: 1.1.1
-
-  troika-three-text@0.52.4(three@0.185.1):
-    dependencies:
-      bidi-js: 1.0.2
-      three: 0.185.1
-      troika-three-utils: 0.52.4(three@0.185.1)
+      three: 0.187.0
+      troika-three-utils: 0.52.4(three@0.187.0)
       troika-worker-utils: 0.52.0
       webgl-sdf-generator: 1.1.1
 
-  troika-three-utils@0.47.2(three@0.185.1):
+  troika-three-text@0.54.0(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      bidi-js: 1.0.3
+      three: 0.187.0
+      troika-three-utils: 0.54.0(three@0.187.0)
+      troika-worker-utils: 0.54.0
+      webgl-sdf-generator: 1.1.1
 
-  troika-three-utils@0.52.4(three@0.185.1):
+  troika-three-utils@0.52.4(three@0.187.0):
     dependencies:
-      three: 0.185.1
+      three: 0.187.0
 
-  troika-worker-utils@0.47.2: {}
+  troika-three-utils@0.54.0(three@0.187.0):
+    dependencies:
+      three: 0.187.0
 
   troika-worker-utils@0.52.0: {}
+
+  troika-worker-utils@0.54.0: {}
 
   trough@2.1.0: {}
 
