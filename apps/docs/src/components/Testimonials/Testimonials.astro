@@ -10,9 +10,7 @@ interface Props {
 ---
 
 <div class:list={['columns-1 gap-6 md:columns-2 lg:columns-3', Astro.props.class ?? '']}>
-  {
-    testimonials.map((testimonial) => {
-      return <Testimonial testimonial={testimonial} />
-    })
-  }
+  {testimonials.map((testimonial) => {
+    return <Testimonial {testimonial} />
+  })}
 </div>

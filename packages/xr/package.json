@@ -39,7 +39,7 @@
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-mkcert": "^1.17.5"
+    "vite-plugin-mkcert": "^2.1.0"
   },
   "peerDependencies": {
     "svelte": ">=5",

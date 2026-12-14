@@ -42,49 +42,39 @@ const webglTooltip = webgpu
   title={`${title} | ${category}`}
   {description}
 >
-  <h6>
-    {category}
-  </h6>
+  <h6>{category}</h6>
   <div class="flex flex-wrap items-center gap-1">
-    <h1>
-      {title}
-    </h1>
+    <h1>{title}</h1>
 
-    {
-      webgl && (
-        <Pill
-          label="webgl"
-          color="orange"
-          href={webgpu ? undefined : webgpuHref}
-          tooltip={webglTooltip}
-        />
-      )
-    }
+    {webgl && (
+      <Pill
+        label="webgl"
+        color="orange"
+        href={webgpu ? undefined : webgpuHref}
+        tooltip={webglTooltip}
+      />
+    )}
 
-    {
-      webgpu && (
-        <Pill
-          label="webgpu"
-          color="blue"
-          href={webgpuHref}
-          tooltip={`${title} works with WebGPU and is available from the ${category}/webgpu export.`}
-        />
-      )
-    }
+    {webgpu && (
+      <Pill
+        label="webgpu"
+        color="blue"
+        href={webgpuHref}
+        tooltip={`${title} works with WebGPU and is available from the ${category}/webgpu export.`}
+      />
+    )}
   </div>
 
   <Content components={{ pre: MdxCode }} />
 
-  {
-    componentSignature && (
-      <div class="mt-12">
-        <ComponentSignature
-          componentName={title}
-          signature={componentSignature}
-        />
-      </div>
-    )
-  }
+  {componentSignature && (
+    <div class="mt-12">
+      <ComponentSignature
+        componentName={title}
+        signature={componentSignature}
+      />
+    </div>
+  )}
 
   <QuickNav />
 </DocsLayout>

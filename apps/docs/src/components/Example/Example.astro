@@ -56,42 +56,38 @@ const hidePreview = Astro.props.hidePreview ?? false
 ---
 
 <>
-  {
-    !hidePreview && (
-      <SvelteWrapper
-        hideStackblitz={Astro.props.hideStackblitz}
-        class={Astro.props.previewClass}
-        hideCode={hideCode}
-        path={Astro.props.path}
-        client:load
-        files={files}
-        iframe={Astro.props.iframe ?? true}
-      />
-    )
-  }
+  {!hidePreview && (
+    <SvelteWrapper
+      hideStackblitz={Astro.props.hideStackblitz}
+      class={Astro.props.previewClass}
+      {hideCode}
+      path={Astro.props.path}
+      client:load
+      {files}
+      iframe={Astro.props.iframe ?? true}
+    />
+  )}
 
-  {
-    !hideCode && (
-      <CodeWrapper
-        showFile={Astro.props.showFile}
-        expanded={hidePreview || (Astro.props.expandCode ?? false)}
-        hidePreview={hidePreview}
-        client:load
-        filePaths={Object.keys(filteredModules).map(relativize)}
-      >
-        {Object.entries(filteredModules).map(([path, mod]) => (
-          <div
-            data-path={relativize(path)}
-            class="h-full"
-          >
-            <Code
-              code={mod}
-              lang={(path.split('.').pop() ?? 'svelte') as any}
-              class="mt-0! mb-0! h-full rounded-none border-none"
-            />
-          </div>
-        ))}
-      </CodeWrapper>
-    )
-  }
+  {!hideCode && (
+    <CodeWrapper
+      showFile={Astro.props.showFile}
+      expanded={hidePreview || (Astro.props.expandCode ?? false)}
+      {hidePreview}
+      client:load
+      filePaths={Object.keys(filteredModules).map(relativize)}
+    >
+      {Object.entries(filteredModules).map(([path, mod]) => (
+        <div
+          data-path={relativize(path)}
+          class="h-full"
+        >
+          <Code
+            code={mod}
+            lang={(path.split('.').pop() ?? 'svelte') as any}
+            class="mt-0! mb-0! h-full rounded-none border-none"
+          />
+        </div>
+      ))}
+    </CodeWrapper>
+  )}
 </>

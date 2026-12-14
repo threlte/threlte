@@ -38,7 +38,7 @@
     "@types/node": "catalog:",
     "@types/three": "catalog:",
     "@yushijinhun/three-minifier-rollup": "catalog:",
-    "birpc": "^0.2.19",
+    "birpc": "^4.2.0",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
@@ -50,12 +50,12 @@
     "svelte-check": "catalog:",
     "three": "catalog:",
     "tslib": "catalog:",
-    "tsup": "^8.3.5",
+    "tsup": "^9.0.0",
     "tweakpane": "4.0.5",
     "typescript": "5.4.5",
     "typescript-eslint": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-inspect": "0.8.6",
+    "vite-plugin-inspect": "^12.1.0",
     "vitest": "catalog:"
   },
   "peerDependencies": {
@@ -133,6 +133,6 @@
     "kleur": "^4.1.5",
     "magic-string": "^0.30.10",
     "svelte-tweakpane-ui": "catalog:",
-    "vite-dev-rpc": "^1.1.0"
+    "vite-dev-rpc": "^2.0.0"
   }
 }

@@ -28,12 +28,8 @@ const { Content } = await render(entry)
   title={`${title} | Learn Threlte`}
   {description}
 >
-  <h6>
-    {category}
-  </h6>
-  <h1>
-    {title}
-  </h1>
+  <h6>{category}</h6>
+  <h1>{title}</h1>
 
   <Content components={{ pre: MdxCode }} />
 

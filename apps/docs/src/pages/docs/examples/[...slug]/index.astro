@@ -29,12 +29,8 @@ const title = entry.id.split('/').pop()?.split('.')[0]
   {entry}
   title={`${title} | Threlte Example`}
 >
-  <h6>
-    {category}
-  </h6>
-  <h1>
-    {title}
-  </h1>
+  <h6>{category}</h6>
+  <h1>{title}</h1>
 
   <Content components={{ pre: MdxCode }} />
 

@@ -6,7 +6,7 @@ import { sveltekit } from '@sveltejs/kit/vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { playwright } from '@vitest/browser-playwright'
 
-const packageRoot = __dirname
+const packageRoot = import.meta.dirname
 const workspaceRoot = searchForWorkspaceRoot(packageRoot)
 
 export default defineConfig(({ mode }) => ({
