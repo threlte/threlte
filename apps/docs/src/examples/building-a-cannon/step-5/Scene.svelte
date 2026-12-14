@@ -4,7 +4,7 @@
   import { OrbitControls, SoftShadows } from '@threlte/extras'
   import { Collider, Debug, RigidBody } from '@threlte/rapier'
   import Cannon from '../shared/Cannon.svelte'
-  import { BARREL_LENGTH, PIVOT_HEIGHT, PIVOT_X } from '../shared/cannon'
+  import { BALL_RADIUS, FULL_POWER, muzzleAt } from '../shared/cannon'
   import { createWall } from '../shared/wall'
 
   type Props = {
@@ -18,23 +18,11 @@
 
   const bricks = createWall()
 
-  // The shot leaves along the barrel, so the aim angle is the launch angle and
-  // the impulse direction falls straight out of it. Only the forward part of
-  // the barrel reaches past the trunnions.
-  const MUZZLE_FROM_PIVOT = BARREL_LENGTH * 0.66
-
-  // The power slider is a multiplier so its whole range reads on screen: 1 is
-  // a full-strength shot and 0.1 barely leaves the barrel.
-  const FULL_POWER = 28
-  const BALL_RADIUS = 0.24
-
   const aimRad = $derived((aim * Math.PI) / 180)
-  const reach = $derived(MUZZLE_FROM_PIVOT + BALL_RADIUS + 0.05)
-  const muzzle = $derived<[number, number, number]>([
-    PIVOT_X + Math.cos(aimRad) * reach,
-    PIVOT_HEIGHT + Math.sin(aimRad) * reach,
-    0
-  ])
+
+  // The barrel geometry, the ball's size and the shot's strength live in
+  // shared/cannon.ts, so the muzzle position is derived rather than repeated.
+  const muzzle = $derived(muzzleAt(aimRad))
 
   let ball = $state<RapierRigidBody | undefined>()
   let firedFor = 0
@@ -44,6 +32,7 @@
     const body = ball
     if (!body || fireSignal === 0 || firedFor === fireSignal) return
     firedFor = fireSignal
+    // The shot leaves along the barrel, so the aim angle is the launch angle.
     body.applyImpulse(
       { x: Math.cos(aimRad) * power * FULL_POWER, y: Math.sin(aimRad) * power * FULL_POWER, z: 0 },
       true

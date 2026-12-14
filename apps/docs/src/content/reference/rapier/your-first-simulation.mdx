@@ -135,6 +135,11 @@ first so the keys reach it. The power slider is a multiplier on a tuned base
 impulse rather than a raw physics value, so its whole range stays perceptible:
 `1` is a full-strength shot and `0.1` barely clears the muzzle.
 
+The numbers behind that all live in `shared/cannon.ts` in this example: the
+barrel geometry, the ball's `BALL_RADIUS`, and `FULL_POWER`, the base impulse.
+The muzzle position is worked out from the geometry rather than repeated, and
+`FULL_POWER` is the one number to turn if your shots land short.
+
 <Example path="building-a-cannon/step-4" />
 
 The ball's `density` is doing quiet but important work here. At this radius,
@@ -195,6 +200,7 @@ around — it reports what passes through it:
 const scored = new Set<number>()
 
 const onsensorenter = (event) => {
+  // The body that crossed the sensor — not the sensor's own body.
   const body = event.targetRigidBody
   // The shot crosses the line too, so only tagged bricks count.
   if (!body || !body.userData?.brick) return
@@ -203,6 +209,10 @@ const onsensorenter = (event) => {
   onscore()
 }
 ```
+
+`targetRigidBody` is the body that walked into the sensor, which is why it's the
+brick and not the sensor: an intersection always reports the _other_ half of the
+pair.
 
 Two guards there, and both exist because of something that actually went wrong.
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Canvas } from '@threlte/core'
   import { World } from '@threlte/rapier'
-  import { Button, Checkbox, Pane, Slider } from 'svelte-tweakpane-ui'
+  import CannonControls from '../shared/CannonControls.svelte'
   import Scene from './Scene.svelte'
 
   // The wall's size lives here so the score total is derived from it rather
@@ -20,55 +20,17 @@
   let score = $state(0)
 </script>
 
-<svelte:window
-  onkeydown={(e) => {
-    // Ignore keys meant for the panel, or space would double-fire a focused button.
-    if (e.target instanceof HTMLElement && ['INPUT', 'BUTTON'].includes(e.target.tagName)) return
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-      e.preventDefault()
-      aim = Math.min(85, Math.max(0, aim + (e.key === 'ArrowUp' ? 1 : -1)))
-    } else if (e.key === ' ') {
-      e.preventDefault()
-      fireSignal += 1
-    }
+<CannonControls
+  bind:debug
+  bind:aim
+  bind:power
+  onfire={() => (fireSignal += 1)}
+  onreset={() => {
+    fireSignal = 0
+    score = 0
+    resetKey += 1
   }}
 />
-
-<Pane
-  position="fixed"
-  title="Cannon"
->
-  <Checkbox
-    bind:value={debug}
-    label="Debug"
-  />
-  <Slider
-    bind:value={aim}
-    label="Aim"
-    min={0}
-    max={85}
-    step={1}
-  />
-  <Slider
-    bind:value={power}
-    label="Power"
-    min={0.1}
-    max={1}
-    step={0.05}
-  />
-  <Button
-    title="Fire"
-    on:click={() => (fireSignal += 1)}
-  />
-  <Button
-    title="Reset"
-    on:click={() => {
-      fireSignal = 0
-      score = 0
-      resetKey += 1
-    }}
-  />
-</Pane>
 
 <div class="score">
   <span class="score-value">{score}</span>
