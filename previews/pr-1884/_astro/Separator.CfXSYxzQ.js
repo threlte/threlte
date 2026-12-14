@@ -1,1 +1,0 @@
-import"./disclose-version.BxeJT8TC.js";import"./legacy.BjH71FRg.js";import{i as a,t}from"./client.D3-AfC3B.js";import{t as i}from"./Blade.CifPSw3_.js";function l(o,r){const s=t(r,["children","$$slots","$$events","$$legacy"]),p=t(s,[]),e={view:"separator"};i(o,a({get options(){return e}},()=>p))}export{l as t};
