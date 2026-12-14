@@ -9,8 +9,7 @@ webgpu: true
 componentSignature:
   {
     extends:
-      { type: 'OrbitControls', url: 'https://threejs.org/docs/#examples/controls/OrbitControls' },
-    props: [{ name: 'camera', type: 'THREE.Camera' }]
+      { type: 'OrbitControls', url: 'https://threejs.org/docs/#examples/controls/OrbitControls' }
   }
 ---
 
@@ -34,6 +33,10 @@ be passed explicitly via the `camera` prop.
 This example shows off just a few of the configurable properties of
 `<OrbitControls>`. To see all 30+ properties, consult the [Three.js
 docs](https://threejs.org/docs/#examples/en/controls/OrbitControls).
+
+Enable `autoRotate` and adjust `autoRotateSpeed` to change the automatic orbit
+speed. The `rotateSpeed` setting controls how fast the camera rotates when
+you drag.
 
 ## Usage
 

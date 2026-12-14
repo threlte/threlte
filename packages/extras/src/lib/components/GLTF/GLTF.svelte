@@ -6,19 +6,6 @@
   import type { ThrelteGltf } from '../../types/types.js'
   import type { GltfProps } from './types.js'
 
-  type Props = GltfProps & {
-    gltf?: ThrelteGltf | undefined
-    // `nodes`/`materials` are typed as `Record<string, any>` for the same
-    // reason as `useGltf`'s default `Graph`: they let consumers reach into the
-    // scene graph (e.g. `nodes.SomeMesh.geometry`) without casting. Unlike the
-    // hook, this component isn't generic, so there's no way to supply a typed
-    // `Graph` — a strict type here would be unusable and impossible to override.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    materials?: Record<string, any>
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    nodes?: Record<string, any>
-  }
-
   let {
     url,
     dracoLoader,
@@ -34,12 +21,13 @@
     parser = $bindable(),
     materials = $bindable(),
     nodes = $bindable(),
+    ref = $bindable(),
     onload,
     onunload,
     onerror,
     children,
     ...props
-  }: Props = $props()
+  }: GltfProps = $props()
 
   const loader = useGltf(
     untrack(() => ({
@@ -100,6 +88,7 @@
 {#if scene}
   <T
     is={scene}
+    bind:ref
     {...props}
   >
     {@render children?.({ ref: scene })}

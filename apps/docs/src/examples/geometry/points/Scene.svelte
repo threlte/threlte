@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { Align, OrbitControls, PointsMaterial } from '@threlte/extras'
   import { BufferAttribute, BufferGeometry } from 'three'
@@ -42,7 +43,7 @@
   position={[50, 50, 50]}
   fov={15}
 >
-  <OrbitControls autoRotate />
+  <OrbitControls autoRotate={!prefersReducedMotion.current} />
 </T.PerspectiveCamera>
 
 <T.DirectionalLight

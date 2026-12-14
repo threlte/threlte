@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import {
     Grid,
@@ -32,7 +33,7 @@
   position={[10, 10, 10]}
 >
   <OrbitControls
-    autoRotate={!debug}
+    autoRotate={!debug && !prefersReducedMotion.current}
     autoRotateSpeed={0.15}
     enableDamping
   />

@@ -1,5 +1,43 @@
 # @threlte/extras
 
+## 9.24.0
+
+### Minor Changes
+
+- b723e7a: Add WebGPU support to `<AnimatedSpriteMaterial>`, a `sheet` prop with `useAnimatedSpriteSheet` for sharing spritesheets, and fix frame timing, `flipX` and packed sheets.
+
+## 9.23.2
+
+### Patch Changes
+
+- 56e91ec: Fix `<TransformControls>` dropping the grabbed axis on drag start when the target is passed via the `object` prop, which left the object unmovable
+
+## 9.23.1
+
+### Patch Changes
+
+- 2a08a85: Fix `delay` on `<AnimatedSpriteMaterial>` starting the animation early, and restart its timing when the animation changes
+- f451d41: Declare component props as interfaces, restoring typed props on components that used `Omit<Props<…>>` and on the `webgpu` entrypoint
+- 2a08a85: Document every component prop with accurate JSDoc and defaults
+- 2a08a85: Fix `falloff` having no effect on `<FakeGlowMaterial>`
+- 2a08a85: Fix `bind:ref` on `<GLTF>`
+- 2a08a85: Fix `saturation` having no effect on `<ImageMaterial>`
+- 2a08a85: Fix `onrendered` never being called on `<Text3DGeometry>`
+- 748196a: Fix `bind:ref` on `<TransformControls>`
+
+## 9.23.0
+
+### Minor Changes
+
+- 4ae9faa: Fix `<Grid>` z-fighting with geometry resting on the grid plane and add a `depthWrite` prop that defaults to `false`
+
+## 9.22.4
+
+### Patch Changes
+
+- 23d2626: Fix `<Gizmo>` recompiling the output pipeline every frame and clearing tone mapping behind the widget under `WebGPURenderer`
+- 23d2626: Fix `<View>` rendering vertically mirrored under `WebGPURenderer`
+
 ## 9.22.3
 
 ### Patch Changes
