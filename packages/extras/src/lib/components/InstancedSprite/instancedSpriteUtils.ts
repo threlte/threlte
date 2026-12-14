@@ -28,7 +28,7 @@ const from = <T extends SpritesheetMetadata>(
   meta: Readonly<SpritesheetMetadata>
 ): {
   useInstancedSprite: () => InstancedSpriteUserCtx<UseSpriteMetaConfig<T>>
-  spritesheet: ReturnType<typeof builder.build>
+  spritesheet: ReturnType<ReturnType<typeof createSpritesheet>['build']>
 } => {
   const builder = createSpritesheet()
 
