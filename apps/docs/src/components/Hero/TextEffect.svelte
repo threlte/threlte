@@ -1,5 +1,5 @@
 <script lang="ts">
-  import anime from 'animejs'
+  import { createTimeline, type Timeline } from 'animejs'
   import { clamp, mapLinear } from 'three/src/math/MathUtils.js'
 
   interface Props {
@@ -30,45 +30,41 @@
     ...rest
   }: Props = $props()
 
-  let timeline: anime.AnimeTimelineInstance | undefined = $state()
+  let timeline: Timeline | undefined = $state()
 
   let completeDuration = $state(0)
 
   const initializeTimeline = () => {
-    timeline = anime.timeline({ autoplay: false })
+    timeline = createTimeline({ autoplay: false })
 
     if (type === 'fade-up-skew-individual') {
       // get all letter elements
-      timeline.add({
-        targets: `#${id} .letter`,
+      timeline.add(`#${id} .letter`, {
         translateY: [30, 0],
         skewY: [10, 0],
         opacity: [0, 1],
-        easing: 'easeOutCubic',
+        ease: 'outCubic',
         duration: 1000,
-        delay: (_el, i) => 50 * (i + 1)
+        delay: (_el, i) => 50 * ((i ?? 0) + 1)
       })
     } else if (type === 'fade-individual') {
-      timeline.add({
-        targets: `#${id} .letter`,
+      timeline.add(`#${id} .letter`, {
         opacity: [0, 1],
-        easing: 'easeOutCubic',
+        ease: 'outCubic',
         duration: 1000,
-        delay: (_el, i) => 150 * (i + 1)
+        delay: (_el, i) => 150 * ((i ?? 0) + 1)
       })
     } else if (type === 'fade') {
-      timeline.add({
-        targets: `#${id} .letter`,
+      timeline.add(`#${id} .letter`, {
         opacity: [0, 1],
-        easing: 'easeOutCubic',
+        ease: 'outCubic',
         duration: 1000
       })
     } else if (type === 'fade-up') {
-      timeline.add({
-        targets: `#${id} .letter`,
+      timeline.add(`#${id} .letter`, {
         opacity: [0, 1],
         translateY: [5, 0],
-        easing: 'easeOutCubic',
+        ease: 'outCubic',
         duration: 1000
       })
     }
