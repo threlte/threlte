@@ -17,7 +17,6 @@
       '@sveltejs/kit': '^3.5.3',
       '@sveltejs/package': '^3.0.3',
       '@sveltejs/vite-plugin-svelte': '^7.3.3',
-      '@yushijinhun/three-minifier-rollup': '^0.4.0',
       'eslint-plugin-svelte': '^3.24.1',
       'globals': '^17.15.0',
       'prettier': '^3.10.3',
@@ -26,7 +25,6 @@
       'rimraf': '^6.1.5',
       'svelte-check': '^4.8.0',
       'svelte-tweakpane-ui': '^1.6.4',
-      'tslib': '^2.9.1',
       'type-fest': '^6.0.3',
       'typescript-eslint': '^8.76.0',
       '@threlte/test': '^2.1.0'

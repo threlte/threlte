@@ -89,9 +89,6 @@ export default defineConfig({
     build: {
       target: 'esnext',
       minify: 'esbuild',
-      terserOptions: {
-        keep_classnames: true
-      },
       rollupOptions: {
         external: ['sharp'],
         output: {
