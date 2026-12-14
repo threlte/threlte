@@ -1,5 +1,11 @@
 # @threlte/extras
 
+## 9.24.0
+
+### Minor Changes
+
+- b723e7a: Add WebGPU support to `<AnimatedSpriteMaterial>`, a `sheet` prop with `useAnimatedSpriteSheet` for sharing spritesheets, and fix frame timing, `flipX` and packed sheets.
+
 ## 9.23.2
 
 ### Patch Changes
