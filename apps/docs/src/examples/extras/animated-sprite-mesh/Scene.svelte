@@ -1,6 +1,8 @@
 <script lang="ts">
   import { T } from '@threlte/core'
   import { Grid, OrbitControls, Sky, AnimatedSpriteMaterial } from '@threlte/extras'
+  let visible = $state(true)
+  setTimeout(() => (visible = false), 4000)
 </script>
 
 <T.OrthographicCamera
@@ -55,7 +57,7 @@
 >
   <AnimatedSpriteMaterial
     animation="Idle_Left"
-    textureUrl="/textures/sprites/punk.png"
+    textureUrl={visible ? "/textures/sprites/punk.png" : undefined}
     dataUrl="/textures/sprites/punk.json"
   />
   <T.PlaneGeometry />

@@ -3,6 +3,7 @@
   import {
     DoubleSide,
     MeshBasicMaterial,
+    type MeshDepthMaterial,
     RGBADepthPacking,
     SpriteMaterial,
     type Texture
@@ -30,6 +31,7 @@
     columns = undefined,
     totalFrames = 0,
     is,
+    visible = true,
     ref = $bindable(),
 
     onload,
@@ -40,7 +42,7 @@
     ...props
   }: AnimatedSpriteProps = $props()
 
-  const { invalidate } = useThrelte()
+  const { colorSpace, invalidate } = useThrelte()
   const parent = useParent()
   const isMesh = $derived($parent !== undefined && isInstanceOf($parent, 'Mesh'))
   const material = $derived(is ?? (isMesh ? new MeshBasicMaterial() : new SpriteMaterial()))
@@ -119,17 +121,38 @@
     const current = sprite.sheet
     const currentFilter = filter
 
-    if (!current) return
+    if (!current) {
+      texture = undefined
+      return
+    }
 
     const copy = current.acquireTexture(currentFilter).clone()
+    // Matching the output's color space passes the sheet's pixels through unchanged.
+    copy.colorSpace = colorSpace.current
     copy.matrixAutoUpdate = false
     copy.needsUpdate = true
     texture = copy
 
     return () => {
+      texture = undefined
       copy.dispose()
       current.releaseTexture(currentFilter)
     }
+  })
+
+  // The material stays attached but hidden until there's a frame to draw, so
+  // nothing is drawn or casts a shadow in the meantime.
+  const shown = $derived(texture !== undefined && sprite.frame >= 0)
+
+  let depthMaterial = $state.raw<MeshDepthMaterial>()
+
+  // WebGL compiles a different shader with and without a map, and doesn't
+  // notice the map being added or removed by itself.
+  const hasMap = $derived(texture !== undefined)
+  $effect(() => {
+    void hasMap
+    material.needsUpdate = true
+    if (depthMaterial) depthMaterial.needsUpdate = true
   })
 
   // Redraws when the texture or `flipX` changes; frame changes draw themselves.
@@ -151,32 +174,35 @@
   export const pause = sprite.pause
 </script>
 
-{#if texture && isMesh}
+{#if isMesh}
   <T
     is={material}
     bind:ref
-    map={texture}
+    map={texture ?? null}
     toneMapped={false}
     side={DoubleSide}
     shadowSide={DoubleSide}
     {transparent}
     {alphaTest}
     {...props}
+    visible={visible && shown}
   />
   <T.MeshDepthMaterial
+    bind:ref={depthMaterial}
     attach="customDepthMaterial"
     depthPacking={RGBADepthPacking}
-    map={texture}
+    map={texture ?? null}
     {alphaTest}
   />
-{:else if texture}
+{:else}
   <T
     is={material}
     bind:ref
-    map={texture}
+    map={texture ?? null}
     toneMapped={false}
     {transparent}
     {alphaTest}
     {...props}
+    visible={visible && shown}
   />
 {/if}

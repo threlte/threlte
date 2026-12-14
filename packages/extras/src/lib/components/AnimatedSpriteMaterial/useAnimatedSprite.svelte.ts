@@ -94,7 +94,14 @@ export const useAnimatedSprite = (
 
   // A new sheet or animation starts again from its first frame.
   $effect(() => {
-    if (!sheet) return
+    if (!sheet) {
+      // Nothing to show, so stop playing the old sheet's frames.
+      untrack(() => {
+        player.setFrames([], [])
+        playing = false
+      })
+      return
+    }
 
     const frames = sheet.frames(props.animation, props.startFrame, props.endFrame)
     const { autoplay } = props

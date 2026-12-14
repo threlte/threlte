@@ -109,7 +109,10 @@ export class SpritePlayer {
 
   #duration(frame: number) {
     const duration = this.#durations[frame]
-    // Infinity when fps is 0, which holds the frame instead of looping forever.
-    return duration > 0 ? duration : 1 / this.#settings.fps
+    if (duration > 0) return duration
+
+    // A speed of 0, below 0 or infinite holds the frame instead of looping forever.
+    const fps = this.#settings.fps
+    return fps > 0 && fps < Infinity ? 1 / fps : Infinity
   }
 }

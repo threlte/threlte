@@ -34,6 +34,7 @@
     columns = undefined,
     totalFrames = 0,
     is,
+    visible = true,
     ref = $bindable(),
 
     onload,
@@ -89,7 +90,8 @@
     corner.add(halfTexel),
     corner.add(size).sub(halfTexel)
   )
-  const map = sample(new Texture(), frameUV)
+  const placeholder = new Texture()
+  const map = sample(placeholder, frameUV)
 
   // Shadows take their alpha from the color node too, so they keep the sprite's shape.
   const colorNode = vec4(materialColor, 1).mul(map)
@@ -147,17 +149,28 @@
     showFrame
   )
 
+  // The material stays attached but hidden until there's a frame to draw, so
+  // nothing is drawn or casts a shadow in the meantime.
+  const shown = $derived(texture !== undefined && sprite.frame >= 0)
+
   $effect(() => {
     const current = sprite.sheet
     const currentFilter = filter
 
-    if (!current) return
+    if (!current) {
+      texture = undefined
+      return
+    }
 
     texture = map.value = current.acquireTexture(currentFilter)
     halfTexel.value.set(0.5 / current.width, 0.5 / current.height)
     invalidate()
 
-    return () => current.releaseTexture(currentFilter)
+    return () => {
+      texture = undefined
+      map.value = placeholder
+      current.releaseTexture(currentFilter)
+    }
   })
 
   $effect(() => {
@@ -181,7 +194,7 @@
   export const pause = sprite.pause
 </script>
 
-{#if texture && isMesh}
+{#if isMesh}
   <T
     is={material}
     bind:ref={() => ref as NodeMaterial | undefined, (value) => (ref = value)}
@@ -192,8 +205,9 @@
     {transparent}
     {alphaTest}
     {...props}
+    visible={visible && shown}
   />
-{:else if texture}
+{:else}
   <T
     is={material}
     bind:ref={() => ref as NodeMaterial | undefined, (value) => (ref = value)}
@@ -202,5 +216,6 @@
     {transparent}
     {alphaTest}
     {...props}
+    visible={visible && shown}
   />
 {/if}

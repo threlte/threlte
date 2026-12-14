@@ -13,6 +13,8 @@
     textureUrl: '/textures/sprites/punk.png',
     dataUrl: '/textures/sprites/punk.json'
   })
+  let visible = $state(true)
+  setTimeout(() => (visible = false), 4000)
 </script>
 
 <T.OrthographicCamera
@@ -71,7 +73,7 @@
     receiveShadow
   >
     <AnimatedSpriteMaterial
-      sheet={punk.current}
+      sheet={visible ? punk.current : undefined}
       animation="Idle_Left"
       flipX={index === 1}
     />

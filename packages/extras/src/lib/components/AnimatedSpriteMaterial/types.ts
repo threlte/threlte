@@ -2,7 +2,7 @@ import type { Props } from '@threlte/core'
 import { Material } from 'three'
 import type { AnimatedSpriteSheet } from './AnimatedSpriteSheet.js'
 
-export type Frame = {
+export interface Frame {
   frame: { x: number; y: number; w: number; h: number }
   spriteSourceSize: { x: number; y: number; w: number; h: number }
   sourceSize: { w: number; h: number }
@@ -11,14 +11,14 @@ export type Frame = {
   duration?: number
 }
 
-type FrameTag = {
+interface FrameTag {
   name: string
   from: number
   to: number
   direction: string
 }
 
-type SpriteJsonMeta = {
+interface SpriteJsonMeta {
   app: string
   image: string
   version: string
@@ -28,12 +28,12 @@ type SpriteJsonMeta = {
   frameTags?: FrameTag[]
 }
 
-export type SpriteJsonHashData = {
+export interface SpriteJsonHashData {
   frames: Record<string, Frame>
   meta: SpriteJsonMeta
 }
 
-export type SpriteJsonArrayData = {
+export interface SpriteJsonArrayData {
   frames: (Frame & { filename: string })[]
   meta: SpriteJsonMeta
 }
@@ -42,7 +42,7 @@ export type SpriteJsonArrayData = {
 export type SpriteJsonData = SpriteJsonHashData | SpriteJsonArrayData
 
 /** Where a spritesheet comes from: an image, plus JSON data or a grid layout. */
-export type AnimatedSpriteSheetSource = {
+export interface AnimatedSpriteSheetSource {
   /** The URL of the spritesheet image. */
   textureUrl: string
 

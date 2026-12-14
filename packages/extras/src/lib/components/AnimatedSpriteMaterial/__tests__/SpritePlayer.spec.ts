@@ -167,11 +167,13 @@ describe('SpritePlayer', () => {
     expect(player.frame).toBe(5)
   })
 
-  it('holds the frame when fps is 0', () => {
-    const { player } = setup({ fps: 0 })
+  it.each([0, -10, Infinity, NaN])('holds the frame when fps is %s', (fps) => {
+    const { player, onloop } = setup({ fps })
     player.setFrames([0, 1], durations(NaN, NaN))
     player.play()
     expect(player.update(100)).toBe(false)
+    expect(player.frame).toBe(0)
+    expect(onloop).not.toHaveBeenCalled()
   })
 
   it('has nothing to show or play without frames', () => {
