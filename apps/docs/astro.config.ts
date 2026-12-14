@@ -65,7 +65,8 @@ export default defineConfig({
         $styles: resolve('./src/styles'),
         $assets: resolve('./src/assets'),
         $examples: resolve('./src/examples'),
-        $hooks: resolve('./src/hooks')
+        $hooks: resolve('./src/hooks'),
+        'gl-noise': resolve('./node_modules/gl-noise/build/glNoise.m.js')
       }
     },
     // Use https and generate a cert to allow XR debugging.
