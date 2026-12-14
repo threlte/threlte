@@ -141,6 +141,7 @@ These docs describe Threlte 8, the current stable major version. Threlte 7 docs 
 ### @threlte/rapier
 
 - [Getting Started](https://threlte.xyz/docs/reference/rapier/getting-started)
+- [Your First Simulation](https://threlte.xyz/docs/reference/rapier/your-first-simulation)
 - [Physics Framerate](https://threlte.xyz/docs/reference/rapier/framerate)
 - [<World>](https://threlte.xyz/docs/reference/rapier/world)
 - [<RigidBody>](https://threlte.xyz/docs/reference/rapier/rigid-body)
