@@ -12,7 +12,7 @@ export const BALL_RADIUS = 0.24
 
 // The power slider is a multiplier so its whole range reads on screen: 1 is
 // a full-strength shot and 0.1 barely leaves the barrel. This is the base
-// impulse, so it is the one number to turn if shots land short of the wall.
+// impulse, so it is the one number to tune if shots land short of the wall.
 export const FULL_POWER = 3
 
 // The shot leaves along the barrel, so the aim angle is the launch angle and
