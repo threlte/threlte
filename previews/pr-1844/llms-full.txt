@@ -4843,6 +4843,11 @@ first so the keys reach it. The power slider is a multiplier on a tuned base
 impulse rather than a raw physics value, so its whole range stays perceptible:
 `1` is a full-strength shot and `0.1` barely clears the muzzle.
 
+The numbers behind that all live in `shared/cannon.ts` in this example: the
+barrel geometry, the ball's `BALL_RADIUS`, and `FULL_POWER`, the base impulse.
+The muzzle position is worked out from the geometry rather than repeated, and
+`FULL_POWER` is the one number to turn if your shots land short.
+
 <Example path="building-a-cannon/step-4" />
 
 The ball's `density` is doing quiet but important work here. At this radius,
@@ -4903,6 +4908,7 @@ around — it reports what passes through it:
 const scored = new Set<number>()
 
 const onsensorenter = (event) => {
+  // The body that crossed the sensor — not the sensor's own body.
   const body = event.targetRigidBody
   // The shot crosses the line too, so only tagged bricks count.
   if (!body || !body.userData?.brick) return
@@ -4911,6 +4917,10 @@ const onsensorenter = (event) => {
   onscore()
 }
 ```
+
+`targetRigidBody` is the body that walked into the sensor, which is why it's the
+brick and not the sensor: an intersection always reports the _other_ half of the
+pair.
 
 Two guards there, and both exist because of something that actually went wrong.
 
@@ -10852,13 +10862,22 @@ URL: https://threlte.xyz/previews/pr-1844/docs/reference/extras/animated-sprite-
 
 Provides animation tools for spritesheets.
 
-<Example path="extras/animated-sprite-material" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/animated-sprite-material" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/animated-sprite-material-webgpu" />
+  </Tab>
+</Tabs>
+
+The sprite isn't tone mapped, so it keeps the spritesheet's colors. On WebGPU, tone mapping applies to the whole frame and a material's `toneMapped` has no effect: pass `toneMapping={NoToneMapping}` to `<Canvas>` to keep the colors exact, as the WebGPU example does.
 
 This material is most easily used by passing it a [spritesheet](https://www.aseprite.org/docs/sprite-sheet/) URL and a [JSON metadata file](https://gist.github.com/dacap/db18e5747a4b6e208d3c) URL.
 
-Currently, JSON metadata using [Aseprite's](https://www.aseprite.org/) [hash export format](https://www.aseprite.org/docs/cli/#data) is supported.
+JSON metadata from [Aseprite](https://www.aseprite.org/), in its hash or array [export format](https://www.aseprite.org/docs/cli/#data), is supported. Frames are read from wherever the data places them, so packed sheets work as well as grids. Trimmed or rotated frames aren't supported.
 
-Animation names [from tags](https://www.aseprite.org/docs/tags) can be used to transition to specific animations in the spritesheet.
+Animation names [from tags](https://www.aseprite.org/docs/tags) can be used to transition to specific animations in the spritesheet. Tags play in their direction: forward, reverse, pingpong or pingpong_reverse. Each frame is shown for its own duration from the data, falling back to `fps`.
 
 ```svelte {4,5}+
 <T.Sprite>
@@ -10901,11 +10920,48 @@ Additionally, if a sheet with no JSON supplied has multiple animations, start an
 </T.Sprite>
 ```
 
+## Sharing a spritesheet
+
+Sprites given the same `textureUrl` and `dataUrl` (or grid props) load the sheet once and share its texture and frame data.
+
+To load a sheet once and pass it to many sprites, call `useAnimatedSpriteSheet` and give its `current` to the `sheet` prop instead of the URLs. `current` is `undefined` until the sheet has loaded, and the sprites show nothing until then.
+
+```svelte
+<script>
+  import { AnimatedSpriteMaterial, useAnimatedSpriteSheet } from '@threlte/extras'
+
+  const sheet = useAnimatedSpriteSheet({
+    textureUrl: './punk.png',
+    dataUrl: './punk.json'
+  })
+</script>
+
+{#each enemies as enemy}
+  <T.Sprite position={enemy.position}>
+    <AnimatedSpriteMaterial
+      sheet={sheet.current}
+      animation={enemy.animation}
+    />
+  </T.Sprite>
+{/each}
+```
+
+The hook is [suspense-ready](/docs/reference/extras/suspense): if the component that calls it is inside a `<Suspense>`, that boundary shows its fallback until the sheet has loaded.
+
+## Meshes and shadows
+
 `<AnimatedSpriteMaterial>` can be attached to a `<T.Sprite>` as well as a `<T.Mesh>`.
 
-<Example path="extras/animated-sprite-mesh" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/animated-sprite-mesh" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/animated-sprite-mesh-webgpu" />
+  </Tab>
+</Tabs>
 
-In the case of a `Mesh` parent a `MeshBasicMaterial` will be used by default, instead of a `SpriteMaterial` when attached to a `Sprite`. A custom depth material will be attached when parented to a mesh to support shadows.
+In the case of a `Mesh` parent a `MeshBasicMaterial` will be used by default, instead of a `SpriteMaterial` when attached to a `Sprite`. On WebGPU, these are `MeshBasicNodeMaterial` and `SpriteNodeMaterial`. Shadows cast by a mesh take the shape of the current frame: on WebGL a custom depth material is attached, and on WebGPU the material's color node carries the frame's alpha into the shadow pass.
 
 Any other material type can be used as well.
 
@@ -10918,6 +10974,8 @@ Any other material type can be used as well.
   />
 </T.Mesh>
 ```
+
+On WebGPU the frame is picked in the shader, which needs a node material. A material passed as `is` that isn't a node material, such as a `MeshStandardMaterial` from a glTF file, is converted the way the renderer would convert it. `ref` is then the converted material, and changes made afterwards to the original don't reach it.
 
 ---
 
@@ -11118,14 +11176,6 @@ URL: https://threlte.xyz/previews/pr-1844/docs/reference/extras/backdrop-geometr
 A mesh of a curved plane designed to look like a studio backdrop. Its intent is to break up light and shadows in more interesting ways.
 
 <Example path="extras/backdrop" />
-
-## Props
-
-`floor` controls the length of the "floor" segment of the geometry. The higher the value, the longer the segment.
-
-`receiveShadow` controls whether the mesh receives shadows or not.
-
-`segments` controls the resolution of the mesh.
 
 <Tip type="warning">
   Be aware that updating the `segments` prop causes the geometry to be rebuilt. It's advised not to
@@ -12507,6 +12557,12 @@ You have the option to insert your own custom geometry into the `<Grid/>` slot. 
 ### Follow camera
 
 Setting `followCamera` to true applies a transform that moves the grid to the camera's position on the chosen `plane`.
+
+### Depth
+
+The grid doesn't write to the depth buffer by default, so transparent objects rendered after it aren't hidden behind it. Set `depthWrite` to `true` if you want the grid to occlude them.
+
+The grid also loses depth ties with geometry lying on the same plane, so objects resting on it render cleanly along their base edges.
 
 ---
 
@@ -14442,6 +14498,10 @@ be passed explicitly via the `camera` prop.
 This example shows off just a few of the configurable properties of
 `<OrbitControls>`. To see all 30+ properties, consult the [Three.js
 docs](https://threejs.org/docs/#examples/en/controls/OrbitControls).
+
+Enable `autoRotate` and adjust `autoRotateSpeed` to change the automatic orbit
+speed. The `rotateSpeed` setting controls how fast the camera rotates when
+you drag.
 
 ## Usage
 
@@ -17937,7 +17997,14 @@ per normal.
 The following example is equivalent to three.js's [multiple elements
 example](https://threejs.org/examples/#webgl_multiple_elements).
 
-<Example path="extras/view/multiple-scenes" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/view/multiple-scenes" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/view/multiple-scenes-webgpu" />
+  </Tab>
+</Tabs>
 
 Under the hood, this component uses the renderer's [scissor-cut
 method](https://threejs.org/docs/index.html#api/en/renderers/WebGLRenderer.setScissor).
@@ -18141,6 +18208,7 @@ Components written against WebGL fall into three groups.
 
 These match the behavior of their WebGL counterparts:
 
+- [`<AnimatedSpriteMaterial>`](/docs/reference/extras/animated-sprite-material)
 - [`<BakeShadows>`](/docs/reference/extras/bake-shadows)
 - [`<CSM>`](/docs/reference/extras/csm)
 - [`<CubeCamera>`](/docs/reference/extras/cube-camera)
@@ -18161,14 +18229,14 @@ import:
 
 ### Awaiting a WebGPU implementation
 
-|                            |                   |                     |
-| -------------------------- | ----------------- | ------------------- |
-| `<AnimatedSpriteMaterial>` | `<AsciiRenderer>` | `<ContactShadows>`  |
-| `<FakeGlowMaterial>`       | `<ImageMaterial>` | `<InstancedSprite>` |
-| `<MeshRefractionMaterial>` | `<Outlines>`      | `<PerfMonitor>`     |
-| `<PointsMaterial>`         | `<Sky>`           | `<SoftShadows>`     |
-| `<Sparkles>`               | `<Stars>`         | `<Text>`            |
-| `<VirtualEnvironment>`     | `<Wireframe>`     | `<Wobble>`          |
+|                   |                     |                            |
+| ----------------- | ------------------- | -------------------------- |
+| `<AsciiRenderer>` | `<ContactShadows>`  | `<FakeGlowMaterial>`       |
+| `<ImageMaterial>` | `<InstancedSprite>` | `<MeshRefractionMaterial>` |
+| `<Outlines>`      | `<PerfMonitor>`     | `<PointsMaterial>`         |
+| `<Sky>`           | `<SoftShadows>`     | `<Sparkles>`               |
+| `<Stars>`         | `<Text>`            | `<VirtualEnvironment>`     |
+| `<Wireframe>`     | `<Wobble>`          |                            |
 
 <Tip type="note">
   Migration to TSL is ongoing and each component is ported in place, so a future release can move
