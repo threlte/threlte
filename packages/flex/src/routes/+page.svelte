@@ -2,7 +2,7 @@
   import { Canvas } from '@threlte/core'
   import { NoToneMapping } from 'three'
   import { onMount, type ComponentType, type SvelteComponent } from 'svelte'
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import Common from './examples/Common.svelte'
   import './colors.css'
 

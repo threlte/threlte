@@ -1,5 +1,6 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
+  "include": ["src", "vite.config.*"],
   "compilerOptions": {
     "allowJs": true,
     "strict": true,
@@ -13,7 +14,8 @@
     "noImplicitReturns": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["webxr"],
+    "types": ["$app/types", "webxr"],
+    "allowImportingTsExtensions": false,
     "module": "NodeNext",
     "moduleResolution": "NodeNext"
   }

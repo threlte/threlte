@@ -2,6 +2,7 @@
 import { resolve } from 'node:path'
 import { searchForWorkspaceRoot, defineConfig } from 'vite'
 import { threeMinifier } from '@yushijinhun/three-minifier-rollup'
+import adapter from '@sveltejs/adapter-auto'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { playwright } from '@vitest/browser-playwright'
@@ -11,7 +12,10 @@ const workspaceRoot = searchForWorkspaceRoot(packageRoot)
 
 export default defineConfig(({ mode }) => ({
   root: packageRoot,
-  plugins: [mode === 'test' ? svelte() : sveltekit(), { ...threeMinifier(), enforce: 'pre' }],
+  plugins: [
+    mode === 'test' ? svelte() : sveltekit({ adapter: adapter() }),
+    { ...threeMinifier(), enforce: 'pre' }
+  ],
   resolve: {
     conditions: mode === 'test' ? ['browser'] : undefined
   },
