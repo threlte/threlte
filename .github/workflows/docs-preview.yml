@@ -171,8 +171,7 @@ jobs:
               commitLine += ` (PR head has since moved to \`${short(pr.head.sha)}\`)`;
             }
 
-            const now = new Date().toISOString();
-            const body = `📖 Docs preview deployed to: ${previewUrl}\n\n${commitLine}\nLast updated: <relative-time datetime="${now}">${now}</relative-time>`;
+            const body = `📖 Docs preview deployed to: ${previewUrl}\n\n${commitLine}`;
 
             // Delete previous preview comment so the new one appears at the bottom
             const comments = await github.rest.issues.listComments({
