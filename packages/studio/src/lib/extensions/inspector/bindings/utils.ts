@@ -40,12 +40,7 @@ export const mutualType = (objects: any[]): `(${string})` | undefined => {
 export const areLight = (
   objects: any[]
 ): objects is (
-  | AmbientLight
-  | DirectionalLight
-  | PointLight
-  | SpotLight
-  | HemisphereLight
-  | RectAreaLight
+  AmbientLight | DirectionalLight | PointLight | SpotLight | HemisphereLight | RectAreaLight
 )[] => {
   return (
     areOfType<DirectionalLight>(objects, 'isDirectionalLight') ||

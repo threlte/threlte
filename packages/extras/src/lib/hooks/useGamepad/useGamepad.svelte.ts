@@ -79,13 +79,7 @@ const standardAxes = ['leftStick', 'rightStick'] as const
 const xrAxes = ['touchpad', 'thumbstick'] as const
 
 type StandardGamepadEvents =
-  | 'change'
-  | 'press'
-  | 'down'
-  | 'up'
-  | 'touch'
-  | 'touchstart'
-  | 'touchend'
+  'change' | 'press' | 'down' | 'up' | 'touch' | 'touchstart' | 'touchend'
 
 type StandardGamepadButtons = (typeof standardButtons)[number]
 type StandardGamepadAxes = (typeof standardAxes)[number]

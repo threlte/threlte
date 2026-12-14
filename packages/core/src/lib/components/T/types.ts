@@ -134,9 +134,8 @@ export type InstanceProps<Type> = Partial<
           [K in keyof MaybeInstance<Type>]?: MaybeInstance<Type>[K] extends {
             set: (...args: any[]) => any
           }
-            ?
-                | Parameters<MaybeInstance<Type>[K]['set']>
-                | Parameters<MaybeInstance<Type>[K]['set']>[0]
+            ? | Parameters<MaybeInstance<Type>[K]['set']>
+              | Parameters<MaybeInstance<Type>[K]['set']>[0]
             : MaybeInstance<Type>[K] extends AnyFn
               ? never
               : MaybeInstance<Type>[K]

@@ -178,13 +178,17 @@
         {#if key.justPressed}
           <span
             class="badge just-pressed"
-            out:fade={{ duration: 400 }}>{label} justPressed</span
+            out:fade={{ duration: 400 }}
           >
+            {label} justPressed
+          </span>
         {:else if key.justReleased}
           <span
             class="badge just-released"
-            out:fade={{ duration: 400 }}>{label} justReleased</span
+            out:fade={{ duration: 400 }}
           >
+            {label} justReleased
+          </span>
         {/if}
       {/each}
     </div>

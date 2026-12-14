@@ -3,10 +3,7 @@ import type { XRControllerModel } from 'three/examples/jsm/webxr/XRControllerMod
 import type { XRHandModel } from 'three/examples/jsm/webxr/XRHandModelFactory.js'
 
 export type XRSessionEventType =
-  | 'sessionstart'
-  | 'sessionend'
-  | 'visibilitychange'
-  | 'frameratechange'
+  'sessionstart' | 'sessionend' | 'visibilitychange' | 'frameratechange'
 
 export type XRControllerEventType =
   | 'select'
