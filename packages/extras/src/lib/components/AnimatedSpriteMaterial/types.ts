@@ -1,39 +1,53 @@
 import type { Props } from '@threlte/core'
 import { Material } from 'three'
+import type { AnimatedSpriteSheet } from './AnimatedSpriteSheet.js'
 
-export type Frame = {
+export interface Frame {
   frame: { x: number; y: number; w: number; h: number }
   spriteSourceSize: { x: number; y: number; w: number; h: number }
   sourceSize: { w: number; h: number }
+  rotated?: boolean
+  trimmed?: boolean
   duration?: number
 }
 
-export type FrameTag = {
+interface FrameTag {
   name: string
   from: number
   to: number
   direction: string
 }
 
-export type SpriteJsonHashData = {
-  frames: Record<string, Frame>
-  meta: {
-    app: string
-    image: string
-    version: string
-    format: string
-    size: { w: number; h: number }
-    scale: number
-    frameTags: FrameTag[]
-  }
+interface SpriteJsonMeta {
+  app: string
+  image: string
+  version: string
+  format: string
+  size: { w: number; h: number }
+  scale: number | string
+  frameTags?: FrameTag[]
 }
 
-export interface AnimatedSpriteProps extends Props<Material> {
+export interface SpriteJsonHashData {
+  frames: Record<string, Frame>
+  meta: SpriteJsonMeta
+}
+
+export interface SpriteJsonArrayData {
+  frames: (Frame & { filename: string })[]
+  meta: SpriteJsonMeta
+}
+
+/** Aseprite JSON data, in the hash or the array format. */
+export type SpriteJsonData = SpriteJsonHashData | SpriteJsonArrayData
+
+/** Where a spritesheet comes from: an image, plus JSON data or a grid layout. */
+export interface AnimatedSpriteSheetSource {
   /** The URL of the spritesheet image. */
   textureUrl: string
 
   /**
-   * The URL of the spritesheet's JSON data, in the Aseprite "hash" format.
+   * The URL of the spritesheet's JSON data, in Aseprite's hash or array format.
    * Without it, frames are laid out on a grid described by `rows`, `columns`
    * and `totalFrames`.
    * @default ''
@@ -41,8 +55,40 @@ export interface AnimatedSpriteProps extends Props<Material> {
   dataUrl?: string
 
   /**
-   * The name of the frame tag in the JSON data to play. When no tag matches,
-   * every frame between `startFrame` and `endFrame` is played.
+   * The number of frames on the spritesheet. Only used without `dataUrl`.
+   * @default rows * columns
+   */
+  totalFrames?: number
+
+  /**
+   * The number of rows on the spritesheet. Only used without `dataUrl`.
+   * @default 1
+   */
+  rows?: number
+
+  /**
+   * The number of columns on the spritesheet. Only used without `dataUrl`.
+   * @default totalFrames, a single row
+   */
+  columns?: number
+}
+
+type FromUrls = AnimatedSpriteSheetSource & { sheet?: never }
+
+type FromSheet = {
+  /**
+   * A spritesheet from `useAnimatedSpriteSheet` (its `current`), in place of
+   * `textureUrl` and the props that go with it. Nothing is shown while it's
+   * `undefined`.
+   */
+  sheet: AnimatedSpriteSheet | undefined
+} & { [Key in keyof AnimatedSpriteSheetSource]?: never }
+
+export interface AnimatedSpriteOptions {
+  /**
+   * The name of the frame tag in the JSON data to play, in the tag's direction
+   * (forward, reverse, pingpong or pingpong_reverse). When no tag matches, every
+   * frame between `startFrame` and `endFrame` is played.
    * @default ''
    */
   animation?: string
@@ -75,7 +121,7 @@ export interface AnimatedSpriteProps extends Props<Material> {
   filter?: 'nearest' | 'linear'
 
   /**
-   * Pixels with an alpha value below this are discarded.
+   * Pixels with an alpha value below this are discarded, in shadows too.
    * @see https://threejs.org/docs/#api/en/materials/Material.alphaTest
    * @default 0.1
    */
@@ -111,34 +157,20 @@ export interface AnimatedSpriteProps extends Props<Material> {
    */
   endFrame?: number
 
-  /**
-   * The number of frames on the spritesheet. Only used without `dataUrl`,
-   * where it is required.
-   * @default 0
-   */
-  totalFrames?: number
-
-  /**
-   * The number of rows on the spritesheet. Only used without `dataUrl`.
-   * @default 1
-   */
-  rows?: number
-
-  /**
-   * The number of columns on the spritesheet. Only used without `dataUrl`.
-   * @default totalFrames, a single row
-   */
-  columns?: number
-
   /** Called once the spritesheet image and data have loaded. */
   onload?: () => void
 
   /** Called whenever an animation is set and restarts from its first frame. */
   onstart?: () => void
 
-  /** Called when an animation that doesn't loop reaches its last frame. */
+  /**
+   * Called when an animation that doesn't loop has shown its last frame for
+   * that frame's duration; playback stops on that frame.
+   */
   onend?: () => void
 
   /** Called each time a looping animation wraps back to its first frame. */
   onloop?: () => void
 }
+
+export type AnimatedSpriteProps = Props<Material> & AnimatedSpriteOptions & (FromUrls | FromSheet)
