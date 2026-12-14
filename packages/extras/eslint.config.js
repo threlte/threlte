@@ -53,7 +53,14 @@ export default ts.config(
         { allowInterfaces: 'with-single-extends' }
       ],
       '@typescript-eslint/ban-ts-comment': 'warn',
-      'svelte/no-svelte-internal': 'warn'
+      'svelte/no-svelte-internal': 'warn',
+      'svelte/prefer-svelte-reactivity': 'off'
+    }
+  },
+  {
+    files: ['**/*.svelte'],
+    rules: {
+      'no-useless-assignment': 'off'
     }
   }
 )

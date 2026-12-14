@@ -4,6 +4,7 @@
   import { onMount, type ComponentType, type SvelteComponent } from 'svelte'
   import { browser } from '$app/environment'
   import Common from './examples/Common.svelte'
+  import './colors.css'
 
   type Example = {
     name: string

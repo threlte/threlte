@@ -12,7 +12,3 @@
     style="width: 100px; height: 100px; flex: 1"
   ></div>
 </div>
-
-<style lang="postcss">
-  @import '../../colors.postcss';
-</style>

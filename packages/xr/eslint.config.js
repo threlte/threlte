@@ -62,7 +62,14 @@ export default ts.config(
           ignoreRestSiblings: true
         }
       ],
-      'no-undef': 'off'
+      'no-undef': 'off',
+      'svelte/prefer-svelte-reactivity': 'off'
+    }
+  },
+  {
+    files: ['**/*.svelte'],
+    rules: {
+      'no-useless-assignment': 'off'
     }
   }
 )

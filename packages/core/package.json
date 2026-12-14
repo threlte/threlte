@@ -23,7 +23,7 @@
     "@sveltejs/package": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@threlte/test": "catalog:",
-    "@types/bun": "^1.2.12",
+    "@types/bun": "^1.4.5",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
     "@vitest/browser-playwright": "^5.1.2",

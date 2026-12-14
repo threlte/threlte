@@ -60,7 +60,14 @@ export default ts.config(
           varsIgnorePattern: '^_',
           ignoreRestSiblings: true
         }
-      ]
+      ],
+      'svelte/prefer-svelte-reactivity': 'off'
+    }
+  },
+  {
+    files: ['**/*.svelte'],
+    rules: {
+      'no-useless-assignment': 'off'
     }
   }
 )

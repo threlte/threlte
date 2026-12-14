@@ -34,7 +34,7 @@ export const createRootContext = (namespace: string, transient: boolean) => {
         }
       }
     ) as Actions & {
-      state: ReturnType<typeof state.getScopedState<State, NonPartial>>['state']
+      state: typeof scopedState
     }
 
     return extension

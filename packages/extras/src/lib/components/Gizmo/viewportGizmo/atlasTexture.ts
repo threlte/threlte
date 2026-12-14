@@ -166,8 +166,8 @@ export const atlasTexture = (options: ResolvedOptions, padding = 2): Texture => 
     const available = isSphere ? Math.sqrt(Math.pow(resolution * 0.7, 2) / 2) : resolution
 
     let size = available
-    let width = 0
-    let descent = 0
+    let width: number
+    let descent: number
 
     do {
       context.font = `${weight} ${size}px ${family}`

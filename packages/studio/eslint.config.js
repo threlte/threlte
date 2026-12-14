@@ -62,7 +62,14 @@ export default ts.config(
           ignoreRestSiblings: true
         }
       ],
-      '@typescript-eslint/no-unsafe-function-type': 'warn'
+      '@typescript-eslint/no-unsafe-function-type': 'warn',
+      'svelte/prefer-svelte-reactivity': 'off'
+    }
+  },
+  {
+    files: ['**/*.svelte'],
+    rules: {
+      'no-useless-assignment': 'off'
     }
   }
 )
