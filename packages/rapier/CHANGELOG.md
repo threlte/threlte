@@ -1,5 +1,11 @@
 # @threlte/extras
 
+## 3.6.0
+
+### Minor Changes
+
+- bf70285: Remove the `raw*` props from `<World>`, which no longer matched Rapier's `World` constructor since v0.18
+
 ## 3.5.1
 
 ### Patch Changes
