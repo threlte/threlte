@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+
   interface Props {
     setup: () => void
   }
 
   const props: Props = $props()
 
-  props.setup()
+  untrack(() => props.setup())
 </script>
