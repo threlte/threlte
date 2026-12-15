@@ -29,27 +29,25 @@ const entries = collection
   <div class="w-full pt-6 pb-12">
     <div class="mx-auto max-w-5xl">
       <div class="flex flex-col gap-12">
-        {
-          entries.map((entry) => {
-            return (
-              <div>
-                <a
-                  class="group mb-5 block"
-                  href={`${import.meta.env.BASE_URL}blog/${entry.slug}`}
-                >
-                  <h2 class="mb-0 text-[2.25rem] leading-tight font-bold decoration-dashed decoration-2 underline-offset-4 group-hover:underline">
-                    {entry.title}
-                  </h2>
-                  <h3 class="text-faded text-xl">{entry.subtitle}</h3>
-                </a>
-                <BlogEntryMeta
-                  author={entry.author.data}
-                  date={entry.date}
-                />
-              </div>
-            )
-          })
-        }
+        {entries.map((entry) => {
+          return (
+            <div>
+              <a
+                class="group mb-5 block"
+                href={`${import.meta.env.BASE_URL}blog/${entry.slug}`}
+              >
+                <h2 class="mb-0 text-[2.25rem] leading-tight font-bold decoration-dashed decoration-2 underline-offset-4 group-hover:underline">
+                  {entry.title}
+                </h2>
+                <h3 class="text-faded text-xl">{entry.subtitle}</h3>
+              </a>
+              <BlogEntryMeta
+                author={entry.author.data}
+                date={entry.date}
+              />
+            </div>
+          )
+        })}
       </div>
     </div>
   </div>

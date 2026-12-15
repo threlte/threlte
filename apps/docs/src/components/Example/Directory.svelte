@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronRight, Folder, FolderOpen } from 'lucide-svelte'
+  import { ChevronRight, Folder, FolderOpen } from '@lucide/svelte'
   import Self from './Directory.svelte'
   import File from './File.svelte'
   import type { Directory } from './types'

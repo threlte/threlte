@@ -27,38 +27,31 @@ const textClasses: Record<NonNullable<Props['color']>, string> = {
 ---
 
 <div class:list={['relative border-y border-white/20 pt-10 pb-16', Astro.props.class ?? '']}>
-  <div
-    class="pointer-events-none absolute top-0 left-[00%] h-40 w-full overflow-hidden select-none"
-  >
+  <div class="pointer-events-none absolute top-0 left-[00%] h-40 w-full overflow-hidden select-none">
     <div
       class:list={[
         'absolute top-40 left-0 h-96 w-full -translate-y-full',
         underbarGlowClasses[color]
       ]}
-    >
-    </div>
+    ></div>
   </div>
 
-  {
-    Astro.slots.has('icon') && (
-      <div
-        class:list={[
-          'mb-10 flex h-16 w-16 items-center justify-center rounded-full *:w-[60%] empty:hidden',
-          bgNglowClasses[color]
-        ]}
-      >
-        <slot name="icon" />
-      </div>
-    )
-  }
+  {Astro.slots.has('icon') && (
+    <div
+      class:list={[
+        'mb-10 flex h-16 w-16 items-center justify-center rounded-full *:w-[60%] empty:hidden',
+        bgNglowClasses[color]
+      ]}
+    >
+      <slot name="icon" />
+    </div>
+  )}
 
-  {
-    Astro.slots.has('subline') && (
-      <sup class:list={['mb-1 text-base empty:hidden', textClasses[color]]}>
-        <slot name="subline" />
-      </sup>
-    )
-  }
+  {Astro.slots.has('subline') && (
+    <sup class:list={['mb-1 text-base empty:hidden', textClasses[color]]}>
+      <slot name="subline" />
+    </sup>
+  )}
 
   <h2 class="text-5xl font-bold">
     <slot name="headline" />
@@ -67,20 +60,16 @@ const textClasses: Record<NonNullable<Props['color']>, string> = {
   <div class="text-md text-faded mt-12 flex flex-col gap-8 md:flex-row">
     <slot name="body" />
 
-    {
-      Astro.slots.has('body-left') && (
-        <div class="flex-1 empty:hidden">
-          <slot name="body-left" />
-        </div>
-      )
-    }
+    {Astro.slots.has('body-left') && (
+      <div class="flex-1 empty:hidden">
+        <slot name="body-left" />
+      </div>
+    )}
 
-    {
-      Astro.slots.has('body-right') && (
-        <div class="flex-1 empty:hidden">
-          <slot name="body-right" />
-        </div>
-      )
-    }
+    {Astro.slots.has('body-right') && (
+      <div class="flex-1 empty:hidden">
+        <slot name="body-right" />
+      </div>
+    )}
   </div>
 </div>

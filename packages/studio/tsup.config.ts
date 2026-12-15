@@ -8,6 +8,6 @@ export default defineConfig({
   clean: true,
   keepNames: true,
   dts: true,
-  format: ['esm', 'cjs'],
+  format: ['esm'],
   external: ['vite', 'typescript', 'vite-dev-rpc']
 })

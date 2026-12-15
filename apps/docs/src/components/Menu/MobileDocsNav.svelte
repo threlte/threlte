@@ -14,6 +14,7 @@
     baseUrl: string
     logo?: Snippet
     socials?: Snippet
+    children?: Snippet
   }
 
   let { sidebarMenu, activeSidebarTab, activeUrlPathName, baseUrl, logo, socials }: Props = $props()

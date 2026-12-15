@@ -33,9 +33,9 @@
   "bin": "./cli.js",
   "main": "./src/utils/exports.js",
   "dependencies": {
-    "@gltf-transform/core": "^4.2.1",
-    "@gltf-transform/extensions": "^4.2.1",
-    "@gltf-transform/functions": "^4.2.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "draco3dgltf": "^1.5.7",
     "jsdom": "^27.1.0",
     "jsdom-global": "^3.0.2",
@@ -45,14 +45,14 @@
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:",
     "read-pkg-up": "^11.0.0",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "svelte": "catalog:",
     "three": "0.159.0"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.6",
-    "rimraf": "^6.1.0"
+    "lint-staged": "^17.7.0",
+    "rimraf": "^6.1.5"
   },
   "husky": {
     "hooks": {

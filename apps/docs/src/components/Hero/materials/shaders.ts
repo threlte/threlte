@@ -1,4 +1,4 @@
-import { patchShaders } from 'gl-noise'
+import { patchShaders } from 'gl-noise/build/glNoise.m.js'
 
 export const vertexShader = /* glsl */ `
   varying vec2 vUv;

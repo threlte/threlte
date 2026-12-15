@@ -533,7 +533,7 @@ export class ViewportGizmo extends Object3D<ViewportGizmoEventMap> {
   }
 
   /** Frees geometries, materials, textures and listeners. */
-  dispose() {
+  override dispose() {
     document.removeEventListener('visibilitychange', this.#onVisibilityChange, false)
 
     this.#releasePointer?.()

@@ -2,7 +2,7 @@ import type { SplitStrategy } from 'three-mesh-bvh'
 
 export interface BVHOptions {
   /**
-   * Adds a `MeshBVHHelper` to each mesh to visualize its bounds tree.
+   * Adds a `BVHHelper` to each mesh to visualize its bounds tree.
    *
    * @default false
    */
@@ -51,7 +51,7 @@ export interface BVHOptions {
    *
    * @default 10
    */
-  maxLeafTris?: number
+  targetLeafSize?: number
 
   /**
    * If false then an index buffer is created if it does not exist and is rearranged

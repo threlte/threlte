@@ -1,6 +1,6 @@
 <script lang="ts">
   import { T, Canvas } from '@threlte/core'
-  import { XR, VRButton } from '$lib/index.js'
+  import { XR, VRButton } from '#lib'
   import Scene from './Scene.svelte'
 </script>
 

@@ -163,8 +163,10 @@
         <HTML center>
           <span
             style:color="white"
-            style:opacity={+textureOverrideEnabled}>{text}</span
+            style:opacity={+textureOverrideEnabled}
           >
+            {text}
+          </span>
         </HTML>
       </T.Group>
     {/each}

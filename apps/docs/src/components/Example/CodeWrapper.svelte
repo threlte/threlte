@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CodeXml } from 'lucide-svelte'
+  import { CodeXml } from '@lucide/svelte'
   import CodeExplorer from './CodeExplorer.svelte'
   import { fade } from 'svelte/transition'
   import { untrack, type Snippet } from 'svelte'
@@ -8,7 +8,7 @@
   interface Props {
     filePaths: string[]
     hidePreview: boolean
-    showFile: string | null
+    showFile?: string
     expanded?: boolean
     children: Snippet
   }

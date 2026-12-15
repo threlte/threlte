@@ -26,9 +26,8 @@
     "@threlte/test": "catalog:",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
-    "@vitest/browser-playwright": "^4.1.2",
-    "@vitest/coverage-v8": "^4.1.2",
-    "@yushijinhun/three-minifier-rollup": "catalog:",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
@@ -40,8 +39,6 @@
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
-    "tslib": "catalog:",
-    "type-fest": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:",
@@ -106,8 +103,8 @@
   "dependencies": {
     "@threejs-kit/instanced-sprite-mesh": "^2.5.1",
     "camera-controls": "^3.1.2",
-    "three-mesh-bvh": "^0.9.1",
+    "three-mesh-bvh": "^0.10.1",
     "three-perf": "^1.0.11",
-    "troika-three-text": "^0.52.4"
+    "troika-three-text": "^0.54.0"
   }
 }

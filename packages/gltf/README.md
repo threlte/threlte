@@ -236,15 +236,7 @@ Command: npx gltfjsx@0.0.1 ./stacy.glb -t
   export const ref = new Group()
 
   type ActionName =
-    | 'pockets'
-    | 'rope'
-    | 'swingdance'
-    | 'jump'
-    | 'react'
-    | 'shrug'
-    | 'wave'
-    | 'golf'
-    | 'idle'
+    'pockets' | 'rope' | 'swingdance' | 'jump' | 'react' | 'shrug' | 'wave' | 'golf' | 'idle'
   type GLTFResult = {
     nodes: {
       stacy: THREE.SkinnedMesh

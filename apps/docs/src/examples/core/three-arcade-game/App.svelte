@@ -111,7 +111,8 @@
           height="192"
           fill="#000000"
           viewBox="0 0 256 256"
-          ><rect
+        >
+          <rect
             width="256"
             height="256"
             fill="none"
@@ -142,8 +143,8 @@
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="16"
-          /></svg
-        >
+          />
+        </svg>
       {/if}
     </button>
   </div>
