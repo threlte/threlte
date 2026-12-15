@@ -1,6 +1,6 @@
 {
   "name": "@threlte/theatre",
-  "version": "3.2.2",
+  "version": "3.2.3",
   "author": "Grischa Erbe <hello@legrisch.com> (https://legrisch.com)",
   "license": "MIT",
   "description": "Threlte Components for Theatre, an animation library with a professional motion design toolset",
@@ -24,7 +24,6 @@
     "@threlte/extras": "workspace:*",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
-    "@yushijinhun/three-minifier-rollup": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
@@ -35,8 +34,6 @@
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
-    "tslib": "catalog:",
-    "type-fest": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:"
@@ -74,6 +71,10 @@
       "types": "./src/lib/index.ts",
       "svelte": "./src/lib/index.ts"
     }
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   },
   "types": "./src/lib/index.ts",
   "svelte": "./src/lib/index.ts",

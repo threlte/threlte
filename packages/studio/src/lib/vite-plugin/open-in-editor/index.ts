@@ -2,7 +2,6 @@ import * as fileUtils from '../utils/fileUtils.js'
 import * as componentParser from '../utils/componentParser.js'
 import * as componentUtils from '../utils/componentUtils.js'
 import { toMagicString } from '../utils/magicStringUtils.js'
-import indexToPosition from 'index-to-position'
 import * as logger from '../utils/logger.js'
 
 export const getColumnAndRow = async (moduleId: string, componentIndex: number) => {
@@ -32,9 +31,8 @@ export const getColumnAndRow = async (moduleId: string, componentIndex: number) 
   const finalComponent = await reassemble(slice)
   // get the index of the last character
   const index = finalComponent.length - 1
-  // convert the index to a position
-  const pos = indexToPosition(finalComponent, index, {
-    oneBased: true
-  })
-  return { column: pos.column, row: pos.line }
+  const before = finalComponent.slice(0, index)
+  const row = before.split('\n').length
+  const column = index - before.lastIndexOf('\n')
+  return { column, row }
 }

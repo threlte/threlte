@@ -19,27 +19,18 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^0.5.0",
-    "@changesets/cli": "^2.27.1",
+    "@changesets/cli": "^3.2.0",
     "@types/node": "catalog:",
-    "knip": "^6.0.4",
+    "knip": "^6.56.0",
+    "prettier": "catalog:",
     "rimraf": "catalog:",
-    "turbo": "^2.3.1",
+    "turbo": "^2.11.14",
     "typescript": "catalog:"
   },
-  "pnpm": {
-    "overrides": {
-      "vite": "catalog:"
-    },
-    "patchedDependencies": {
-      "@theatre/studio": "patches/@theatre__studio.patch",
-      "mitt": "patches/mitt.patch"
-    }
-  },
   "engines": {
-    "pnpm": ">=9",
-    "node": ">=20.19.4"
+    "pnpm": ">=10",
+    "node": ">=22.23.4"
   },
-  "packageManager": "pnpm@10.11.1",
+  "packageManager": "pnpm@10.34.10",
   "type": "module"
 }

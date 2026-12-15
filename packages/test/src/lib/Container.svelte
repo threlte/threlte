@@ -2,8 +2,8 @@
   import { createThrelteContext, useScheduler } from '@threlte/core'
   import { interactivity } from '@threlte/extras'
 
-  import { mockAdvanceFn } from './advance'
-  import { mockCanvas } from './canvas'
+  import { mockAdvanceFn } from './advance.js'
+  import { mockCanvas } from './canvas.js'
 
   /**
    * @type {{

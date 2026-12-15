@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { OrbitControls } from '@threlte/extras'
   import { DoubleSide, MathUtils } from 'three'
@@ -10,7 +11,7 @@
   fov={90}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={0.1}
     target.y={-10}
   />

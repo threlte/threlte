@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useThrelte } from '@threlte/core'
   import { AudioListener, Environment, interactivity, OrbitControls } from '@threlte/extras'
   import { Spring } from 'svelte/motion'
@@ -38,7 +39,7 @@
   }}
 >
   <OrbitControls
-    autoRotate={isPlaying}
+    autoRotate={isPlaying && !prefersReducedMotion.current}
     autoRotateSpeed={0.5}
     enableDamping
     maxPolarAngle={MathUtils.DEG2RAD * 80}

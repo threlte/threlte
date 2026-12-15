@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { Mesh } from 'three'
   import { T, useTask, useThrelte } from '@threlte/core'
   import { OrbitControls, useViewport, RoundedBoxGeometry } from '@threlte/extras'
@@ -36,7 +37,7 @@
     minDistance={5}
     maxDistance={15}
     enableDamping
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
   />
 </T.PerspectiveCamera>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useTask } from '@threlte/core/webgpu'
   import { Grid, MeshLineGeometry, MeshLineMaterial, OrbitControls } from '@threlte/extras/webgpu'
   import { CatmullRomCurve3, Color, Vector3 } from 'three/webgpu'
@@ -61,7 +62,7 @@
   }}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={2}
     enableDamping
     enableZoom={false}

@@ -1069,10 +1069,6 @@
   border-left: 1px solid var(--markprompt-border);
 }
 
-:first-child(.MarkpromptSearchResultIndented) {
-  padding-top: 1.5rem;
-}
-
 :where(.MarkpromptSearchResultLink) {
   display: block;
   padding: 0.5rem 1rem;

@@ -125,7 +125,7 @@ class TrailTexture {
       y: (1 - point.y) * this.size
     }
 
-    let intensity = 1
+    let intensity: number
     if (point.age < this.maxAge * 0.3) {
       intensity = this.ease(point.age / (this.maxAge * 0.3))
     } else {

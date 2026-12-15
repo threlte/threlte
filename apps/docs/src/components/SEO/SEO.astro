@@ -64,14 +64,12 @@ const imageUrl = toAbsolute(image)
   href={toAbsolute('/llms-full.txt')}
   title="llms-full.txt"
 />
-{
-  noindex && (
-    <meta
-      name="robots"
-      content="noindex, nofollow"
-    />
-  )
-}
+{noindex && (
+  <meta
+    name="robots"
+    content="noindex, nofollow"
+  />
+)}
 
 <meta
   property="og:site_name"
@@ -114,30 +112,24 @@ const imageUrl = toAbsolute(image)
   content={title}
 />
 
-{
-  type === 'article' && article?.publishedTime && (
-    <meta
-      property="article:published_time"
-      content={article.publishedTime}
-    />
-  )
-}
-{
-  type === 'article' && article?.modifiedTime && (
-    <meta
-      property="article:modified_time"
-      content={article.modifiedTime}
-    />
-  )
-}
-{
-  type === 'article' && article?.author && (
-    <meta
-      property="article:author"
-      content={article.author}
-    />
-  )
-}
+{type === 'article' && article?.publishedTime && (
+  <meta
+    property="article:published_time"
+    content={article.publishedTime}
+  />
+)}
+{type === 'article' && article?.modifiedTime && (
+  <meta
+    property="article:modified_time"
+    content={article.modifiedTime}
+  />
+)}
+{type === 'article' && article?.author && (
+  <meta
+    property="article:author"
+    content={article.author}
+  />
+)}
 
 <meta
   name="twitter:card"

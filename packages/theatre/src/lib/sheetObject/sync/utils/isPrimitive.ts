@@ -1,4 +1,4 @@
-import type { Primitive } from 'type-fest'
+import type { Primitive } from '../types.js'
 
 export const isPrimitive = (value: any): value is Primitive => {
   return (

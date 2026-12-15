@@ -64,8 +64,11 @@
   })
 
   $effect.pre(() => {
-    transformControls?.attach(object ?? attachGroup)
-    return () => transformControls?.detach()
+    const target = object ?? attachGroup
+    // attach() dispatches "change" synchronously, and onchange reads isDragging.
+    // Untracked so a drag start does not re-run this effect and detach mid-drag.
+    untrack(() => transformControls.attach(target))
+    return () => transformControls.detach()
   })
 
   $effect(() => {

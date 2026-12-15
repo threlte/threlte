@@ -100,21 +100,17 @@ const Icon = Astro.props.type && typeIcons[Astro.props.type]
     {Icon ? <Icon class="h-[20px] w-[20px]" /> : <slot name="Icon" />}
   </div>
 
-  {
-    Astro.props.title && (
-      <div class="mt-0 px-3 py-2">
-        <h4>{Astro.props.title}</h4>
-        <div class="mt-0 overflow-x-auto text-sm">
-          <slot />
-        </div>
-      </div>
-    )
-  }
-  {
-    !Astro.props.title && (
-      <div class="mt-0 overflow-x-auto px-3 py-2 text-sm">
+  {Astro.props.title && (
+    <div class="mt-0 px-3 py-2">
+      <h4>{Astro.props.title}</h4>
+      <div class="mt-0 overflow-x-auto text-sm">
         <slot />
       </div>
-    )
-  }
+    </div>
+  )}
+  {!Astro.props.title && (
+    <div class="mt-0 overflow-x-auto px-3 py-2 text-sm">
+      <slot />
+    </div>
+  )}
 </div>

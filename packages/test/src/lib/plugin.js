@@ -7,7 +7,7 @@ import url from 'node:url'
  * Ensures Svelte is imported correctly in tests
  * and that the DOM is cleaned up after each test.
  *
- * @param {{resolveBrowser?: boolean, autoCleanup?: boolean}} options
+ * @param {{resolveBrowser?: boolean, autoCleanup?: boolean, noExternal?: boolean}} options
  * @returns {import('vite').Plugin}
  */
 export const threlteTesting = ({
@@ -44,7 +44,7 @@ export const threlteTesting = ({
  * This ensures that Svelte's browser code is used in tests,
  * rather than its SSR code.
  *
- * @param {import('vitest/config').UserConfig} config
+ * @param {import('vitest/config').ViteUserConfig} config
  */
 const addBrowserCondition = (config) => {
   const resolve = config.resolve ?? {}
@@ -66,7 +66,7 @@ const addBrowserCondition = (config) => {
 /**
  * Add auto-cleanup file to Vitest's setup files.
  *
- * @param {import('vitest/config').UserConfig} config
+ * @param {import('vitest/config').ViteUserConfig} config
  */
 const addAutoCleanup = (config) => {
   const test = config.test ?? {}
@@ -93,7 +93,7 @@ const addAutoCleanup = (config) => {
  * in certain monorepo setups.
  *
  *
- * @param {import('vitest/config').UserConfig} config
+ * @param {import('vitest/config').ViteUserConfig} config
  */
 const addNoExternal = (config) => {
   const ssr = config.ssr ?? {}

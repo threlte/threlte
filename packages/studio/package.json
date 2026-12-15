@@ -1,6 +1,6 @@
 {
   "name": "@threlte/studio",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "author": "Grischa Erbe <hello@legrisch.com> (https://legrisch.com)",
   "license": "MIT",
   "repository": {
@@ -27,18 +27,16 @@
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
-    "@kitschpatrol/tweakpane-image-plugin": "^2.0.1",
     "@sveltejs/adapter-auto": "catalog:",
     "@sveltejs/kit": "catalog:",
     "@sveltejs/package": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@threlte/core": "workspace:*",
     "@threlte/extras": "workspace:*",
-    "@types/estree": "^1.0.6",
+    "@types/estree": "^1.0.11",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
-    "@yushijinhun/three-minifier-rollup": "catalog:",
-    "birpc": "^0.2.19",
+    "birpc": "^4.2.0",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
@@ -49,13 +47,12 @@
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
-    "tslib": "catalog:",
-    "tsup": "^8.3.5",
+    "tsup": "^9.0.0",
     "tweakpane": "4.0.5",
-    "typescript": "5.4.5",
+    "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-inspect": "0.8.6",
+    "vite-plugin-inspect": "^12.1.0",
     "vitest": "catalog:"
   },
   "peerDependencies": {
@@ -86,6 +83,10 @@
       "import": "./src/lib/vite.ts",
       "default": "./src/lib/vite.ts"
     }
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   },
   "types": "./src/lib/index.ts",
   "svelte": "./src/lib/index.ts",
@@ -118,23 +119,21 @@
       "./vite": {
         "types": "./vite/vite.d.ts",
         "import": "./vite/vite.js",
-        "require": "./vite/vite.cjs",
         "default": "./vite/vite.js"
       }
     }
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.6.4",
+    "@floating-ui/dom": "^1.8.0",
     "@mdi/js": "^7.4.47",
     "@tweakpane/plugin-camerakit": "^0.3.0",
     "camera-controls": "^3.1.2",
     "estree-walker": "^3.0.3",
     "flexible-tree": "^0.1.6",
-    "index-to-position": "^1.0.0",
     "json5": "^2.2.3",
     "kleur": "^4.1.5",
-    "magic-string": "^0.30.10",
+    "magic-string": "^1.4.5",
     "svelte-tweakpane-ui": "catalog:",
-    "vite-dev-rpc": "^1.1.0"
+    "vite-dev-rpc": "^2.0.0"
   }
 }

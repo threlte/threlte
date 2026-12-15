@@ -3,6 +3,7 @@
   import { World } from '@threlte/rapier'
   import { Button, Checkbox, Folder, Pane, Slider, Text, Textarea } from 'svelte-tweakpane-ui'
   import { WebGLRenderer } from 'three'
+  import ResetStages from './ResetStages.svelte'
   import Scene from './Scene.svelte'
 
   let resets = $state(0)
@@ -81,27 +82,31 @@
 </Pane>
 
 <main>
-  {#key `${iteration}-${resets}-${framerate}`}
-    <div
-      class="threlte"
-      use:getThrelteCanvas
+  <div
+    class="threlte"
+    use:getThrelteCanvas
+  >
+    <Canvas
+      createRenderer={(canvas) => {
+        return new WebGLRenderer({
+          canvas,
+          preserveDrawingBuffer: true,
+          alpha: true,
+          antialias: true
+        })
+      }}
     >
-      <Canvas
-        createRenderer={(canvas) => {
-          return new WebGLRenderer({
-            canvas,
-            preserveDrawingBuffer: true,
-            alpha: true,
-            antialias: true
-          })
-        }}
-      >
+      <!-- Only the physics world and the scene are recreated for each run. The
+        canvas and its renderer stay alive, so the browser does not run out of
+        WebGL contexts. -->
+      {#key `${iteration}-${resets}-${framerate}`}
+        <ResetStages />
         <World {framerate}>
           <Scene {sleeping} />
         </World>
-      </Canvas>
-    </div>
-  {/key}
+      {/key}
+    </Canvas>
+  </div>
 
   {#key `${resets}-${framerate}`}
     <canvas bind:this={otherCanvas}></canvas>

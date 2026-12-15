@@ -79,8 +79,10 @@
   <InstallButton
     disabled
     active
-    class="cursor-not-allowed">@threlte/core</InstallButton
+    class="cursor-not-allowed"
   >
+    @threlte/core
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     Simple, transparent Three.js bindings. <code>three</code> is required as a peer dependency.
@@ -93,14 +95,18 @@
       installExtras = !installExtras
     }}
     active={installExtras}
-    passivelyActive={extrasPassivelyActive}>@threlte/extras</InstallButton
+    passivelyActive={extrasPassivelyActive}
   >
+    @threlte/extras
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     <a
       href={`${import.meta.env.BASE_URL}docs/reference/extras/getting-started`}
-      target="_blank">Components, helpers, hooks</a
+      target="_blank"
     >
+      Components, helpers, hooks
+    </a>
     and more that add functionality.
   </p>
 
@@ -110,14 +116,18 @@
     onclick={() => {
       useGltf = !useGltf
     }}
-    active={useGltf}>@threlte/gltf</InstallButton
+    active={useGltf}
   >
+    @threlte/gltf
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     A <a
       href={`${import.meta.env.BASE_URL}docs/reference/gltf/getting-started`}
-      target="_blank">command-line tool</a
+      target="_blank"
     >
+      command-line tool
+    </a>
     that turns GLTF assets into declarative and re-usable Threlte components. The generated Threlte components
     need <code>@threlte/extras</code> to work.
   </p>
@@ -128,15 +138,19 @@
     onclick={() => {
       installRapier = !installRapier
     }}
-    active={installRapier}>@threlte/rapier</InstallButton
+    active={installRapier}
   >
+    @threlte/rapier
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     Components and hooks to use the <a
       href="https://rapier.rs/"
       target="_blank"
-      rel="noreferrer">Rapier physics engine</a
-    >.
+      rel="noreferrer"
+    >
+      Rapier physics engine
+    </a>.
   </p>
 
   <hr class="mt-0 border-t border-gray-700 max-md:my-3 md:col-span-2" />
@@ -145,15 +159,19 @@
     onclick={() => {
       installTheatre = !installTheatre
     }}
-    active={installTheatre}>@threlte/theatre</InstallButton
+    active={installTheatre}
   >
+    @threlte/theatre
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     Components and hooks to use the animation library <a
       href="https://www.theatrejs.com/"
       target="_blank"
-      rel="noreferrer">Theatre.js</a
-    >.
+      rel="noreferrer"
+    >
+      Theatre.js
+    </a>.
   </p>
 
   <hr class="mt-0 border-t border-gray-700 max-md:my-3 md:col-span-2" />
@@ -162,8 +180,10 @@
     onclick={() => {
       installXR = !installXR
     }}
-    active={installXR}>@threlte/xr</InstallButton
+    active={installXR}
   >
+    @threlte/xr
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">Components and hooks for VR and AR.</p>
 
@@ -173,15 +193,19 @@
     onclick={() => {
       installFlex = !installFlex
     }}
-    active={installFlex}>@threlte/flex</InstallButton
+    active={installFlex}
   >
+    @threlte/flex
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     Components and hooks to use the flex engine <a
       href="https://yogalayout.com/"
       target="_blank"
-      rel="noreferrer">Yoga</a
-    >.
+      rel="noreferrer"
+    >
+      Yoga
+    </a>.
   </p>
 
   <hr class="mt-0 border-t border-gray-700 max-md:my-3 md:col-span-2" />
@@ -190,14 +214,18 @@
     onclick={() => {
       installStudio = !installStudio
     }}
-    active={installStudio}>@threlte/studio</InstallButton
+    active={installStudio}
   >
+    @threlte/studio
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">
     <a
       href={`${import.meta.env.BASE_URL}docs/reference/studio/getting-started`}
-      target="_blank">Spatial Programming Toolset</a
-    > for Threlte.
+      target="_blank"
+    >
+      Spatial Programming Toolset
+    </a> for Threlte.
   </p>
 
   <hr class="mt-0 border-t border-gray-700 max-md:my-3 md:col-span-2" />
@@ -206,8 +234,10 @@
     onclick={() => {
       installTypes = !installTypes
     }}
-    active={installTypes}>@types/three</InstallButton
+    active={installTypes}
   >
+    @types/three
+  </InstallButton>
 
   <p class="my-0 self-center text-sm md:text-base">TypeScript types for Three.js.</p>
 </div>

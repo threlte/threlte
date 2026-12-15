@@ -125,7 +125,6 @@
   <RigidBody
     type="dynamic"
     bind:rigidBody={$rigidBodyB}
-    enabledTranslations={[false, true, false]}
     enabledRotations={[false, false, false]}
     linearDamping={0.2}
     ccd

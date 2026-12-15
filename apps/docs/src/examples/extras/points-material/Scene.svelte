@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { useGltf, PointsMaterial, OrbitControls, Grid } from '@threlte/extras'
   import { Vector3 } from 'three'
@@ -10,7 +11,7 @@
   makeDefault
   position={[1, 1, 2]}
 >
-  <OrbitControls autoRotate />
+  <OrbitControls autoRotate={!prefersReducedMotion.current} />
 </T.PerspectiveCamera>
 
 {#await gltf then result}

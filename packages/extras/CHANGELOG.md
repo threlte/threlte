@@ -1,5 +1,27 @@
 # @threlte/extras
 
+## 9.25.0
+
+### Minor Changes
+
+- bd8cb5f: Upgrade `three-mesh-bvh` to v0.10: the `bvh` plugin's `maxLeafTris` option is now `targetLeafSize`, and `Points` use the built-in `PointsBVH`
+
+### Patch Changes
+
+- f386012: Fix `useCursor` types referencing the uninstalled `type-fest` package
+
+## 9.24.0
+
+### Minor Changes
+
+- b723e7a: Add WebGPU support to `<AnimatedSpriteMaterial>`, a `sheet` prop with `useAnimatedSpriteSheet` for sharing spritesheets, and fix frame timing, `flipX` and packed sheets.
+
+## 9.23.2
+
+### Patch Changes
+
+- 56e91ec: Fix `<TransformControls>` dropping the grabbed axis on drag start when the target is passed via the `object` prop, which left the object unmovable
+
 ## 9.23.1
 
 ### Patch Changes

@@ -770,6 +770,8 @@ export class WebGL2RenderingContext {
       case this.SCISSOR_BOX:
       case this.VIEWPORT:
         return [0, 0, 1, 1]
+      default:
+        return undefined
     }
   }
 

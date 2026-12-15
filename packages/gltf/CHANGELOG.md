@@ -1,5 +1,11 @@
 # @threlte/gltf
 
+## 3.1.1
+
+### Patch Changes
+
+- 8ddf74c: Upgrade `sharp` to v0.35 and `@gltf-transform` to v4.5
+
 ## 3.1.0
 
 ### Minor Changes

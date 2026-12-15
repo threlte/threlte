@@ -24,22 +24,19 @@
     "@threlte/extras": "workspace:*",
     "@types/three": "catalog:",
     "@types/webxr": "catalog:",
-    "autoprefixer": "^10.4.19",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
-    "postcss": "^8.4.38",
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:",
     "publint": "catalog:",
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
-    "tslib": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-mkcert": "^1.17.5"
+    "vite-plugin-mkcert": "^2.1.0"
   },
   "peerDependencies": {
     "@threlte/core": ">=9.0.0",
@@ -71,6 +68,10 @@
       "types": "./src/lib/index.ts",
       "svelte": "./src/lib/index.ts"
     }
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   },
   "types": "./src/lib/index.ts",
   "svelte": "./src/lib/index.ts",

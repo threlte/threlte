@@ -7,7 +7,7 @@
 
   let debug = $state(false)
   let damping = $state(0.8)
-  let segments = $state(20)
+  let segments = $state(7)
 </script>
 
 <Pane

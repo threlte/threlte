@@ -318,14 +318,18 @@
         {#if button.state.justPressed}
           <span
             class="badge just-pressed"
-            out:fly={{ y: 20, duration: 400 }}>{button.label} justPressed</span
+            out:fly={{ y: 20, duration: 400 }}
           >
+            {button.label} justPressed
+          </span>
         {/if}
         {#if button.state.justReleased}
           <span
             class="badge just-released"
-            out:fly={{ y: 20, duration: 400 }}>{button.label} justReleased</span
+            out:fly={{ y: 20, duration: 400 }}
           >
+            {button.label} justReleased
+          </span>
         {/if}
       {/each}
     </div>

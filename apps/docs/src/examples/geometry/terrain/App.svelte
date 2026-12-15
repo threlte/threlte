@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import Scene from './Scene.svelte'
   import { Canvas } from '@threlte/core'
   import { Checkbox, Pane, Slider } from 'svelte-tweakpane-ui'
 
-  let autoRotate = $state(true)
+  let autoRotate = $derived(!prefersReducedMotion.current)
   let flatness = $state(4)
 </script>
 

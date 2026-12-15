@@ -1,11 +1,11 @@
-import { threeMinifier } from '@yushijinhun/three-minifier-rollup'
+import adapter from '@sveltejs/adapter-auto'
 import { sveltekit } from '@sveltejs/kit/vite'
 
 /**
  * @type {import('vite').UserConfig}
  */
 const config = {
-  plugins: [sveltekit(), { ...threeMinifier(), enforce: 'pre' }]
+  plugins: [sveltekit({ adapter: adapter() })]
 }
 
 export default config

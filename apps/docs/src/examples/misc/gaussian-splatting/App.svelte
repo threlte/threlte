@@ -4,7 +4,7 @@
 </script>
 
 <div>
-  <Canvas>
+  <Canvas dpr={1}>
     <Scene />
   </Canvas>
 </div>
