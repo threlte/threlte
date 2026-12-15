@@ -4,12 +4,20 @@
   import {
     CanvasTarget,
     Color,
+    ColorManagement,
+    CustomBlending,
+    NodeMaterial,
     NoToneMapping,
+    OneFactor,
+    OneMinusSrcAlphaFactor,
+    QuadMesh,
+    RenderTarget,
     Vector4,
     type OrthographicCamera,
     type PerspectiveCamera,
     type Event
   } from 'three/webgpu'
+  import { renderOutput, texture } from 'three/tsl'
   import type { GizmoProps, Controls } from '../types.js'
   import { ViewportGizmo } from '../viewportGizmo/index.js'
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
@@ -159,6 +167,7 @@
   })
 
   const viewport = new Vector4()
+  const scissor = new Vector4()
   const clearColor = new Color()
 
   const renderToOverlay = (target: CanvasTarget) => {
@@ -189,15 +198,86 @@
     renderer.setClearColor(clearColor, clearAlpha)
   }
 
+  const cornerTarget = new RenderTarget(1, 1, {
+    type: renderer.getOutputBufferType(),
+    samples: renderer.samples
+  })
+
+  const compositeMaterial = new NodeMaterial()
+  compositeMaterial.transparent = true
+  compositeMaterial.depthTest = false
+  compositeMaterial.depthWrite = false
+  compositeMaterial.blending = CustomBlending
+  compositeMaterial.blendSrc = OneFactor
+  compositeMaterial.blendDst = OneMinusSrcAlphaFactor
+  compositeMaterial.blendSrcAlpha = OneFactor
+  compositeMaterial.blendDstAlpha = OneMinusSrcAlphaFactor
+
+  const composite = new QuadMesh(compositeMaterial)
+  let compositeColorSpace: string | undefined
+
+  $effect(() => {
+    return () => {
+      cornerTarget.dispose()
+      compositeMaterial.dispose()
+    }
+  })
+
   const renderToCorner = () => {
+    const [x, y, width, height] = gizmo.viewport
+    const pixelRatio = renderer.getPixelRatio()
+
+    if (width === 0 || height === 0) return
+
+    const outputColorSpace = renderer.outputColorSpace
+
+    if (compositeColorSpace !== outputColorSpace) {
+      compositeColorSpace = outputColorSpace
+      compositeMaterial.fragmentNode = renderOutput(
+        texture(cornerTarget.texture),
+        NoToneMapping,
+        outputColorSpace
+      )
+      compositeMaterial.needsUpdate = true
+    }
+
+    cornerTarget.setSize(Math.round(width * pixelRatio), Math.round(height * pixelRatio))
+
+    const renderTarget = renderer.getRenderTarget()
+    const clearAlpha = renderer.getClearAlpha()
     const toneMapping = renderer.toneMapping
+    const autoClear = renderer.autoClear
+    const scissorTest = renderer.getScissorTest()
 
+    renderer.getClearColor(clearColor)
     renderer.getViewport(viewport)
-    renderer.toneMapping = NoToneMapping
 
-    gizmo.render()
+    renderer.setRenderTarget(cornerTarget)
+    renderer.setClearColor(0x000000, 0)
+    gizmo.renderToCanvasTarget()
+
+    renderer.setRenderTarget(renderTarget)
+    renderer.setClearColor(clearColor, clearAlpha)
+
+    renderer.toneMapping = NoToneMapping
+    renderer.outputColorSpace = ColorManagement.workingColorSpace
+    renderer.autoClear = false
+    renderer.setViewport(x, y, width, height)
+
+    if (scissorTest) {
+      renderer.getScissor(scissor)
+      renderer.setScissor(x, y, width, height)
+    }
+
+    composite.render(renderer)
+
+    if (scissorTest) {
+      renderer.setScissor(scissor)
+    }
 
     renderer.setViewport(viewport)
+    renderer.autoClear = autoClear
+    renderer.outputColorSpace = outputColorSpace
     renderer.toneMapping = toneMapping
   }
 
