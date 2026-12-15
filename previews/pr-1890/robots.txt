@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /previews/pr-1890/
+Disallow: /previews/pr-1890/examples/
+
+Sitemap: https://threlte.xyz/previews/pr-1890/sitemap-index.xml
