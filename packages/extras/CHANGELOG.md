@@ -1,5 +1,12 @@
 # @threlte/extras
 
+## 9.25.1
+
+### Patch Changes
+
+- e1b7fda: `<Gizmo>` under `WebGPURenderer` no longer rebuilds the output pass every frame when drawn in the canvas corner
+- 4341873: `useGltfAnimations` no longer invalidates every frame when no animation is playing
+
 ## 9.25.0
 
 ### Minor Changes
