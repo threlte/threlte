@@ -4173,15 +4173,7 @@ Command: npx @threlte/gltf@latest ./stacy.glb -t
   import { useGltf, useGltfAnimations } from '@threlte/extras'
 
   type ActionName =
-    | 'pockets'
-    | 'rope'
-    | 'swingdance'
-    | 'jump'
-    | 'react'
-    | 'shrug'
-    | 'wave'
-    | 'golf'
-    | 'idle'
+    'pockets' | 'rope' | 'swingdance' | 'jump' | 'react' | 'shrug' | 'wave' | 'golf' | 'idle'
   type GLTFResult = {
     nodes: {
       stacy: THREE.SkinnedMesh
@@ -11288,7 +11280,7 @@ The following options are available and will be set for every Three.js object.
     indirect: false,
     verbose: false,
     maxDepth: 20,
-    maxLeafTris: 10,
+    targetLeafSize: 10,
     setBoundingBox: true
   })
 
