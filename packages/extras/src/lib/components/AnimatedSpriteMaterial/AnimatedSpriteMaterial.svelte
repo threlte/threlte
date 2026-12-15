@@ -44,7 +44,7 @@
 
   const { colorSpace, invalidate } = useThrelte()
   const parent = useParent()
-  const isMesh = $derived($parent !== undefined && isInstanceOf($parent, 'Mesh'))
+  const isMesh = $derived(isInstanceOf(parent.current, 'Mesh'))
   const material = $derived(is ?? (isMesh ? new MeshBasicMaterial() : new SpriteMaterial()))
 
   /**

@@ -47,7 +47,7 @@
 
   const { renderer, invalidate } = useThrelte()
   const parent = useParent()
-  const isMesh = $derived($parent !== undefined && isInstanceOf($parent, 'Mesh'))
+  const isMesh = $derived(isInstanceOf(parent.current, 'Mesh'))
 
   /**
    * The material to draw with. Frames are picked in the shader, which needs a node

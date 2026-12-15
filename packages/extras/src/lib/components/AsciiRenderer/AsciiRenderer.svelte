@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { AsciiRendererProps } from './types.js'
   import { AsciiEffect } from 'three/examples/jsm/effects/AsciiEffect.js'
-  import { fromStore } from 'svelte/store'
   import { useTask, useThrelte } from '@threlte/core'
+  import { untrack } from 'svelte'
 
   const defaultCharacters = ' .:-+*=%@#'
 
@@ -45,10 +45,8 @@
 
   export const getEffect = () => asciiEffect
 
-  const sizeStore = fromStore(size)
-
   $effect(() => {
-    asciiEffect.setSize(sizeStore.current.width, sizeStore.current.height)
+    asciiEffect.setSize(size.current.width, size.current.height)
   })
 
   $effect(() => {
@@ -72,7 +70,7 @@
   let running = $state(false)
   useTask(
     () => {
-      asciiEffect.render(scene ?? defaultScene, camera ?? defaultCamera.current)
+      asciiEffect.render(scene ?? defaultScene.current, camera ?? defaultCamera.current)
     },
     { autoInvalidate: false, stage: renderStage, running: () => running }
   )
@@ -100,7 +98,7 @@
   })
 
   $effect(() => {
-    const lastAutoRender = threlteAutoRender.current
+    const lastAutoRender = untrack(() => threlteAutoRender.current)
     threlteAutoRender.set(!autoRender)
     return () => {
       threlteAutoRender.set(lastAutoRender)

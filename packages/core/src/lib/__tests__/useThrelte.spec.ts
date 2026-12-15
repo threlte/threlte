@@ -53,11 +53,26 @@ describe('useThrelte', () => {
     expect(context.camera.current).toBe(camera)
   })
 
-  it('allows setting a custom scene', () => {
+  it('allows setting a custom scene', async () => {
     const { context } = render(T.Group)
     const scene = new Scene()
-    context.scene = scene
-    expect(context.scene).toBe(scene)
+    context.scene.set(scene)
+    await tick()
+    expect(context.scene.current).toBe(scene)
+    expect(scene.getObjectByProperty('type', 'Group')).toBeDefined()
+  })
+
+  it('invalidates the frame when the scene changes', async () => {
+    // Nothing is attached to the scene, so only the scene change itself can invalidate
+    const { context, advance } = render(T.Group, { props: { attach: false } })
+    // Let the initial size measurement settle, then consume its frame
+    await tick()
+    advance()
+    expect(context.shouldRender()).toBe(false)
+
+    context.scene.set(new Scene())
+    await tick()
+    expect(context.shouldRender()).toBe(true)
   })
 
   it('allows switching renderMode', () => {
@@ -81,7 +96,6 @@ describe('useThrelte', () => {
 
   it('invalidates the frame for on-demand rendering', () => {
     const { context } = render(T.Group)
-    context.frameInvalidated.current = false
     expect(context.shouldRender()).toBe(false)
 
     context.invalidate()
@@ -90,7 +104,6 @@ describe('useThrelte', () => {
 
   it('shouldRender reflects the current renderMode', () => {
     const { context } = render(T.Group)
-    context.frameInvalidated.current = false
 
     // on-demand: shouldRender is false until the frame is invalidated
     expect(context.renderMode.current).toBe('on-demand')

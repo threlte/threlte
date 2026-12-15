@@ -41,9 +41,9 @@
   "peerDependencies": {
     "@theatre/core": ">=0.6",
     "@theatre/studio": ">=0.6",
-    "@threlte/core": ">=8.0.0-next.0",
-    "@threlte/extras": ">=9.0.0-next.0",
-    "svelte": ">=4",
+    "@threlte/core": ">=9.0.0",
+    "@threlte/extras": ">=10.0.0",
+    "svelte": ">=5",
     "three": ">=0.160"
   },
   "type": "module",

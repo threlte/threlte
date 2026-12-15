@@ -39,6 +39,7 @@
     "vite-plugin-mkcert": "^2.1.0"
   },
   "peerDependencies": {
+    "@threlte/core": ">=9.0.0",
     "svelte": ">=5",
     "three": ">=0.160"
   },
