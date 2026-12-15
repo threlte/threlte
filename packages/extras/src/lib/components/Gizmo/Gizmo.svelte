@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useTask, useThrelte, useParent } from '@threlte/core'
+  import { useTask, useThrelte, useParent, useScheduler } from '@threlte/core'
   import { untrack } from 'svelte'
   import {
     NoToneMapping,
@@ -40,6 +40,7 @@
     size: canvasSize,
     invalidate
   } = useThrelte()
+  const { autoInvalidations } = useScheduler()
 
   const gizmo = new ViewportGizmo(
     camera.current as PerspectiveCamera | OrthographicCamera,
@@ -126,6 +127,15 @@
     }
   )
 
+  let interacting = $state(false)
+
+  $effect(() => {
+    if (!interacting) return
+
+    autoInvalidations.add(gizmo)
+    return () => autoInvalidations.delete(gizmo)
+  })
+
   $effect(() => {
     gizmo.camera = $camera as PerspectiveCamera | OrthographicCamera
   })
@@ -164,6 +174,7 @@
   })
 
   const handleStart = (event: Event<'start', ViewportGizmo>) => {
+    interacting = true
     cameraControls.enabled = false
     onstart?.(event)
   }
@@ -174,6 +185,7 @@
   }
 
   const handleEnd = (event: Event<'end', ViewportGizmo>) => {
+    interacting = false
     cameraControls.enabled = true
     onend?.(event)
   }
