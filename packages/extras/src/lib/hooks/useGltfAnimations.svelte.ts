@@ -1,4 +1,4 @@
-import { useTask, isInstanceOf } from '@threlte/core'
+import { useTask, useThrelte, isInstanceOf } from '@threlte/core'
 import { fromStore, toStore, type Readable, type Writable } from 'svelte/store'
 import { AnimationMixer, Object3D, type AnimationAction } from 'three'
 import type { ThrelteGltf } from '../types/types.js'
@@ -113,6 +113,8 @@ export function useGltfAnimations<
 
   let actions = $state.raw<Actions>({} as Actions)
 
+  const { invalidate } = useThrelte()
+
   const mixer = new AnimationMixer(undefined as unknown as Object3D)
 
   $effect(() => {
@@ -135,11 +137,25 @@ export function useGltfAnimations<
     }
   })
 
+  let wasPlaying = false
+
   useTask(
     (delta) => {
-      mixer.update(delta)
+      const isPlaying = mixer.stats.actions.inUse > 0
+
+      if (isPlaying) {
+        mixer.update(delta)
+        invalidate()
+      } else if (wasPlaying) {
+        invalidate()
+      }
+
+      wasPlaying = isPlaying
     },
-    { running: () => Object.keys(actions).length > 0 }
+    {
+      running: () => Object.keys(actions).length > 0,
+      autoInvalidate: false
+    }
   )
 
   return {
