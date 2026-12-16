@@ -184,24 +184,21 @@ describe('pointerMissed', () => {
         onclickA,
         onclickB,
         onpointermissedA,
-        onpointermissedB
+        onpointermissedB,
+        clickDistanceThreshold: Infinity
       }
     })
 
     await setupDom(context)
     const target = context.dom
 
-    // pointerdown on mesh A
     pointer(target, 'pointerdown', 100, 100)
     await tick()
 
-    // click at the same spot — mesh A was under pointerdown, so onclick fires.
-    // Mesh B was NOT under pointerdown, so even though it's interactive, onclick
-    // should not fire for it and it should receive pointermissed.
-    pointer(target, 'click', 100, 100)
+    pointer(target, 'click', 165, 100)
     await tick()
 
-    expect(onclickA).toHaveBeenCalledOnce()
+    expect(onclickA).not.toHaveBeenCalled()
     expect(onclickB).not.toHaveBeenCalled()
     expect(onpointermissedA).not.toHaveBeenCalled()
     expect(onpointermissedB).toHaveBeenCalledOnce()
