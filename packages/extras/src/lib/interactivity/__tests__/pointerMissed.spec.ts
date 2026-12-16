@@ -121,7 +121,9 @@ describe('pointerMissed', () => {
     expect(onpointermissedB).not.toHaveBeenCalled()
   })
 
-  describe('click time threshold', () => {
+  describe('clickTimeThreshold', () => {
+    const clickTimeThreshold = 200
+
     const clickAfter = async (milliseconds: number) => {
       const onclickA = vi.fn()
       const onpointermissedA = vi.fn()
@@ -132,7 +134,7 @@ describe('pointerMissed', () => {
           onclickA,
           onpointermissedA,
           onpointermissedB,
-          clickTimeThreshold: 200
+          clickTimeThreshold
         }
       })
 
@@ -152,16 +154,18 @@ describe('pointerMissed', () => {
       return { onclickA, onpointermissedA, onpointermissedB }
     }
 
-    it('fires click when the click arrives at the time threshold', async () => {
-      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(200)
+    it('fires click when pointerdown and click are exactly clickTimeThreshold apart', async () => {
+      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(clickTimeThreshold)
 
       expect(onclickA).toHaveBeenCalledOnce()
       expect(onpointermissedA).not.toHaveBeenCalled()
       expect(onpointermissedB).toHaveBeenCalledOnce()
     })
 
-    it('does not fire click or pointermissed when the click arrives after the time threshold', async () => {
-      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(201)
+    it('does not fire click or pointermissed when pointerdown and click are more than clickTimeThreshold apart', async () => {
+      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(
+        clickTimeThreshold + 1
+      )
 
       expect(onclickA).not.toHaveBeenCalled()
       expect(onpointermissedA).not.toHaveBeenCalled()
