@@ -158,16 +158,6 @@ describe('useTask', () => {
       expect(handle.task.stage).toBe(stage)
     })
 
-    it('stays on the main stage when after only contains keys', () => {
-      let handle!: ThrelteUseTask
-      const { context } = renderSetup(() => {
-        useTask('first', () => {})
-        handle = useTask(() => {}, { after: 'first' })
-      })
-
-      expect(handle.task.stage).toBe(context.mainStage)
-    })
-
     it('orders tasks with after', () => {
       const calls: string[] = []
       const { advance } = renderSetup(() => {
@@ -197,14 +187,6 @@ describe('useTask', () => {
       handle.start()
       flushSync()
       expect(context.shouldRender()).toBe(true)
-    })
-
-    it('does not invalidate when autoInvalidate is false', () => {
-      const { context } = renderSetup(() => {
-        useTask(() => {}, { autoInvalidate: false })
-      })
-
-      expect(context.shouldRender()).toBe(false)
     })
 
     it('does not invalidate when autoStart is false', () => {

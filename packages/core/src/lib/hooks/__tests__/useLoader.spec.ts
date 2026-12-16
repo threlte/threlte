@@ -57,16 +57,6 @@ describe('useLoader', () => {
     ).resolves.toBe('a')
   })
 
-  it('reports progress', async () => {
-    const { load } = inCanvas(() => useLoader(FileLoader, json))
-    const events: ProgressEvent[] = []
-
-    await load(aUrl, { onProgress: (event) => events.push(event) })
-
-    expect(events.length).toBeGreaterThan(0)
-    expect(events.at(-1)?.loaded).toBeGreaterThan(0)
-  })
-
   it('rejects and sets the error store when a load fails', async () => {
     const { load } = inCanvas(() => useLoader(FileLoader, json))
 

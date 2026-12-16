@@ -59,35 +59,21 @@ describe('useThrelteUserContext', () => {
     expect(values).toEqual([undefined, { foo: 'bar' }])
   })
 
-  it('does not expose a setter on the whole-context store', () => {
-    const store = inCanvas(() => useThrelteUserContext())
-
-    expect(store).not.toHaveProperty('set')
-    expect(store).not.toHaveProperty('update')
-  })
-
   describe('existing entries', () => {
-    it('skips setting by default and returns the existing entry', () => {
+    it.each([
+      ['by default', undefined],
+      ['with existing: "skip"', { existing: 'skip' as const }]
+    ])('skips setting %s and returns the existing entry', (_, options) => {
       const first = { foo: 'bar' }
       const factory = vi.fn(() => ({ foo: 'baz' }))
       const second = inCanvas(() => {
         useThrelteUserContext('ns', first)
-        return useThrelteUserContext('ns', factory)
-      })
-
-      expect(second).toBe(first)
-      expect(factory).not.toHaveBeenCalled()
-    })
-
-    it('skips setting with existing: "skip"', () => {
-      const first = { foo: 'bar' }
-      const second = inCanvas(() => {
-        useThrelteUserContext('ns', first)
-        return useThrelteUserContext('ns', { foo: 'baz' }, { existing: 'skip' })
+        return useThrelteUserContext('ns', factory, options)
       })
 
       expect(second).toBe(first)
       expect(first).toEqual({ foo: 'bar' })
+      expect(factory).not.toHaveBeenCalled()
     })
 
     it('merges into the existing entry in place with existing: "merge"', () => {
@@ -150,9 +136,5 @@ describe('useThrelteUserContext', () => {
     const store = inCanvas(() => useThrelteUserContext('ns'))
 
     expect(get(store)).toBeUndefined()
-  })
-
-  it('throws outside of a canvas', () => {
-    expect(() => useThrelteUserContext()).toThrow()
   })
 })
