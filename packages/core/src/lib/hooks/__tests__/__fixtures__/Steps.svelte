@@ -13,6 +13,6 @@
   untrack(() => props.setup())
 </script>
 
-{#each props.steps.slice(0, props.step) as step}
+{#each props.steps.slice(0, props.step) as step, index (index)}
   <Setup setup={step} />
 {/each}

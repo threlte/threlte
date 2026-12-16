@@ -205,8 +205,7 @@ describe('useLoader', () => {
     })
 
     it('keeps a newer result when a load started before clear() fails', async () => {
-      const pending: { resolve: (value: string) => void; reject: (reason: Error) => void }[] =
-        []
+      const pending: { resolve: (value: string) => void; reject: (reason: Error) => void }[] = []
 
       class ControlledLoader {
         loadAsync() {
