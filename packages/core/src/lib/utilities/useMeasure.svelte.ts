@@ -67,7 +67,9 @@ export const useMeasure = (element: HTMLElement) => {
      * (event handlers, async work) see fresh dimensions.
      */
     const rect = element.getBoundingClientRect()
-    size = { width: rect.width, height: rect.height }
+    if (rect.width !== size.width || rect.height !== size.height) {
+      size = { width: rect.width, height: rect.height }
+    }
   })
 
   function shouldUpdateSize() {
@@ -89,7 +91,9 @@ export const useMeasure = (element: HTMLElement) => {
     dirty = false
 
     const rect = element.getBoundingClientRect()
-    size = { width: rect.width, height: rect.height }
+    if (rect.width !== size.width || rect.height !== size.height) {
+      size = { width: rect.width, height: rect.height }
+    }
 
     if (size.width === lastRectWidth && size.height === lastRectHeight) {
       return false

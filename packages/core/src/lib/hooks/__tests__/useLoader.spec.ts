@@ -1,34 +1,21 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { get } from 'svelte/store'
+import { FileLoader, LoadingManager } from 'three'
 import { render } from '@threlte/test'
 import Setup from './__fixtures__/Setup.svelte'
 import { useLoader } from '../useLoader.js'
 
-const createDeferred = <T>() => {
-  let resolve!: (value: T) => void
-  let reject!: (reason: unknown) => void
-  const promise = new Promise<T>((res, rej) => {
-    resolve = res
-    reject = rej
-  })
-  return { promise, resolve, reject }
-}
+const aUrl = new URL('./__fixtures__/a.json', import.meta.url).href
+const bUrl = new URL('./__fixtures__/b.json', import.meta.url).href
+const missingUrl = new URL('./__fixtures__/missing.json', import.meta.url).href
 
-const createAsyncLoader = () => {
-  const loadAsync = vi.fn(
-    async (url: string, _onProgress?: (event: ProgressEvent) => void) => `loaded:${url}`
-  )
-
-  class AsyncLoader {
-    loadAsync(url: string, onProgress?: (event: ProgressEvent) => void) {
-      return loadAsync(url, onProgress)
-    }
+const json = {
+  extend: (loader: FileLoader<unknown>) => {
+    loader.setResponseType('json')
   }
-
-  return { AsyncLoader, loadAsync }
 }
 
-const withLoader = <T>(create: () => T): T => {
+const inCanvas = <T>(create: () => T): T => {
   let result!: T
   render(Setup, {
     setup: () => {
@@ -40,75 +27,96 @@ const withLoader = <T>(create: () => T): T => {
 
 describe('useLoader', () => {
   it('loads a single url', async () => {
-    const { AsyncLoader } = createAsyncLoader()
-    const { load } = withLoader(() => useLoader(AsyncLoader))
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-    const store = load('a.glb')
-    await expect(store).resolves.toBe('loaded:a.glb')
-    expect(get(store)).toBe('loaded:a.glb')
+    const store = load(aUrl)
+    await expect(store).resolves.toEqual({ name: 'a' })
+    expect(get(store)).toEqual({ name: 'a' })
   })
 
   it('loads an array of urls in order', async () => {
-    const { AsyncLoader } = createAsyncLoader()
-    const { load } = withLoader(() => useLoader(AsyncLoader))
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-    await expect(load(['a.glb', 'b.glb'])).resolves.toEqual(['loaded:a.glb', 'loaded:b.glb'])
+    await expect(load([aUrl, bUrl])).resolves.toEqual([{ name: 'a' }, { name: 'b' }])
   })
 
   it('loads a record of urls by key', async () => {
-    const { AsyncLoader } = createAsyncLoader()
-    const { load } = withLoader(() => useLoader(AsyncLoader))
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-    await expect(load({ first: 'a.glb', second: 'b.glb' })).resolves.toEqual({
-      first: 'loaded:a.glb',
-      second: 'loaded:b.glb'
+    await expect(load({ first: aUrl, second: bUrl })).resolves.toEqual({
+      first: { name: 'a' },
+      second: { name: 'b' }
     })
   })
 
   it('applies a transform to the result', async () => {
-    const { AsyncLoader } = createAsyncLoader()
-    const { load } = withLoader(() => useLoader(AsyncLoader))
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
 
     await expect(
-      load('a.glb', { transform: (result: string) => result.toUpperCase() })
-    ).resolves.toBe('LOADED:A.GLB')
+      load(aUrl, { transform: (result) => (result as { name: string }).name })
+    ).resolves.toBe('a')
   })
 
-  it('passes onProgress to an async loader', async () => {
-    const { AsyncLoader, loadAsync } = createAsyncLoader()
-    const { load } = withLoader(() => useLoader(AsyncLoader))
-    const onProgress = vi.fn()
+  it('reports progress', async () => {
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
+    const events: ProgressEvent[] = []
 
-    await load('a.glb', { onProgress })
-    expect(loadAsync).toHaveBeenCalledWith('a.glb', onProgress)
+    await load(aUrl, { onProgress: (event) => events.push(event) })
+
+    expect(events.length).toBeGreaterThan(0)
+    expect(events.at(-1)?.loaded).toBeGreaterThan(0)
   })
 
-  it('supports loaders with a callback-based load method', async () => {
-    const progressEvent = new ProgressEvent('progress')
+  it('rejects and sets the error store when a load fails', async () => {
+    const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-    class SyncLoader {
+    const store = load(missingUrl)
+    const error = await store.catch((reason: unknown) => reason)
+
+    expect(error).toBeInstanceOf(Error)
+    expect(get(store.error)).toBe(error)
+  })
+
+  it('passes constructor args and calls extend', () => {
+    const manager = new LoadingManager()
+    let extended: FileLoader<unknown> | undefined
+
+    const { loader } = inCanvas(() =>
+      useLoader(FileLoader, {
+        args: [manager],
+        extend: (loader) => {
+          extended = loader
+        }
+      })
+    )
+
+    expect(loader.manager).toBe(manager)
+    expect(extended).toBe(loader)
+  })
+
+  it('supports loaders with only a callback-based load method', async () => {
+    class CallbackLoader {
       load(
         url: string,
         onLoad: (data: string) => void,
         onProgress?: (event: ProgressEvent) => void
       ) {
-        onProgress?.(progressEvent)
-        onLoad(`sync:${url}`)
+        onProgress?.(new ProgressEvent('progress', { loaded: 1, total: 1 }))
+        onLoad(`loaded:${url}`)
       }
     }
 
-    const { load } = withLoader(() => useLoader(SyncLoader))
-    const onProgress = vi.fn()
+    const { load } = inCanvas(() => useLoader(CallbackLoader))
+    const events: ProgressEvent[] = []
 
-    await expect(load('a.glb', { onProgress })).resolves.toBe('sync:a.glb')
-    expect(onProgress).toHaveBeenCalledWith(progressEvent)
+    await expect(load('a', { onProgress: (event) => events.push(event) })).resolves.toBe('loaded:a')
+    expect(events).toHaveLength(1)
   })
 
   it('rejects when a callback-based loader errors', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
     const failure = new Error('failed')
 
-    class SyncLoader {
+    class CallbackLoader {
       load(
         _url: string,
         _onLoad: (data: string) => void,
@@ -119,118 +127,107 @@ describe('useLoader', () => {
       }
     }
 
-    const { load } = withLoader(() => useLoader(SyncLoader))
-    const store = load('a.glb')
+    const { load } = inCanvas(() => useLoader(CallbackLoader))
 
-    await expect(store).rejects.toBe(failure)
-    expect(get(store.error)).toBe(failure)
-  })
-
-  it('passes constructor args and calls extend', () => {
-    const extend = vi.fn()
-
-    class LoaderWithArgs {
-      constructor(public readonly path: string) {}
-      async loadAsync(url: string) {
-        return url
-      }
-    }
-
-    const { loader } = withLoader(() => useLoader(LoaderWithArgs, { args: ['/assets/'], extend }))
-
-    expect(loader.path).toBe('/assets/')
-    expect(extend).toHaveBeenCalledWith(loader)
+    await expect(load('a')).rejects.toBe(failure)
   })
 
   describe('cache', () => {
-    it('reuses a pending load for the same loader and url', async () => {
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      const [first, second] = withLoader(() => [useLoader(AsyncLoader), useLoader(AsyncLoader)])
+    it('returns the same result for the same loader and url', async () => {
+      const [first, second] = inCanvas(() => [
+        useLoader(FileLoader, json),
+        useLoader(FileLoader, json)
+      ])
 
-      const results = await Promise.all([first.load('a.glb'), second.load('a.glb')])
+      const firstResult = await first.load(aUrl)
+      const secondResult = await second.load(aUrl)
 
-      expect(results).toEqual(['loaded:a.glb', 'loaded:a.glb'])
-      expect(loadAsync).toHaveBeenCalledOnce()
+      expect(secondResult).toBe(firstResult)
     })
 
     it('shares cached urls between single, array and record inputs', async () => {
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      const { load } = withLoader(() => useLoader(AsyncLoader))
+      const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-      await load('a.glb')
-      await load(['a.glb'])
-      await load({ model: 'a.glb' })
+      const single = await load(aUrl)
+      const [fromArray] = await load([aUrl])
+      const { model } = await load({ model: aUrl })
 
-      expect(loadAsync).toHaveBeenCalledOnce()
+      expect(fromArray).toBe(single)
+      expect(model).toBe(single)
     })
 
     it('does not share results between different loader classes', async () => {
-      const first = createAsyncLoader()
-      const second = createAsyncLoader()
-      const [firstLoader, secondLoader] = withLoader(() => [
-        useLoader(first.AsyncLoader),
-        useLoader(second.AsyncLoader)
+      class OtherFileLoader extends FileLoader {}
+      const [first, second] = inCanvas(() => [
+        useLoader(FileLoader, json),
+        useLoader(OtherFileLoader, json)
       ])
 
-      await firstLoader.load('a.glb')
-      await secondLoader.load('a.glb')
+      const firstResult = await first.load(aUrl)
+      const secondResult = await second.load(aUrl)
 
-      expect(first.loadAsync).toHaveBeenCalledOnce()
-      expect(second.loadAsync).toHaveBeenCalledOnce()
+      expect(secondResult).toEqual(firstResult)
+      expect(secondResult).not.toBe(firstResult)
     })
 
-    it('reloads a url after it is cleared', async () => {
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      const { load, clear } = withLoader(() => useLoader(AsyncLoader))
+    it('loads a url again after it is cleared', async () => {
+      const { load, clear } = inCanvas(() => useLoader(FileLoader, json))
 
-      await load('a.glb')
-      clear('a.glb')
-      await load('a.glb')
+      const first = await load(aUrl)
+      clear(aUrl)
+      const second = await load(aUrl)
 
-      expect(loadAsync).toHaveBeenCalledTimes(2)
+      expect(second).toEqual(first)
+      expect(second).not.toBe(first)
     })
 
     it('clears every url of an array or record input', async () => {
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      const { load, clear } = withLoader(() => useLoader(AsyncLoader))
+      const { load, clear } = inCanvas(() => useLoader(FileLoader, json))
 
-      await load(['a.glb', 'b.glb'])
-      clear(['a.glb', 'b.glb'])
-      await load({ first: 'a.glb', second: 'b.glb' })
-      clear({ first: 'a.glb', second: 'b.glb' })
-      await load(['a.glb', 'b.glb'])
+      const [a1, b1] = await load([aUrl, bUrl])
+      clear([aUrl, bUrl])
+      const { a: a2, b: b2 } = await load({ a: aUrl, b: bUrl })
+      clear({ a: aUrl, b: bUrl })
+      const [a3, b3] = await load([aUrl, bUrl])
 
-      expect(loadAsync).toHaveBeenCalledTimes(6)
+      expect(new Set([a1, a2, a3]).size).toBe(3)
+      expect(new Set([b1, b2, b3]).size).toBe(3)
     })
 
-    it('retries a url whose load was rejected', async () => {
-      vi.spyOn(console, 'error').mockImplementation(() => {})
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      loadAsync.mockRejectedValueOnce(new Error('network'))
-      const { load } = withLoader(() => useLoader(AsyncLoader))
+    it('retries a url whose load failed', async () => {
+      const { load } = inCanvas(() => useLoader(FileLoader, json))
 
-      await expect(load('a.glb')).rejects.toThrow('network')
-      await expect(load('a.glb')).resolves.toBe('loaded:a.glb')
+      const firstError = await load(missingUrl).catch((reason: unknown) => reason)
+      const secondError = await load(missingUrl).catch((reason: unknown) => reason)
 
-      expect(loadAsync).toHaveBeenCalledTimes(2)
+      expect(secondError).toBeInstanceOf(Error)
+      expect(secondError).not.toBe(firstError)
     })
 
-    it('keeps a newer entry when a cleared load rejects', async () => {
-      vi.spyOn(console, 'error').mockImplementation(() => {})
-      const { AsyncLoader, loadAsync } = createAsyncLoader()
-      const stale = createDeferred<string>()
-      loadAsync.mockReturnValueOnce(stale.promise)
-      const { load, clear } = withLoader(() => useLoader(AsyncLoader))
+    it('keeps a newer result when a load started before clear() fails', async () => {
+      const pending: { resolve: (value: string) => void; reject: (reason: Error) => void }[] =
+        []
 
-      const staleStore = load('a.glb')
-      clear('a.glb')
-      await load('a.glb')
+      class ControlledLoader {
+        loadAsync() {
+          return new Promise<string>((resolve, reject) => pending.push({ resolve, reject }))
+        }
+      }
 
-      stale.reject(new Error('stale'))
-      await expect(staleStore).rejects.toThrow('stale')
+      const { load, clear } = inCanvas(() => useLoader(ControlledLoader))
 
-      await load('a.glb')
-      expect(loadAsync).toHaveBeenCalledTimes(2)
+      const stale = load('a')
+      clear('a')
+      const fresh = load('a')
+      pending[1]!.resolve('fresh')
+      await fresh
+
+      pending[0]!.reject(new Error('stale'))
+      await stale.catch(() => {})
+
+      const again = load('a')
+      expect(pending).toHaveLength(2)
+      await expect(again).resolves.toBe('fresh')
     })
   })
 })
