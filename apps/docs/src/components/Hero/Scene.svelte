@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ISheet } from '@theatre/core'
-  import { T, useThrelte } from '@threlte/core'
-  import { Float, Grid, OrbitControls, RadialGradientTexture } from '@threlte/extras'
+  import { T, useThrelte } from '@threlte/core/webgpu'
+  import { Float, Grid, OrbitControls, RadialGradientTexture } from '@threlte/extras/webgpu'
   import { SheetObject } from '@threlte/theatre'
   import AnimatableCube from './AnimatableCube.svelte'
   import AnimatableStarField from './AnimatableStarField.svelte'

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Canvas } from '@threlte/core'
+  import { Canvas } from '@threlte/core/webgpu'
   import { Sheet, Theatre } from '@threlte/theatre'
   import { onMount } from 'svelte'
-  import { NoToneMapping, WebGLRenderer } from 'three'
+  import { NoToneMapping, WebGPURenderer } from 'three/webgpu'
   import App from './App.svelte'
   import FadeOut from './FadeOut.svelte'
   import Intro from './Intro/Intro.svelte'
@@ -65,14 +65,12 @@
       <Canvas
         toneMapping={NoToneMapping}
         createRenderer={(canvas: HTMLCanvasElement) => {
-          return new WebGLRenderer({
+          return new WebGPURenderer({
             canvas,
             alpha: true,
-            powerPreference: 'high-performance',
             antialias: false,
             stencil: false,
-            depth: false,
-            premultipliedAlpha: true
+            depth: false
           })
         }}
       >
