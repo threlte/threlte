@@ -68,6 +68,7 @@
           return new WebGPURenderer({
             canvas,
             alpha: true,
+            powerPreference: 'high-performance',
             antialias: false,
             stencil: false,
             depth: false

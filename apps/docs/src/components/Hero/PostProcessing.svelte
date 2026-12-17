@@ -48,13 +48,13 @@
   pipeline.outputColorTransform = false
 
   // uniforms keep the node graph stable while Theatre animates the props
-  const bloomStrength = uniform(bloomIntensity * BLOOM_STRENGTH_SCALE)
-  const bloomRadiusU = uniform(bloomRadius * BLOOM_RADIUS_SCALE)
+  const bloomStrength = uniform(0)
+  const bloomRadiusU = uniform(0)
   const bloomThresholdU = uniform(0.5)
-  const bloomSmoothWidth = uniform(bloomLuminanceSmoothing)
-  const brightnessU = uniform(brightness)
-  const contrastMul = uniform(contrast > 0 ? 1 / Math.max(1 - contrast, 1e-4) : 1 + contrast)
-  const noiseOpacity = uniform(noiseIntensity)
+  const bloomSmoothWidth = uniform(0)
+  const brightnessU = uniform(0)
+  const contrastMul = uniform(1)
+  const noiseOpacity = uniform(0)
 
   $effect.pre(() => {
     bloomStrength.value = bloomIntensity * BLOOM_STRENGTH_SCALE
@@ -122,6 +122,17 @@
 
     pipeline.outputNode = output
     pipeline.needsUpdate = true
+
+    return () => {
+      scenePass.dispose()
+      bloomNode.dispose()
+    }
+  })
+
+  $effect(() => {
+    return () => {
+      pipeline.dispose()
+    }
   })
 
   // When using the render pipeline, we need to disable autoRender
