@@ -113,5 +113,42 @@ been rewritten in TSL, and the rest throw until they are migrated. See
 
 ## TSL
 
-Materials on WebGPU are extended with nodes rather than string shaders. See
-[TSL](/docs/learn/advanced/webgpu) for what that looks like in Threlte.
+TSL stands for Three.js Shading Language. It is a huge improvement compared to
+Three.js's previous solution. The official [TSL
+docs](https://threejs.org/tsl/#welcome) is the best place to get started. Below
+simply outlines that you can use TSL nodes in your project however suits best.
+
+The material's nodes can be directly assigned like any other prop on the `<T>`
+component.
+
+```svelte
+<T.MeshPhysicalNodeMaterial
+  {outputNode}
+  castShadowNode={Fn(() => {
+    /* ... */
+  })()}
+/>
+```
+
+Or you can create the material in the script tag and use `<T>`'s `is` prop to
+attach the material.
+
+```svelte
+<script>
+  const material = new MeshPhysicalNodeMaterial()
+  material.outputNode = outputNode
+  material.castShadowNode = Fn(() => {
+    /* ... */
+  })()
+</script>
+
+<T is={material} />
+```
+
+As another example we've adapted
+[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
+example. There are many more [TSL
+examples](https://threejs.org/examples/?q=tsl) in the offical Three.js docs
+that you can use for your project.
+
+<Example path="shaders/webgpu/slice" />
