@@ -113,24 +113,13 @@ been rewritten in TSL, and the rest throw until they are migrated. See
 
 ## TSL
 
-A question that comes up often in Three.js development is "How do I extend materials?". External libraries such as
-[three-custom-shader-material](https://www.npmjs.com/package/three-custom-shader-material)
-use a find-and-replace solution to get this job done. Three.js instead recommends the
-[Three.js Shading Language](https://threejs.org/tsl/#welcome), or TSL for short.
+TSL stands for Three.js Shading Language. It is a huge improvement compared to
+Three.js's previous solution. The official [TSL
+docs](https://threejs.org/tsl/#welcome) is the best place to get started. Below
+simply outlines that you can use TSL nodes in your project however suits best.
 
-The example below is an adaptation of
-[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
-example. There are many more [TSL
-examples](https://threejs.org/examples/?q=tsl) that you can use
-or adapt for your project.
-
-<Example path="shaders/webgpu/slice" />
-
-### Nodes
-
-The material's
-[nodes](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language#nodematerial)
-can be directly assigned like any other prop on the `<T>` component.
+The material's nodes can be directly assigned like any other prop on the `<T>`
+component.
 
 ```svelte
 <T.MeshPhysicalNodeMaterial
@@ -156,10 +145,10 @@ attach the material.
 <T is={material} />
 ```
 
-Node materials give you the ability to modify builtin materials. In the
-sliced gear example, two nodes are modified: `outputNode` and
-`castShadowNode`. The `outputNode` discards fragments outside the permitted
-`startAngle` and `arcAngle`. If a fragment is not discarded and is not
-front-facing, it is assigned the color in the `uColor` uniform. The material's
-`side` must be set to `THREE.DoubleSide`; otherwise, back-facing fragments are
-culled. Any fragment discarded by `castShadowNode` does not cast a shadow.
+As another example we've adapted
+[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
+example. There are many more [TSL
+examples](https://threejs.org/examples/?q=tsl) in the offical Three.js docs
+that you can use for your project.
+
+<Example path="shaders/webgpu/slice" />
