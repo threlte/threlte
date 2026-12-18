@@ -2,16 +2,12 @@
   import { useTask, useThrelte } from '@threlte/core/webgpu'
   import { ACESFilmicToneMapping, RenderPipeline, SRGBColorSpace } from 'three/webgpu'
   import {
-    blendDodge,
     min,
-    mix,
     pass,
-    rand,
     renderOutput,
     sRGBTransferEOTF,
     sRGBTransferOETF,
     uniform,
-    uv,
     vec3,
     vec4
   } from 'three/tsl'
@@ -34,7 +30,7 @@
     noiseIntensity: number
   } = $props()
 
-  const { renderer, scene, camera, autoRender, renderStage } = useThrelte()
+  const { renderer, scene, camera, renderStage } = useThrelte()
 
   // BloomNode sums its five mip levels where the old postprocessing mipmap blur
   // attenuated coarser levels exponentially while upsampling. These values map
@@ -101,10 +97,6 @@
     let rgb = antialiased.rgb
     const alpha = antialiased.a
 
-    // static noise blended with color dodge
-    const noise = vec3(rand(uv()))
-    rgb = mix(rgb, blendDodge(rgb, noise), noiseOpacity)
-
     // brightness/contrast runs in sRGB space
     const srgb = sRGBTransferOETF(rgb) as ReturnType<typeof vec3>
     const gradedSrgb = srgb.add(brightnessU.sub(0.5)).mul(contrastMul).add(0.5)
@@ -132,15 +124,6 @@
   $effect(() => {
     return () => {
       pipeline.dispose()
-    }
-  })
-
-  // When using the render pipeline, we need to disable autoRender
-  $effect(() => {
-    const before = autoRender.current
-    autoRender.set(false)
-    return () => {
-      autoRender.set(before)
     }
   })
 
