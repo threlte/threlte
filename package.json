@@ -14,7 +14,7 @@
     "lint": "pnpm -r --aggregate-output lint",
     "check": "pnpm -r --aggregate-output check",
     "release": "changeset publish",
-    "cleanup": "turbo run cleanup && rimraf node_modules",
+    "cleanup": "turbo run cleanup && node -e \"require('node:fs').rmSync('node_modules', { recursive: true, force: true })\"",
     "test": "turbo run test",
     "knip": "knip"
   },
@@ -23,7 +23,6 @@
     "@types/node": "catalog:",
     "knip": "^6.56.0",
     "prettier": "catalog:",
-    "rimraf": "catalog:",
     "turbo": "^2.11.14",
     "typescript": "catalog:"
   },
