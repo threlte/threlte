@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store'
-import type { BufferGeometry } from 'three'
+import type { BufferGeometry } from 'three/webgpu'
 
 export const debug = writable(false)
 

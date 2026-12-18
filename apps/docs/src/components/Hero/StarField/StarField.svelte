@@ -1,13 +1,18 @@
 <script lang="ts">
-  import { T, useTask } from '@threlte/core'
+  import { T, useTask } from '@threlte/core/webgpu'
   import { untrack } from 'svelte'
+  import { InstancedBufferAttribute, PointsNodeMaterial, Sprite, Vector3 } from 'three/webgpu'
   import {
-    BufferGeometry,
-    Float32BufferAttribute,
-    PointsMaterial,
-    Vector3,
-    type WebGLProgramParametersWithUniforms
-  } from 'three'
+    distance,
+    float,
+    instancedBufferAttribute,
+    materialOpacity,
+    mod,
+    smoothstep,
+    step,
+    uniform,
+    vec3
+  } from 'three/tsl'
 
   interface Props {
     amount?: number
@@ -29,110 +34,73 @@
     direction = [0, 0, 1]
   }: Props = $props()
 
-  const geometry = new BufferGeometry()
-
   const diameter = $derived(radius * 2)
 
+  const positions = new Float32Array(amount * 3)
+
   untrack(() => {
-    const vertices = []
     for (let i = 0; i < amount; i++) {
-      const x = Math.random() * diameter - radius
-      const y = Math.random() * diameter - radius
-      const z = Math.random() * diameter - radius
-      vertices.push(x, y, z)
+      positions[i * 3] = Math.random() * diameter - radius
+      positions[i * 3 + 1] = Math.random() * diameter - radius
+      positions[i * 3 + 2] = Math.random() * diameter - radius
     }
-
-    geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3))
   })
 
-  const material = new PointsMaterial({
-    transparent: true
+  const positionAttribute = new InstancedBufferAttribute(positions, 3)
+  const instancedPosition = instancedBufferAttribute(positionAttribute) as ReturnType<typeof vec3>
+
+  const elapsedTime = uniform(0)
+  const spawnRadius = uniform(radius)
+  const speedU = uniform(speed)
+  const directionU = uniform(new Vector3().fromArray(untrack(() => direction)).normalize())
+  const sizeU = uniform(size)
+
+  const offset = directionU.mul(speedU.mul(elapsedTime))
+  // move stars in one direction and wrap them inside the cube
+  const moved = mod(instancedPosition.add(offset), spawnRadius.mul(2.0)).sub(spawnRadius)
+  const distanceToCenter = distance(moved, vec3(0.0))
+  const visible = step(distanceToCenter, spawnRadius)
+
+  // PointsNodeMaterial only supports point sizes when used with instanced
+  // Sprites (WebGPU point primitives are limited to 1px), so the stars are
+  // rendered as a single instanced sprite carrying one position per star.
+  const material = new PointsNodeMaterial({
+    transparent: true,
+    positionNode: moved,
+    sizeNode: sizeU.mul(visible),
+    opacityNode: float(1)
+      .sub(smoothstep(spawnRadius.mul(0.9), spawnRadius, distanceToCenter))
+      .mul(materialOpacity)
   })
 
-  const settings = {
-    elapsedTime: 0,
-    direction: new Vector3().fromArray(untrack(() => direction)).normalize()
-  }
+  const sprite = new Sprite(material)
+  sprite.count = amount
+  sprite.frustumCulled = false
 
-  const onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
-    shader.uniforms.elapsedTime = {
-      get value() {
-        return settings.elapsedTime
-      }
-    }
-    shader.uniforms.spawnRadius = {
-      get value() {
-        return radius
-      }
-    }
-    shader.uniforms.speed = {
-      get value() {
-        return speed
-      }
-    }
-    shader.uniforms.direction = {
-      get value() {
-        return direction
-      }
-    }
+  $effect.pre(() => {
+    spawnRadius.value = radius
+  })
 
-    shader.vertexShader = 'uniform float elapsedTime;' + shader.vertexShader
-    shader.fragmentShader = 'uniform float elapsedTime;' + shader.fragmentShader
-    shader.vertexShader = 'uniform float spawnRadius;' + shader.vertexShader
-    shader.fragmentShader = 'uniform float spawnRadius;' + shader.fragmentShader
-    shader.vertexShader = 'uniform vec3 direction;' + shader.vertexShader
-    shader.vertexShader = 'uniform float speed;' + shader.vertexShader
-    shader.vertexShader = 'varying float distanceToCenter;' + shader.vertexShader
-    shader.fragmentShader = 'varying float distanceToCenter;' + shader.fragmentShader
+  $effect.pre(() => {
+    speedU.value = speed
+  })
 
-    shader.vertexShader = shader.vertexShader.replace(
-      '#include <project_vertex>',
-      `
-				// move stars in one direction
-				transformed.x += speed * elapsedTime * direction.x;
-				transformed.y += speed * elapsedTime * direction.y;
-				transformed.z += speed * elapsedTime * direction.z;
+  $effect.pre(() => {
+    sizeU.value = size
+  })
 
-				// constrain stars inside cube
-				// (ex: if a star goes to far on one side, it'll be put back to the other side)
-				transformed.xyz = mod(transformed.xyz, spawnRadius * 2.0) - spawnRadius;
+  $effect.pre(() => {
+    directionU.value.set(...direction).normalize()
+  })
 
-				#include <project_vertex>
-			`
-    )
-
-    shader.vertexShader = shader.vertexShader.replace(
-      'gl_PointSize = size;',
-      `
-				// hide points that are outside sphere shape
-				distanceToCenter = distance(vec3(0.0, 0.0, 0.0), transformed);
-				gl_PointSize = size * step(distanceToCenter, spawnRadius);
-			`
-    )
-
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <premultiplied_alpha_fragment>',
-      `
-				#include <premultiplied_alpha_fragment>
-				float	opacity = clamp(smoothstep(spawnRadius, spawnRadius * 0.9, distanceToCenter), 0.0, 1.0);
-				gl_FragColor = vec4(gl_FragColor.rgb, gl_FragColor.a * opacity);
-			`
-    )
-  }
-
-  material.onBeforeCompile = onBeforeCompile
+  $effect.pre(() => {
+    material.color.set(color)
+    material.opacity = opacity
+  })
 
   useTask((delta) => {
-    settings.elapsedTime += delta
+    elapsedTime.value += delta
   })
 </script>
 
-<T.Points>
-  <T is={geometry} />
-  <T
-    is={material}
-    {size}
-    {color}
-    {opacity}
-  />
-</T.Points>
+<T is={sprite} />
