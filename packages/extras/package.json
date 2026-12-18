@@ -14,7 +14,7 @@
     "test:watch": "vitest --watch",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "cleanup": "rimraf node_modules .svelte-kit dist"
+    "cleanup": "node -e \"for (const p of ['node_modules','.svelte-kit','dist']) require('node:fs').rmSync(p, { recursive: true, force: true })\""
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
@@ -35,7 +35,6 @@
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:",
     "publint": "catalog:",
-    "rimraf": "catalog:",
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
