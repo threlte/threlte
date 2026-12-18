@@ -78,12 +78,12 @@
   onpointermissed={props.onpointermissedA}
 />
 
-<!-- B: offset to the right, won't be hit by a centered ray -->
+<!-- B: offset to the right, on screen but not hit by a centered ray -->
 <T.Mesh
   name="B"
   {geometry}
   {material}
-  position={[10, 0, -5]}
+  position={[2.5, 0, -5]}
   onclick={props.onclickB}
   onpointerover={props.onpointeroverB}
   onpointerout={props.onpointeroutB}

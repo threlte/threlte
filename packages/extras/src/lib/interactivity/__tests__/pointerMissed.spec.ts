@@ -121,38 +121,56 @@ describe('pointerMissed', () => {
     expect(onpointermissedB).not.toHaveBeenCalled()
   })
 
-  it('does not fire click or pointermissed when click arrives after time threshold', async () => {
-    const onclickA = vi.fn()
-    const onpointermissedA = vi.fn()
-    const onpointermissedB = vi.fn()
+  describe('clickTimeThreshold', () => {
+    const clickTimeThreshold = 200
 
-    const { context } = render(Scene, {
-      props: {
-        onclickA,
-        onpointermissedA,
-        onpointermissedB,
-        clickTimeThreshold: 200
+    const clickAfter = async (milliseconds: number) => {
+      const onclickA = vi.fn()
+      const onpointermissedA = vi.fn()
+      const onpointermissedB = vi.fn()
+
+      const { context } = render(Scene, {
+        props: {
+          onclickA,
+          onpointermissedA,
+          onpointermissedB,
+          clickTimeThreshold
+        }
+      })
+
+      await setupDom(context)
+      const target = context.dom
+
+      vi.useFakeTimers({ toFake: ['performance'] })
+      try {
+        pointer(target, 'pointerdown', 100, 100)
+        vi.advanceTimersByTime(milliseconds)
+        pointer(target, 'click', 100, 100)
+      } finally {
+        vi.useRealTimers()
       }
+      await tick()
+
+      return { onclickA, onpointermissedA, onpointermissedB }
+    }
+
+    it('fires click when pointerdown and click are exactly clickTimeThreshold apart', async () => {
+      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(clickTimeThreshold)
+
+      expect(onclickA).toHaveBeenCalledOnce()
+      expect(onpointermissedA).not.toHaveBeenCalled()
+      expect(onpointermissedB).toHaveBeenCalledOnce()
     })
 
-    await setupDom(context)
-    const target = context.dom
+    it('does not fire click or pointermissed when pointerdown and click are more than clickTimeThreshold apart', async () => {
+      const { onclickA, onpointermissedA, onpointermissedB } = await clickAfter(
+        clickTimeThreshold + 1
+      )
 
-    // Stub performance.now to control time deterministically.
-    // handleEvent reads it twice: once on pointerdown (to record), once on click (to check).
-    const now = vi.spyOn(performance, 'now')
-    now.mockReturnValueOnce(0) // pointerdown records t=0
-    now.mockReturnValueOnce(300) // click checks elapsed: 300 > 200ms threshold
-
-    pointer(target, 'pointerdown', 100, 100)
-    pointer(target, 'click', 100, 100)
-    await tick()
-
-    expect(onclickA).not.toHaveBeenCalled()
-    expect(onpointermissedA).not.toHaveBeenCalled()
-    expect(onpointermissedB).not.toHaveBeenCalled()
-
-    now.mockRestore()
+      expect(onclickA).not.toHaveBeenCalled()
+      expect(onpointermissedA).not.toHaveBeenCalled()
+      expect(onpointermissedB).not.toHaveBeenCalled()
+    })
   })
 
   it('does not fire onclick on an object that was not under the pointer at pointerdown', async () => {
@@ -166,24 +184,21 @@ describe('pointerMissed', () => {
         onclickA,
         onclickB,
         onpointermissedA,
-        onpointermissedB
+        onpointermissedB,
+        clickDistanceThreshold: Infinity
       }
     })
 
     await setupDom(context)
     const target = context.dom
 
-    // pointerdown on mesh A
     pointer(target, 'pointerdown', 100, 100)
     await tick()
 
-    // click at the same spot — mesh A was under pointerdown, so onclick fires.
-    // Mesh B was NOT under pointerdown, so even though it's interactive, onclick
-    // should not fire for it and it should receive pointermissed.
-    pointer(target, 'click', 100, 100)
+    pointer(target, 'click', 165, 100)
     await tick()
 
-    expect(onclickA).toHaveBeenCalledOnce()
+    expect(onclickA).not.toHaveBeenCalled()
     expect(onclickB).not.toHaveBeenCalled()
     expect(onpointermissedA).not.toHaveBeenCalled()
     expect(onpointermissedB).toHaveBeenCalledOnce()

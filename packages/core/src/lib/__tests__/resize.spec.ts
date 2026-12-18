@@ -1,4 +1,4 @@
-import { PerspectiveCamera, Vector2 } from 'three'
+import { PerspectiveCamera, Vector2, type WebGLRenderer } from 'three'
 import { describe, it, expect, vi } from 'vitest'
 import { mount, tick } from 'svelte'
 import CanvasContext from './__fixtures__/CanvasContext.svelte'
@@ -22,34 +22,19 @@ const renderCanvas = async (width: number, height: number) => {
   return { ctx, target }
 }
 
-const createDOMRect = (width: number, height: number) =>
-  ({
-    x: 0,
-    y: 0,
-    top: 0,
-    right: width,
-    bottom: height,
-    left: 0,
-    width,
-    height,
-    toJSON: () => ({})
-  }) as DOMRect
+const nextFrame = () => new Promise(requestAnimationFrame)
 
-const mockMeasuredSize = (element: HTMLElement, width: number, height: number) => {
-  let current = { width, height }
-
-  Object.defineProperties(element, {
-    clientWidth: { get: () => current.width, configurable: true },
-    clientHeight: { get: () => current.height, configurable: true }
-  })
-  vi.spyOn(element, 'getBoundingClientRect').mockImplementation(() =>
-    createDOMRect(current.width, current.height)
-  )
-
-  return (width: number, height: number) => {
-    current = { width, height }
-  }
+const frames = async (count: number) => {
+  for (let index = 0; index < count; index += 1) await nextFrame()
 }
+
+const rendererSize = (ctx: ThrelteContext<Renderer>) => {
+  const size = ctx.renderer.getSize(new Vector2())
+  return { width: size.x, height: size.y }
+}
+
+const renderedFrames = (ctx: ThrelteContext<Renderer>) =>
+  (ctx.renderer as WebGLRenderer).info.render.frame
 
 describe('resize', () => {
   it('updates renderer size when the dom element resizes', async () => {
@@ -78,41 +63,41 @@ describe('resize', () => {
   })
 
   it('does not resize or auto-render while the dom element has empty dimensions', async () => {
-    const { ctx } = await renderCanvas(0, 0)
-    const setSize = vi.spyOn(ctx.renderer, 'setSize')
-    const render = vi.spyOn(ctx.renderer, 'render')
+    const { ctx, target } = await renderCanvas(0, 0)
+    const initialSize = rendererSize(ctx)
 
-    ctx.scheduler.run(16)
+    ctx.invalidate()
+    await frames(3)
 
-    expect(setSize).not.toHaveBeenCalled()
-    expect(render).not.toHaveBeenCalled()
+    expect(renderedFrames(ctx)).toBe(0)
+    expect(rendererSize(ctx)).toEqual(initialSize)
 
-    mockMeasuredSize(ctx.dom, 400, 300)
-    window.dispatchEvent(new Event('resize'))
-    ctx.scheduler.run(32)
+    target.style.width = '400px'
+    target.style.height = '300px'
 
-    expect(setSize).toHaveBeenCalledWith(400, 300)
-    expect(render).toHaveBeenCalledOnce()
+    await vi.waitFor(() => {
+      expect(rendererSize(ctx)).toEqual({ width: 400, height: 300 })
+      expect(renderedFrames(ctx)).toBeGreaterThan(0)
+    })
   })
 
   it('does not resize or auto-render when the dom element becomes empty', async () => {
-    const { ctx } = await renderCanvas(400, 300)
-    const setSize = vi.spyOn(ctx.renderer, 'setSize')
-    const render = vi.spyOn(ctx.renderer, 'render')
+    const { ctx, target } = await renderCanvas(400, 300)
 
-    ctx.scheduler.run(16)
+    await vi.waitFor(() => {
+      expect(rendererSize(ctx)).toEqual({ width: 400, height: 300 })
+      expect(renderedFrames(ctx)).toBeGreaterThan(0)
+    })
 
-    expect(setSize).toHaveBeenCalledWith(400, 300)
-    expect(render).toHaveBeenCalledOnce()
+    target.style.width = '0px'
+    target.style.height = '0px'
+    await frames(3)
+    const framesWhileEmpty = renderedFrames(ctx)
 
-    setSize.mockClear()
-    render.mockClear()
+    ctx.invalidate()
+    await frames(3)
 
-    mockMeasuredSize(ctx.dom, 0, 0)
-    window.dispatchEvent(new Event('resize'))
-    ctx.scheduler.run(32)
-
-    expect(setSize).not.toHaveBeenCalled()
-    expect(render).not.toHaveBeenCalled()
+    expect(renderedFrames(ctx)).toBe(framesWhileEmpty)
+    expect(rendererSize(ctx)).toEqual({ width: 400, height: 300 })
   })
 })
