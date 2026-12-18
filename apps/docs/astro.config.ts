@@ -55,9 +55,6 @@ export default defineConfig({
     })
   ],
   output: 'static',
-  redirects: {
-    '/docs/learn/advanced/webgpu': '/docs/reference/core/webgpu#tsl'
-  },
   vite: {
     resolve: {
       alias: {
