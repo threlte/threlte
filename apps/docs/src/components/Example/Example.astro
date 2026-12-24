@@ -1,4 +1,5 @@
 ---
+import { posix } from 'node:path'
 import SvelteWrapper from './SvelteWrapper.svelte'
 import Code from '../Code/Code.astro'
 import CodeWrapper from './CodeWrapper.svelte'
@@ -22,8 +23,8 @@ const allModules = getAllExamplesModules()
 
 /**
  * Multi-step examples may keep files that are identical in every step in a
- * `shared` directory next to the step directories. Those files are bundled
- * with every step and are imported as e.g. `../shared/Component.svelte`.
+ * `shared` directory next to the step directories. Those files are included
+ * in a step when it imports them, e.g. `../shared/Component.svelte`.
  */
 const parentDir = Astro.props.path.split('/').slice(0, -1).join('/')
 const sharedPrefix = parentDir ? `${parentDir}/shared/` : ''
@@ -37,13 +38,32 @@ const relativize = (key: string) => {
   return `../shared/${path.slice(sharedPrefix.length)}`
 }
 
+const isInDirectory = (key: string, directory: string) =>
+  key.startsWith(`../../examples/${directory}`)
+
+const sharedKeys = Object.keys(allModules).filter(
+  (key) => sharedPrefix && isInDirectory(key, sharedPrefix)
+)
+
+/**
+ * The step's own files, plus the shared files they import. Sets also iterate
+ * over entries added during iteration, so imports between shared files are
+ * followed too.
+ */
+const moduleKeys = new Set(
+  Object.keys(allModules).filter((key) => isInDirectory(key, `${Astro.props.path}/`))
+)
+for (const key of moduleKeys) {
+  // any quoted relative path, without a query such as `?raw`
+  for (const [, specifier] of allModules[key].matchAll(/['"](\.\.?\/[^'"?]+)/g)) {
+    const target = posix.join(posix.dirname(key), specifier)
+    const sharedKey = sharedKeys.find((k) => k === target || k.replace(/\.\w+$/, '') === target)
+    if (sharedKey) moduleKeys.add(sharedKey)
+  }
+}
+
 const filteredModules = Object.fromEntries(
-  Object.entries(allModules).filter(([key]) => {
-    const path = key.replace('../../examples/', '')
-    return (
-      path.startsWith(Astro.props.path + '/') || (sharedPrefix && path.startsWith(sharedPrefix))
-    )
-  })
+  Object.entries(allModules).filter(([key]) => moduleKeys.has(key))
 )
 
 const files: Record<string, string> = {}

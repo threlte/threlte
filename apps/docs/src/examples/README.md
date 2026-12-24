@@ -38,8 +38,9 @@ mind:
   has no shared directory to reach.
 - Keep the `../shared/...` path as written. The prefix is what resolves the files
   against the step in the exported project, so it must not be shortened.
-- `shared/` is convention, not configuration; anything the step imports relatively
-  is included.
+- Only files inside `shared/` are picked up this way, and only the ones a step
+  imports (directly, or through another shared file). A relative import from
+  anywhere else is not included.
 
 ## Placing an example in the docs
 
