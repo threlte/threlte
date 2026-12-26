@@ -11474,7 +11474,7 @@ Currently it has the same limitations of drei's version: It yields unexpected re
 
 ```svelte
 <script lang="ts">
-  import { ContactShadows } from 'threlte/extras'
+  import { ContactShadows } from '@threlte/extras'
 </script>
 
 <ContactShadows
