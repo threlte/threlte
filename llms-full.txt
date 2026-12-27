@@ -1340,20 +1340,21 @@ injectPlugin('plugin-name', () => {})
 Plugins can also be _created_ for external consumption. This creates a _named plugin_. The name is used to identify the plugin and to override it.
 
 ```ts
-import { createPlugin } from '@threlte/core'
+import { injectPlugin } from '@threlte/core'
 
-export const layersPlugin = createPlugin('layers', () => {
-  // ... Plugin Code
-})
+export const layersPlugin = () => {
+  injectPlugin('layers', () => {
+    // ... Plugin Code
+  })
+}
 ```
 
 ```ts
 // somewhere else, e.g. in a component
 
-import { injectPlugin } from '@threlte/core'
 import { layersPlugin } from '$plugins'
 
-injectPlugin(layersPlugin)
+layersPlugin()
 ```
 
 ## Examples
@@ -5843,7 +5844,7 @@ in your ambient type definitions. In a typical SvelteKit application, you can
 find these [in `src/app.d.ts`](https://svelte.dev/docs/kit/types#app.d.ts).
 
 ```ts title="src/app.d.ts"
-import type { UserCatalogue } from '@threlte/core'
+import type { CustomMesh } from './MyCustomMesh'
 
 declare global {
   namespace App {
@@ -7167,7 +7168,7 @@ You may also declare transformers directly in the markup:
 <script>
   import { T } from '@threlte/core'
   import { SheetObject } from '@threlte/theatre'
-  import { createTransformer, types } from '@threlte/theatre'
+  import { types } from '@theatre/core'
 </script>
 
 <SheetObject key="light">
@@ -15858,14 +15859,14 @@ component. You can however extend the types of the `<T>` component by defining
 the `Threlte.UserProps` type in your ambient type definitions. In a typical
 SvelteKit application, you can find these [in
 `src/app.d.ts`](https://svelte.dev/docs/kit/types#app.d.ts). The transitions
-plugin exports the `TransitionsProps` type which you can use as shown below:
+plugin exports the `TransitionProps` type which you can use as shown below:
 
 ```ts title="src/app.d.ts" {1}+ {4-6}+
-import type { TransitionsProps } from '@threlte/extras'
+import type { TransitionProps } from '@threlte/extras'
 
 declare global {
   namespace Threlte {
-    interface UserProps extends TransitionsProps {}
+    interface UserProps extends TransitionProps {}
   }
 }
 
