@@ -154,6 +154,8 @@ export const useAudio = <T extends Audio<GainNode> | PositionalAudio>(
 
     const { onload, onprogress, onerror } = props()
 
+    if (!isCurrentAudio(currentAudio, epoch)) return
+
     try {
       if (typeof source === 'string') {
         const audioBuffer = await loader.load(source, {
