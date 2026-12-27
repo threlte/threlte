@@ -16,18 +16,16 @@ const mockAudioLoader = () => {
     return request.promise
   })
 
-  const settle = () => new Promise((resolve) => setTimeout(resolve))
-
   return {
     async resolve(url: string) {
       const buffer = createBuffer()
       pending.get(url)!.resolve(buffer)
-      await settle()
+      await tick()
       return buffer
     },
     async reject(url: string) {
       pending.get(url)!.reject(new Error(`Could not load ${url}`))
-      await settle()
+      await tick()
     }
   }
 }
