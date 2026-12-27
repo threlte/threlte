@@ -1,4 +1,5 @@
 import { render } from '@threlte/test'
+import { flushSync, tick } from 'svelte'
 import { Text as TroikaText } from 'troika-three-text'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Text from '../Text.svelte'
@@ -9,7 +10,11 @@ vi.mock(import('troika-three-text'), async (importOriginal) => ({
   preloadFont: vi.fn()
 }))
 
-const settle = () => new Promise((resolve) => setTimeout(resolve))
+// `<Text>` calls `sync` one `tick` after its effects have run
+const settle = async () => {
+  flushSync()
+  await tick()
+}
 
 describe('<Text>', () => {
   beforeEach(() => {
