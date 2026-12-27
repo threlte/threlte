@@ -33,7 +33,6 @@
     'anchorY',
     'curveRadius',
     'direction',
-    'font',
     'fontSize',
     'letterSpacing',
     'lineHeight',
@@ -47,7 +46,6 @@
     'depthOffset',
     'clipRect',
     'glyphGeometryDetail',
-    'sdfGlyphSize',
     'outlineWidth',
     'outlineColor',
     'outlineOpacity',
@@ -58,12 +56,12 @@
     'strokeColor',
     'strokeOpacity',
     'fillOpacity',
-    'characters',
     'colorRanges'
   ]
 
   observe(
-    () => propsToListenTo.map((key) => props[key]) as [unknown, ...unknown[]],
+    // `font`, `characters` and `sdfGlyphSize` are destructured above, so they are not in `props`.
+    () => [font, characters, sdfGlyphSize, ...propsToListenTo.map((key) => props[key])],
     () => {
       onUpdate()
     }
