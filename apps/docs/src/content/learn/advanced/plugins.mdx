@@ -156,20 +156,21 @@ injectPlugin('plugin-name', () => {})
 Plugins can also be _created_ for external consumption. This creates a _named plugin_. The name is used to identify the plugin and to override it.
 
 ```ts
-import { createPlugin } from '@threlte/core'
+import { injectPlugin } from '@threlte/core'
 
-export const layersPlugin = createPlugin('layers', () => {
-  // ... Plugin Code
-})
+export const layersPlugin = () => {
+  injectPlugin('layers', () => {
+    // ... Plugin Code
+  })
+}
 ```
 
 ```ts
 // somewhere else, e.g. in a component
 
-import { injectPlugin } from '@threlte/core'
 import { layersPlugin } from '$plugins'
 
-injectPlugin(layersPlugin)
+layersPlugin()
 ```
 
 ## Examples
