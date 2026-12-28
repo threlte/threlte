@@ -1,15 +1,11 @@
 import type { CurrentWritable } from '@threlte/core'
-import mitt, { type Emitter } from 'mitt'
 import { getContext, onDestroy, setContext } from 'svelte'
 import type { Group } from 'three'
 import type { Node } from 'yoga-layout'
 import type Yoga from 'yoga-layout'
 import type { Axis, ClassParser, NodeProps } from '../lib/props.js'
 
-type FlexContextEvents = {
-  'reflow:before': void
-  'reflow:after': void
-}
+type FlexContextEvent = 'reflow:before' | 'reflow:after'
 
 type FlexContextNode = {
   node: Node
@@ -34,28 +30,28 @@ export type FlexContextData = {
   classParser?: ClassParser
 }
 
-export type FlexContext = FlexContextData &
-  Emitter<FlexContextEvents> & {
-    onEvent: <Type extends keyof FlexContextEvents>(
-      type: Type,
-      callback: (payload: FlexContextEvents[Type]) => void
-    ) => void
-  }
+export type FlexContext = FlexContextData & {
+  emit: (type: FlexContextEvent) => void
+  onEvent: (type: FlexContextEvent, callback: () => void) => void
+}
 
 export const flexContextName = '__threlte-flex'
 
 export const createFlexContext = (data: FlexContextData) => {
-  const emitter = mitt<FlexContextEvents>()
-  const eventCallback = {
-    onEvent: <Type extends keyof FlexContextEvents>(
-      type: Type,
-      callback: (payload: FlexContextEvents[Type]) => void
-    ) => {
-      emitter.on(type, callback)
-      onDestroy(() => emitter.off(type, callback))
-    }
+  const listeners: Record<FlexContextEvent, Set<() => void>> = {
+    'reflow:before': new Set(),
+    'reflow:after': new Set()
   }
-  const context = Object.assign(data, emitter, eventCallback)
+  const context = Object.assign(data, {
+    emit: (type: FlexContextEvent) => {
+      // copied so that listeners added while emitting wait for the next reflow
+      for (const callback of [...listeners[type]]) callback()
+    },
+    onEvent: (type: FlexContextEvent, callback: () => void) => {
+      listeners[type].add(callback)
+      onDestroy(() => listeners[type].delete(callback))
+    }
+  })
   setContext<FlexContext>(flexContextName, context)
   return context
 }
