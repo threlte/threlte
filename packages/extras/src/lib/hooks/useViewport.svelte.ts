@@ -13,13 +13,23 @@ export interface Viewport {
   distance: number
 }
 
-const origin = new Vector3()
 const position = new Vector3()
-const lastPosition = new Vector3()
 
 export const useViewport = (
   target?: Vector3 | Vector3Tuple
 ): Readable<Viewport> & { current: Viewport } => {
+  // Each instance needs its own target and last seen camera position
+  const origin = new Vector3()
+  const lastPosition = new Vector3()
+
+  const updateOrigin = () => {
+    if (Array.isArray(target)) {
+      origin.fromArray(target)
+    } else if (target !== undefined) {
+      origin.copy(target)
+    }
+  }
+
   const viewport = currentWritable<Viewport>({
     width: 0,
     height: 0,
@@ -36,12 +46,6 @@ export const useViewport = (
   ) => {
     viewport.update(($viewport) => {
       const { width, height } = size
-
-      if (Array.isArray(target)) {
-        origin.fromArray(target)
-      } else if (target !== undefined) {
-        origin.copy(target)
-      }
 
       $viewport.distance = distance
 
@@ -70,6 +74,7 @@ export const useViewport = (
       camera.current.getWorldPosition(position)
 
       if (!position.equals(lastPosition)) {
+        updateOrigin()
         const distance = position.distanceTo(origin)
 
         updateViewport(size.current, camera.current, distance)
@@ -83,6 +88,7 @@ export const useViewport = (
   )
 
   $effect(() => {
+    updateOrigin()
     const distance = camera.current.getWorldPosition(position).distanceTo(origin)
     updateViewport(size.current, camera.current, distance)
   })
