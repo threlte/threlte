@@ -30,7 +30,6 @@
   'overrides': { 'vite': 'catalog:' },
   'patchedDependencies':
     {
-      '@theatre/studio': 'patches/@theatre__studio.patch',
-      'mitt': 'patches/mitt.patch'
+      '@theatre/studio': 'patches/@theatre__studio.patch'
     }
 }
