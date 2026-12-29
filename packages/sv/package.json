@@ -1,11 +1,12 @@
 {
   "name": "@threlte/sv",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "sv add-on for threlte",
   "keywords": [
     "sv",
     "sv-add",
-    "svelte"
+    "svelte",
+    "sveltekit"
   ],
   "homepage": "https://threlte.xyz",
   "bugs": {
@@ -28,19 +29,12 @@
     "lint": "prettier --check .",
     "format": "prettier --write ."
   },
-  "dependencies": {
-    "sv": "^0.12.4"
+  "peerDependencies": {
+    "@sveltejs/sv-utils": "^1.1.0",
+    "sv": "^1.0.0"
   },
   "devDependencies": {
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:"
-  },
-  "publishOverrides": {
-    "files": [
-      "dist"
-    ],
-    "exports": {
-      ".": "./dist/index.js"
-    }
   }
 }
