@@ -772,9 +772,6 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.10.3
-      prettier-plugin-svelte:
-        specifier: 'catalog:'
-        version: 4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.76.0))
 
   packages/theatre:
     dependencies:

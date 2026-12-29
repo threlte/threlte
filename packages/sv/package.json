@@ -1,12 +1,16 @@
 {
   "name": "@threlte/sv",
   "version": "0.0.0",
-  "description": "sv add-on for threlte",
+  "description": "Svelte CLI (sv) add-on for Threlte",
   "keywords": [
     "sv",
     "sv-add",
     "svelte",
-    "sveltekit"
+    "sveltekit",
+    "threlte",
+    "three",
+    "threejs",
+    "3d"
   ],
   "homepage": "https://threlte.xyz",
   "bugs": {
@@ -34,7 +38,6 @@
     "sv": "^1.0.0"
   },
   "devDependencies": {
-    "prettier": "catalog:",
-    "prettier-plugin-svelte": "catalog:"
+    "prettier": "catalog:"
   }
 }

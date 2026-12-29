@@ -18,55 +18,58 @@ const studioVersion = '^0.4.5'
 const packages = [
   {
     id: 'extras',
-    package: '@threlte/extras',
+    name: '@threlte/extras',
     version: extrasVersion,
     description: 'Components, helpers, hooks and more'
   },
   {
     id: 'rapier',
-    package: '@threlte/rapier',
+    name: '@threlte/rapier',
     version: rapierVersion,
     description: 'Physics engine',
     dependencies: [
       {
-        package: '@dimforge/rapier3d-compat',
+        name: '@dimforge/rapier3d-compat',
         version: rapierCompatVersion
       }
     ]
   },
   {
     id: 'theatre',
-    package: '@threlte/theatre',
+    name: '@threlte/theatre',
     version: threlteTheatreVersion,
     description: 'Animation library',
     dependencies: [
-      { package: '@threlte/extras', version: extrasVersion },
-      { package: '@theatre/core', version: theatreJsVersion },
-      { package: '@theatre/studio', version: theatreJsVersion }
+      { name: '@threlte/extras', version: extrasVersion },
+      { name: '@theatre/core', version: theatreJsVersion },
+      { name: '@theatre/studio', version: theatreJsVersion }
     ]
   },
   {
     id: 'xr',
-    package: '@threlte/xr',
+    name: '@threlte/xr',
     version: xrVersion,
     description: 'VR and AR support'
   },
   {
     id: 'flex',
-    package: '@threlte/flex',
+    name: '@threlte/flex',
     version: flexVersion,
     description: 'Flexbox for 3D'
   },
   {
     id: 'studio',
-    package: '@threlte/studio',
+    name: '@threlte/studio',
     version: studioVersion,
     description: 'Visual editor',
-    dependencies: [{ package: '@threlte/extras', version: extrasVersion }]
+    dependencies: [{ name: '@threlte/extras', version: extrasVersion }]
   }
 ]
 
+const packagesById = new Map(packages.map((pkg) => [pkg.id, pkg]))
+
 const addStudioVitePlugin = transforms.script(({ content, ast, js }) => {
+  // `js.vite.addPlugin` doesn't dedupe, so skip if the add-on has already run
   if (content.includes('threlteStudio')) return false
 
   js.imports.addNamed(ast, {
@@ -89,10 +92,10 @@ const options = defineAddonOptions()
     type: 'multiselect',
     question:
       'Which Threlte packages would you like to add? (core and three.js are included by default)',
-    options: packages.map((p) => ({
-      value: p.id,
-      label: p.package,
-      hint: p.description
+    options: packages.map((pkg) => ({
+      value: pkg.id,
+      label: pkg.name,
+      hint: pkg.description
     })),
     default: [],
     required: false
@@ -118,23 +121,23 @@ export default defineAddon({
     const added = new Set(['three', '@threlte/core'])
 
     for (const pkgId of options.packages) {
-      const pkg = packages.find((p) => p.id === pkgId)
+      const pkg = packagesById.get(pkgId)
       if (!pkg) continue
 
-      if (!added.has(pkg.package)) {
-        sv.dependency(pkg.package, pkg.version)
-        added.add(pkg.package)
+      if (!added.has(pkg.name)) {
+        sv.dependency(pkg.name, pkg.version)
+        added.add(pkg.name)
       }
 
       for (const dep of pkg.dependencies ?? []) {
-        if (added.has(dep.package)) continue
-        sv.dependency(dep.package, dep.version)
-        added.add(dep.package)
+        if (added.has(dep.name)) continue
+        sv.dependency(dep.name, dep.version)
+        added.add(dep.name)
       }
+    }
 
-      if (pkgId === 'xr' && options.types) {
-        sv.devDependency('@types/webxr', typesWebxrVersion)
-      }
+    if (options.packages.includes('xr') && options.types) {
+      sv.devDependency('@types/webxr', typesWebxrVersion)
     }
 
     if (options.packages.includes('studio')) {

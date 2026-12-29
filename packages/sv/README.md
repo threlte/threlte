@@ -1,9 +1,11 @@
-# [sv](https://svelte.dev/docs/cli/overview) community add-on: [threlte](https://threlte.xyz)
+# @threlte/sv
+
+The [Svelte CLI](https://svelte.dev/docs/cli/overview) (`sv`) add-on for [Threlte](https://threlte.xyz). It adds `three`, `@threlte/core` and any additional Threlte packages you select to an existing Svelte project.
 
 ## Usage
 
-To use the add-on, run:
+Run the add-on inside a Svelte or SvelteKit project:
 
-```shell
+```sh
 npx sv add @threlte/sv
 ```

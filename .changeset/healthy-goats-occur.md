@@ -2,4 +2,4 @@
 "@threlte/sv": minor
 ---
 
-svelte cli tool `sv` addon to install threlte into a project
+Add `@threlte/sv`, a Svelte CLI (`sv`) add-on that installs Threlte and the selected packages into a project.
