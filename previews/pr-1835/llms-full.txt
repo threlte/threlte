@@ -1340,20 +1340,21 @@ injectPlugin('plugin-name', () => {})
 Plugins can also be _created_ for external consumption. This creates a _named plugin_. The name is used to identify the plugin and to override it.
 
 ```ts
-import { createPlugin } from '@threlte/core'
+import { injectPlugin } from '@threlte/core'
 
-export const layersPlugin = createPlugin('layers', () => {
-  // ... Plugin Code
-})
+export const layersPlugin = () => {
+  injectPlugin('layers', () => {
+    // ... Plugin Code
+  })
+}
 ```
 
 ```ts
 // somewhere else, e.g. in a component
 
-import { injectPlugin } from '@threlte/core'
 import { layersPlugin } from '$plugins'
 
-injectPlugin(layersPlugin)
+layersPlugin()
 ```
 
 ## Examples
@@ -1553,7 +1554,7 @@ component at the root hierarchy of `<Tile>`:
 
 ```svelte title="Tile.svelte" {5}m
 <script>
-  import { T } from '@threlte/threlte'
+  import { T } from '@threlte/core'
   import { MathUtils } from 'three'
 
   let { children, ...props } = $props()
@@ -1608,7 +1609,7 @@ the `ref` prop. For that we:
 
 ```svelte title="Tile.svelte" {4,11}+ {1,6,19}m
 <script lang="ts">
-  import { T } from '@threlte/threlte'
+  import { T } from '@threlte/core'
   import { MathUtils } from 'three'
   import type { TileProps } from './types'
 
@@ -1644,178 +1645,6 @@ type checking.
   {/snippet}
 </Tile>
 ```
-
----
-
-## WebGPU and TSL
-
-Category: Advanced  
-URL: https://threlte.xyz/previews/pr-1835/docs/learn/advanced/webgpu
-
-## WebGPU
-
-`@threlte/core` ships a `webgpu` export that mirrors the regular library but
-swaps the default renderer for `WebGPURenderer`, awaits `renderer.init()`
-internally, and points `<T>` at `three/webgpu` so node materials (e.g.
-`<T.MeshPhysicalNodeMaterial />`) resolve out of the box.
-
-`useThrelte` from the `webgpu` export is also updated to have `WebGPURenderer` types.
-
-```svelte title="App.svelte"
-<script>
-  import Scene from './Scene.svelte'
-  import { Canvas } from '@threlte/core/webgpu'
-</script>
-
-<Canvas>
-  <Scene />
-</Canvas>
-```
-
-```svelte title="Scene.svelte"
-<script>
-  import { T } from '@threlte/core/webgpu'
-</script>
-
-<T.Mesh>
-  <T.BoxGeometry />
-  <T.MeshPhysicalNodeMaterial />
-</T.Mesh>
-```
-
-<Example path="renderers/WebGPU" />
-
-<small>
-  Adapted from [this Three.js
-  example](https://threejs.org/examples/?q=webgpu#webgpu_performance_renderbundle), demonstrating
-  WebGPU [render bundles](https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundle).
-</small>
-
-<Tip type="note">
-  WebGPU is still young and has [limited availability across major
-  browsers](https://caniuse.com/?search=webgpu). Three.js's `WebGPURenderer` will fall back to WebGL
-  when WebGPU is not available.
-</Tip>
-
-### Customizing the renderer
-
-To configure the renderer (e.g. force a specific backend), pass a `createRenderer`
-factory. The `<Canvas>` still awaits `init()` for you.
-
-```svelte title="App.svelte"
-<script>
-  import Scene from './Scene.svelte'
-  import { Canvas } from '@threlte/core/webgpu'
-  import { WebGPURenderer } from 'three/webgpu'
-</script>
-
-<Canvas
-  createRenderer={(canvas) => {
-    return new WebGPURenderer({
-      canvas,
-      antialias: true,
-      forceWebGL: false
-    })
-  }}
->
-  <Scene />
-</Canvas>
-```
-
-### Vite
-
-WebGPU uses top-level async to determine WebGPU compatibility. Vite will often
-throw an error when it detects this.
-
-To circumvent this issue, the following can be added to your Vite config.
-
-```js title=vite.config.js
-optimizeDeps: {
-  esbuildOptions: {
-    target: 'esnext'
-  }
-},
-build: {
-  target: 'esnext'
-}
-```
-
-Alternatively,
-[`vite-plugin-top-level-await`](https://github.com/Menci/vite-plugin-top-level-await)
-can be used, although less success has been reported with this method.
-
-### Extras
-
-`@threlte/extras` ships a matching `webgpu` export. Import from it instead of
-the package root whenever your `<Canvas>` comes from `@threlte/core/webgpu`.
-
-```svelte title="Scene.svelte"
-<script>
-  import { T } from '@threlte/core/webgpu'
-  import { Grid, OrbitControls } from '@threlte/extras/webgpu'
-</script>
-```
-
-Most of the package is renderer-agnostic and works as-is, a few components have
-been rewritten in TSL, and the rest throw until they are migrated. See
-[`@threlte/extras` WebGPU](/docs/reference/extras/webgpu) for the full breakdown.
-
-## TSL
-
-A question that comes up often in Three.js development is "How do I extend materials?". External libraries such as
-[three-custom-shader-material](https://www.npmjs.com/package/three-custom-shader-material)
-use a find and replace solution to get this job done. Three.js has identified
-that it's not an ideal solution and recommends using the [Three.js Shading
-Language](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language) or
-TSL for short.
-
-The example below is an adaptation of
-[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
-example. There are many more [TSL
-examples](https://threejs.org/examples/?q=tsl) that you can use
-or adapt for your project.
-
-<Example path="shaders/webgpu/slice" />
-
-### Nodes
-
-The material's
-[nodes](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language#nodematerial)
-can be directly assigned like any other prop on the `<T>` component.
-
-```svelte
-<T.MeshPhysicalNodeMaterial
-  {outputNode}
-  castShadowNode={Fn(() => {
-    /* ... */
-  })()}
-/>
-```
-
-Or can create the material in the script tag and use `<T>`'s `is` prop to
-attach the material.
-
-```svelte
-<script>
-  const material = new MeshPhysicalNodeMaterial()
-  material.outputNode = outputNode
-  material.castShadowNode = Fn(() => {
-    /* ... */
-  })()
-</script>
-
-<T is={material} />
-```
-
-Node materials give you the ability to modify builtin materials. In the
-sliced gear example, two nodes are modified; the `outputNode` and the
-`castShadowNode`. The `outputNode` is set up in such a way that it discards any
-fragments that are outside the permitted `startAngle` and `arcAngle`. If a
-fragment is not discarded and it is not front-facing, it is assigned the color
-in the `uColor` uniform. The material needs its `side` set to
-`THREE.DoubleSide` otherwise they will be culled if they are facing
-away from the camera. Any fragment that is discarded in the shadowNode will not
-cast shadows.
 
 ---
 
@@ -3242,8 +3071,9 @@ The following libraries are foundational to understanding Threlte's architecture
 
 ## Shaders
 
-GLSL (Graphics Library Shader Language) is a critical part of shader programming, which is central to achieving high-quality visual effects in Threlte.
+Shaders control how geometry and materials are rendered. Depending on the renderer and material system, you can write them with GLSL (OpenGL Shading Language) or the node-based Three.js Shading Language (TSL).
 
+- [Three.js Shading Language](https://threejs.org/tsl/#welcome) - The official guide to Three.js's node-based approach to writing shaders.
 - [The Book of Shaders](https://thebookofshaders.com/) - This resource breaks down complex shader programming into bite-sized lessons. A great starting point for anyone new to shaders.
 - [Learn OpenGL](https://learnopengl.com/) - An in-depth resource for learning OpenGL and GLSL, covering topics from beginner to advanced levels. Learn OpenGL offers tutorials that are easily applicable to Threlte's context.
 
@@ -3699,6 +3529,161 @@ responsive layouts in WebGL.
 The left side is the CSS implementation, the right side is using `@threlte/flex`.
 
 <Example path="flex/examples" />
+
+---
+
+## WebGPU
+
+Package: @threlte/core  
+URL: https://threlte.xyz/previews/pr-1835/docs/reference/core/webgpu
+
+`@threlte/core` ships a `webgpu` export that mirrors the regular library but
+swaps the default renderer for `WebGPURenderer`, awaits `renderer.init()`
+internally, and points `<T>` at `three/webgpu` so node materials (e.g.
+`<T.MeshPhysicalNodeMaterial />`) resolve out of the box.
+
+`useThrelte` from the `webgpu` export is also updated to have `WebGPURenderer` types.
+
+```svelte title="App.svelte"
+<script>
+  import Scene from './Scene.svelte'
+  import { Canvas } from '@threlte/core/webgpu'
+</script>
+
+<Canvas>
+  <Scene />
+</Canvas>
+```
+
+```svelte title="Scene.svelte"
+<script>
+  import { T } from '@threlte/core/webgpu'
+</script>
+
+<T.Mesh>
+  <T.BoxGeometry />
+  <T.MeshPhysicalNodeMaterial />
+</T.Mesh>
+```
+
+<Example path="renderers/WebGPU" />
+
+<small>
+  Adapted from [this Three.js
+  example](https://threejs.org/examples/?q=webgpu#webgpu_performance_renderbundle), demonstrating
+  WebGPU [render bundles](https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundle).
+</small>
+
+<Tip type="note">
+  WebGPU is still young and has [limited availability across major
+  browsers](https://caniuse.com/?search=webgpu). Three.js's `WebGPURenderer` will fall back to WebGL
+  when WebGPU is not available.
+</Tip>
+
+## Customizing the renderer
+
+To configure the renderer (e.g. force a specific backend), pass a `createRenderer`
+factory. The `<Canvas>` still awaits `init()` for you.
+
+```svelte title="App.svelte"
+<script>
+  import Scene from './Scene.svelte'
+  import { Canvas } from '@threlte/core/webgpu'
+  import { WebGPURenderer } from 'three/webgpu'
+</script>
+
+<Canvas
+  createRenderer={(canvas) => {
+    return new WebGPURenderer({
+      canvas,
+      antialias: true,
+      forceWebGL: false
+    })
+  }}
+>
+  <Scene />
+</Canvas>
+```
+
+## Vite
+
+WebGPU uses top-level async to determine WebGPU compatibility. Vite will often
+throw an error when it detects this.
+
+To circumvent this issue, the following can be added to your Vite config.
+
+```js title=vite.config.js
+optimizeDeps: {
+  esbuildOptions: {
+    target: 'esnext'
+  }
+},
+build: {
+  target: 'esnext'
+}
+```
+
+Alternatively,
+[`vite-plugin-top-level-await`](https://github.com/Menci/vite-plugin-top-level-await)
+can be used, although less success has been reported with this method.
+
+## Extras
+
+`@threlte/extras` ships a matching `webgpu` export. Import from it instead of
+the package root whenever your `<Canvas>` comes from `@threlte/core/webgpu`.
+
+```svelte title="Scene.svelte"
+<script>
+  import { T } from '@threlte/core/webgpu'
+  import { Grid, OrbitControls } from '@threlte/extras/webgpu'
+</script>
+```
+
+Most of the package is renderer-agnostic and works as-is, a few components have
+been rewritten in TSL, and the rest throw until they are migrated. See
+[`@threlte/extras` WebGPU](/docs/reference/extras/webgpu) for the full breakdown.
+
+## TSL
+
+TSL stands for Three.js Shading Language. It is a huge improvement compared to
+Three.js's previous solution. The official [TSL
+docs](https://threejs.org/tsl/#welcome) is the best place to get started. Below
+simply outlines that you can use TSL nodes in your project however suits best.
+
+The material's nodes can be directly assigned like any other prop on the `<T>`
+component.
+
+```svelte
+<T.MeshPhysicalNodeMaterial
+  {outputNode}
+  castShadowNode={Fn(() => {
+    /* ... */
+  })()}
+/>
+```
+
+Or you can create the material in the script tag and use `<T>`'s `is` prop to
+attach the material.
+
+```svelte
+<script>
+  const material = new MeshPhysicalNodeMaterial()
+  material.outputNode = outputNode
+  material.castShadowNode = Fn(() => {
+    /* ... */
+  })()
+</script>
+
+<T is={material} />
+```
+
+As another example we've adapted
+[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
+example. There are many more [TSL
+examples](https://threejs.org/examples/?q=tsl) in the offical Three.js docs
+that you can use for your project.
+
+<Example path="shaders/webgpu/slice" />
 
 ---
 
@@ -4171,15 +4156,7 @@ Command: npx @threlte/gltf@latest ./stacy.glb -t
   import { useGltf, useGltfAnimations } from '@threlte/extras'
 
   type ActionName =
-    | 'pockets'
-    | 'rope'
-    | 'swingdance'
-    | 'jump'
-    | 'react'
-    | 'shrug'
-    | 'wave'
-    | 'golf'
-    | 'idle'
+    'pockets' | 'rope' | 'swingdance' | 'jump' | 'react' | 'shrug' | 'wave' | 'golf' | 'idle'
   type GLTFResult = {
     nodes: {
       stacy: THREE.SkinnedMesh
@@ -4702,6 +4679,271 @@ XR sessions have to be requested actively and you might want to show contents to
   {/snippet}
 </XR>
 ```
+
+---
+
+## Your First Simulation
+
+Package: @threlte/rapier  
+URL: https://threlte.xyz/previews/pr-1835/docs/reference/rapier/your-first-simulation
+
+In this tutorial we'll build a cannon, aim it at a brick wall, and knock the wall
+down. Along the way we'll meet every piece of the package you need for real work:
+[`<World>`](/docs/reference/rapier/world),
+[`<RigidBody>`](/docs/reference/rapier/rigid-body),
+[`<Collider>`](/docs/reference/rapier/collider),
+[`<Debug>`](/docs/reference/rapier/debug), impulses, and sensors.
+
+<Tip type="info">
+  This guide assumes you're comfortable with the [Your First
+  Scene](/docs/learn/getting-started/your-first-scene) basics. For installation and a
+  component-by-component overview of `@threlte/rapier`, see the [Getting
+  Started](/docs/reference/rapier/getting-started) page.
+</Tip>
+
+## The yard
+
+Before any physics, we need something to knock down. Here's the scene: a cannon, a
+brick wall, and a ground plane. Everything is an ordinary mesh, so nothing moves.
+
+<Example path="building-a-cannon/step-1" />
+
+The wall is laid in a running bond, with alternate courses offset so the joints
+don't line up. That detail matters more than it looks — we'll come back to it.
+
+## Adding physics
+
+Physics lives inside a [`<World>`](/docs/reference/rapier/world). Anything that
+should be simulated goes inside it, and everything else carries on being a plain
+mesh.
+
+```svelte title="App.svelte"
+<Canvas>
+  <World>
+    <Scene />
+  </World>
+</Canvas>
+```
+
+Two components make a mesh physical.
+[`<RigidBody>`](/docs/reference/rapier/rigid-body) hands it to the simulation, and
+[`<Collider>`](/docs/reference/rapier/collider) gives it a shape to collide with:
+
+```svelte title="Scene.svelte"
+<T.Group position={brick.position}>
+  <RigidBody>
+    <Collider
+      shape="cuboid"
+      args={[0.5, 0.5, 0.5]}
+    />
+    <T.Mesh castShadow>
+      <T.BoxGeometry args={[1, 1, 1]} />
+      <T.MeshStandardMaterial color="#9C6B4E" />
+    </T.Mesh>
+  </RigidBody>
+</T.Group>
+```
+
+Do that to the bricks and the wall falls straight through the floor:
+
+<Example path="building-a-cannon/step-2" />
+
+This is the single most useful thing to understand about a physics engine, so it's
+worth stating plainly: **a mesh is not a collider.** The ground still looks like
+solid ground, but we never gave it a body, so as far as the simulation is
+concerned there's nothing there. The cannon stays put for the opposite reason — it
+has no rigid body at all, so the simulation never touches it.
+
+Note too that the collider's `args` are _half_-extents. A brick drawn with
+`<T.BoxGeometry args={[1, 1, 1]} />` needs `args={[0.5, 0.5, 0.5]}` to match.
+
+## Giving the ground a body
+
+The ground never moves, which makes it a `fixed` body: it takes part in
+collisions, but gravity and impacts don't budge it.
+
+```svelte title="Scene.svelte"
+<RigidBody type="fixed">
+  <T.Group position.y={-0.5}>
+    <Collider
+      shape="cuboid"
+      args={[60, 0.5, 60]}
+      friction={1}
+    />
+  </T.Group>
+  <T.Mesh
+    receiveShadow
+    position.y={-0.5}
+  >
+    <T.BoxGeometry args={[120, 1, 120]} />
+    <T.MeshStandardMaterial color="#4E5A46" />
+  </T.Mesh>
+</RigidBody>
+```
+
+Look closely at that group: the collider is offset to `-0.5` to sit where the mesh
+sits. A collider doesn't follow its mesh — they're positioned independently, and
+lining them up is your job.
+
+Which is exactly why [`<Debug>`](/docs/reference/rapier/debug) exists. Drop it into
+the scene and it draws every collider in the world, so you can see what the
+simulation is actually working with rather than what you hoped you'd built. Toggle
+it on in the example below.
+
+<Example path="building-a-cannon/step-3" />
+
+The wall stands. If a brick topples on its own here, that's not a bug in the
+engine — it means the wall as built can't stand, usually because a course is
+offset far enough that a brick's centre of mass sits past the edge of the one
+below it.
+
+## Firing
+
+Now the fun part. A shot is a ball spawned at the muzzle, given a single shove
+with `applyImpulse`:
+
+```ts
+body.applyImpulse(
+  { x: Math.cos(aimRad) * power * FULL_POWER, y: Math.sin(aimRad) * power * FULL_POWER, z: 0 },
+  true
+)
+```
+
+Because we push along the barrel's own direction, the aim angle _is_ the launch
+angle — set the slider to 30° and the shot leaves at 30°. That's the whole
+trajectory model, and it's worth appreciating how little there is to it: gravity
+does the rest. The <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys nudge the aim a
+degree at a time and <kbd>Space</kbd> fires the shot — click the scene once
+first so the keys reach it. The power slider is a multiplier on a tuned base
+impulse rather than a raw physics value, so its whole range stays perceptible:
+`1` is a full-strength shot and `0.1` barely clears the muzzle.
+
+The numbers behind that all live in `shared/cannon.ts` in this example: the
+barrel geometry, the ball's `BALL_RADIUS`, and `FULL_POWER`, the base impulse.
+The muzzle position is worked out from the geometry rather than repeated, and
+`FULL_POWER` is the one number to turn if your shots land short.
+
+<Example path="building-a-cannon/step-4" />
+
+The ball's `density` is doing quiet but important work here. At this radius,
+`density={30}` makes the shot slightly heavier than a brick. Give it a low density
+instead and it bounces off the wall like a ping-pong ball — mass ratios decide who
+wins a collision.
+
+## Making it behave
+
+The shot works, but it doesn't yet feel right. Four properties fix that:
+
+```svelte title="Scene.svelte"
+<RigidBody
+  ccd
+  linearDamping={0.05}
+  angularDamping={0.8}
+>
+  <Collider
+    shape="ball"
+    args={[BALL_RADIUS]}
+    density={30}
+    restitution={0}
+    friction={0.8}
+  />
+```
+
+`ccd` is [continuous collision
+detection](https://rapier.rs/docs/user_guides/javascript/rigid_bodies#continuous-collision-detection).
+Without it, a fast, small body can pass clean through a wall between two
+simulation steps — it's on one side at the end of one step and the far side at the
+end of the next, having never touched anything. `restitution` is bounciness, `0`
+meaning none; `friction` lets the shot bite instead of skating; and the damping
+values bleed off the energy that a clipped corner would otherwise turn into a wild
+ricochet.
+
+<Example path="building-a-cannon/step-5" />
+
+Try setting `restitution` to `2` and firing again. Physics parameters are much
+easier to understand once you've played with the extremes.
+
+## Keeping score
+
+Finally, something to aim _for_. A collider marked `sensor` doesn't push anything
+around — it reports what passes through it:
+
+```svelte title="Scene.svelte"
+<RigidBody type="fixed">
+  <Collider
+    shape="cuboid"
+    args={[0.15, 2.5, 4]}
+    sensor
+    {onsensorenter}
+  />
+</RigidBody>
+```
+
+```ts
+const scored = new Set<number>()
+
+const onsensorenter = (event) => {
+  // The body that crossed the sensor — not the sensor's own body.
+  const body = event.targetRigidBody
+  // The shot crosses the line too, so only tagged bricks count.
+  if (!body || !body.userData?.brick) return
+  if (scored.has(body.handle)) return
+  scored.add(body.handle)
+  onscore()
+}
+```
+
+`targetRigidBody` is the body that walked into the sensor, which is why it's the
+brick and not the sensor: an intersection always reports the _other_ half of the
+pair.
+
+Two guards there, and both exist because of something that actually went wrong.
+
+The `userData` check is the first. A sensor reports **everything** that crosses
+it, and the cannonball usually sails straight through — so without this, a shot
+that missed the wall entirely still scored a point. Tagging the bricks with
+`userData={{ brick: true }}` on their `<RigidBody>` is what tells them apart.
+
+The `Set` is the second. A tumbling brick crosses the plane several times, and
+without it a single brick can score four or five times over.
+
+Sensors tell you about every crossing. Deciding which ones _count_ is up to you,
+and it's usually more decisions than you expect.
+
+<Tip type="tip">
+  Think of the sensor as an invisible pane of glass standing in the gate. The score is how many
+  **different bricks have touched that pane** since the last reset. A brick counts if it crosses the
+  line or comes to rest against it; it does **not** count if it goes around the outside of the
+  posts, sails over the top of the pane, or stops short. Each brick counts once no matter how many
+  times it tumbles back and forth, a brick that crosses and then rolls back still counts, and the
+  cannonball never counts at all.
+</Tip>
+
+Sensors are invisible, so the finish line drawn in the same place is there purely
+to show the reader where the pane is — the posts mark its exact width.
+
+<Example path="building-a-cannon/step-6" />
+
+## Where to go next
+
+You now have the pieces that most physics work is built from: a world, fixed and
+dynamic bodies, colliders, impulses, material properties and sensors. From here:
+
+- **Let Threlte build your colliders.** [`<AutoColliders>`](/docs/reference/rapier/auto-colliders)
+  generates collider shapes from your meshes instead of you declaring them by hand.
+- **Connect bodies together.** [Joints](/docs/reference/rapier/joints) give you hinges,
+  ropes, sliders and motors — a catapult arm, a suspension, a swinging bridge.
+- **Decide what can hit what.** [`<CollisionGroups>`](/docs/reference/rapier/collision-groups)
+  controls which bodies are allowed to collide — how you'd stop a shot from knocking
+  over your own cannon.
+- **Turn it into a game.** The sensor and the `Set` in step 6 are already the skeleton
+  of a scoring system. Add a limited number of shots, a target to beat and a reset, and
+  you have a game loop. [`usePhysicsTask`](/docs/reference/rapier/use-physics-task) runs
+  your logic in step with the physics world rather than the render frame, and
+  [framerate](/docs/reference/rapier/framerate) covers the fixed-step setup you'll want
+  once the rules depend on the simulation being repeatable.
+- **Go deeper on the engine.** The [Rapier user guide](https://rapier.rs/docs/user_guides/javascript/getting_started_js)
+  covers the physics underneath in far more depth than we can here.
 
 ---
 
@@ -5584,7 +5826,7 @@ in your ambient type definitions. In a typical SvelteKit application, you can
 find these [in `src/app.d.ts`](https://svelte.dev/docs/kit/types#app.d.ts).
 
 ```ts title="src/app.d.ts"
-import type { UserCatalogue } from '@threlte/core'
+import type { CustomMesh } from './MyCustomMesh'
 
 declare global {
   namespace App {
@@ -6908,7 +7150,7 @@ You may also declare transformers directly in the markup:
 <script>
   import { T } from '@threlte/core'
   import { SheetObject } from '@threlte/theatre'
-  import { createTransformer, types } from '@threlte/theatre'
+  import { types } from '@theatre/core'
 </script>
 
 <SheetObject key="light">
@@ -7552,7 +7794,7 @@ effects using the library
 
 ```svelte title="App.svelte"
 <script>
-  import { Canvas } from '@threlte/svelte'
+  import { Canvas } from '@threlte/core'
   import Renderer from './Renderer.svelte'
 </script>
 
@@ -10595,13 +10837,22 @@ URL: https://threlte.xyz/previews/pr-1835/docs/reference/extras/animated-sprite-
 
 Provides animation tools for spritesheets.
 
-<Example path="extras/animated-sprite-material" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/animated-sprite-material" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/animated-sprite-material-webgpu" />
+  </Tab>
+</Tabs>
+
+The sprite isn't tone mapped, so it keeps the spritesheet's colors. On WebGPU, tone mapping applies to the whole frame and a material's `toneMapped` has no effect: pass `toneMapping={NoToneMapping}` to `<Canvas>` to keep the colors exact, as the WebGPU example does.
 
 This material is most easily used by passing it a [spritesheet](https://www.aseprite.org/docs/sprite-sheet/) URL and a [JSON metadata file](https://gist.github.com/dacap/db18e5747a4b6e208d3c) URL.
 
-Currently, JSON metadata using [Aseprite's](https://www.aseprite.org/) [hash export format](https://www.aseprite.org/docs/cli/#data) is supported.
+JSON metadata from [Aseprite](https://www.aseprite.org/), in its hash or array [export format](https://www.aseprite.org/docs/cli/#data), is supported. Frames are read from wherever the data places them, so packed sheets work as well as grids. Trimmed or rotated frames aren't supported.
 
-Animation names [from tags](https://www.aseprite.org/docs/tags) can be used to transition to specific animations in the spritesheet.
+Animation names [from tags](https://www.aseprite.org/docs/tags) can be used to transition to specific animations in the spritesheet. Tags play in their direction: forward, reverse, pingpong or pingpong_reverse. Each frame is shown for its own duration from the data, falling back to `fps`.
 
 ```svelte {4,5}+
 <T.Sprite>
@@ -10644,11 +10895,48 @@ Additionally, if a sheet with no JSON supplied has multiple animations, start an
 </T.Sprite>
 ```
 
+## Sharing a spritesheet
+
+Sprites given the same `textureUrl` and `dataUrl` (or grid props) load the sheet once and share its texture and frame data.
+
+To load a sheet once and pass it to many sprites, call `useAnimatedSpriteSheet` and give its `current` to the `sheet` prop instead of the URLs. `current` is `undefined` until the sheet has loaded, and the sprites show nothing until then.
+
+```svelte
+<script>
+  import { AnimatedSpriteMaterial, useAnimatedSpriteSheet } from '@threlte/extras'
+
+  const sheet = useAnimatedSpriteSheet({
+    textureUrl: './punk.png',
+    dataUrl: './punk.json'
+  })
+</script>
+
+{#each enemies as enemy}
+  <T.Sprite position={enemy.position}>
+    <AnimatedSpriteMaterial
+      sheet={sheet.current}
+      animation={enemy.animation}
+    />
+  </T.Sprite>
+{/each}
+```
+
+The hook is [suspense-ready](/docs/reference/extras/suspense): if the component that calls it is inside a `<Suspense>`, that boundary shows its fallback until the sheet has loaded.
+
+## Meshes and shadows
+
 `<AnimatedSpriteMaterial>` can be attached to a `<T.Sprite>` as well as a `<T.Mesh>`.
 
-<Example path="extras/animated-sprite-mesh" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/animated-sprite-mesh" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/animated-sprite-mesh-webgpu" />
+  </Tab>
+</Tabs>
 
-In the case of a `Mesh` parent a `MeshBasicMaterial` will be used by default, instead of a `SpriteMaterial` when attached to a `Sprite`. A custom depth material will be attached when parented to a mesh to support shadows.
+In the case of a `Mesh` parent a `MeshBasicMaterial` will be used by default, instead of a `SpriteMaterial` when attached to a `Sprite`. On WebGPU, these are `MeshBasicNodeMaterial` and `SpriteNodeMaterial`. Shadows cast by a mesh take the shape of the current frame: on WebGL a custom depth material is attached, and on WebGPU the material's color node carries the frame's alpha into the shadow pass.
 
 Any other material type can be used as well.
 
@@ -10661,6 +10949,8 @@ Any other material type can be used as well.
   />
 </T.Mesh>
 ```
+
+On WebGPU the frame is picked in the shader, which needs a node material. A material passed as `is` that isn't a node material, such as a `MeshStandardMaterial` from a glTF file, is converted the way the renderer would convert it. `ref` is then the converted material, and changes made afterwards to the original don't reach it.
 
 ---
 
@@ -10862,14 +11152,6 @@ A mesh of a curved plane designed to look like a studio backdrop. Its intent is 
 
 <Example path="extras/backdrop" />
 
-## Props
-
-`floor` controls the length of the "floor" segment of the geometry. The higher the value, the longer the segment.
-
-`receiveShadow` controls whether the mesh receives shadows or not.
-
-`segments` controls the resolution of the mesh.
-
 <Tip type="warning">
   Be aware that updating the `segments` prop causes the geometry to be rebuilt. It's advised not to
   update `segments` in hot-code paths such as [`useTask()`](/docs/reference/core/use-task).
@@ -10981,7 +11263,7 @@ The following options are available and will be set for every Three.js object.
     indirect: false,
     verbose: false,
     maxDepth: 20,
-    maxLeafTris: 10,
+    targetLeafSize: 10,
     setBoundingBox: true
   })
 
@@ -11175,7 +11457,7 @@ Currently it has the same limitations of drei's version: It yields unexpected re
 
 ```svelte
 <script lang="ts">
-  import { ContactShadows } from 'threlte/extras'
+  import { ContactShadows } from '@threlte/extras'
 </script>
 
 <ContactShadows
@@ -11195,7 +11477,14 @@ URL: https://threlte.xyz/previews/pr-1835/docs/reference/extras/csm
 
 The `<CSM/>` component offers a streamlined convenience integration of the Cascaded Shadow Maps technique, sourced from the Three.js addon.
 
-<Example path="extras/csm" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/csm" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/csm-webgpu" />
+  </Tab>
+</Tabs>
 
 Cascaded Shadow Maps (CSM) are a technique employed to render shadows with varying levels of
 detail based on their distance from the camera. CSMs utilize multiple shadow maps to produce
@@ -11208,14 +11497,12 @@ shadows over vast terrains, ensuring detailed and performance-optimized shadow r
 ```svelte title="Scene.svelte"
 <script lang="ts">
   import { CSM } from '@threlte/extras'
-  import { Vector3 } from 'three'
 </script>
 
 <CSM
-  enabled
-  args={{
-    lightDirection: new Vector3(1, -1, 1).normalize()
-  }}
+  cascades={4}
+  maxFar={1000}
+  lightDirection={[1, -1, 1]}
 >
   <!-- Your scene goes here -->
 </CSM>
@@ -11223,60 +11510,73 @@ shadows over vast terrains, ensuring detailed and performance-optimized shadow r
 
 For CSM to work, shadow maps must be enabled. Threlte does this by default. **Do not disable shadowmaps** by [`<Canvas shadows={false}>`](/docs/reference/core/canvas#component-signature).
 
-Then, wrap all of the objects that you wish to use CSM on (typically your entire scene) with the `<CSM>` component.
+Every prop is reactive. Changing `cascades` recreates the underlying instance, as is changing `fade`
+on WebGPU, since both are baked into the generated shader; the rest are applied in place.
 
-Internally, the `<CSM>` component modifies the shader code of all materials inside the component.
-Currently, support is limited only to `THREE.MeshStandardMaterial` and `THREE.MeshPhongMaterial`.
+<Tip type="tip">
+  With `fade` enabled, shadows subtly diminish close to `maxFar` distance, presenting a more
+  aesthetic transition compared to an abrupt cut-off. It may be more visually pleasing, but it's
+  important to consider potential performance implications. While typically minimal, the
+  computational complexity can escalate based on the number of cascades and lights present in the
+  scene.
+</Tip>
+
+## Renderer differences
+
+Three.js ships a separate CSM implementation per renderer — `CSM` for WebGL and `CSMShadowNode` for
+WebGPU — and `@threlte/extras` presents both through the signature above, so switching renderers
+does not mean rewriting your markup. One difference is worth knowing:
+
+**WebGL** patches the shader code of every material inside the component, and support is limited to
+`THREE.MeshStandardMaterial` and `THREE.MeshPhongMaterial`. **WebGPU** drives a single
+`THREE.DirectionalLight` through a shadow node instead, so every material that receives shadows
+works.
+
+Wrapping your scene in `<CSM>` is only required on WebGL, where the component collects the
+materials to patch. The `children` snippet exists on both so the same markup works either way.
 
 <Tip type="warning">Setting `castShadow` property on any lights in a scene with `<CSM>` enabled leads to crashes.</Tip>
 
-## CSM Parameters
+## Custom splits
 
-The `<CSM>` component exposes an optional `args` prop which is used to instantiate the class `CSM`. These arguments are not reactive and are only updated when CSM is enabled.
-
-### Parameters explained
-
-| Name                 | Type                                                                                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| -------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| camera               | `THREE.Camera`                                                                         | Camera which is currently used for rendering, defaults to the camera set via `makeDefault`.                                                                                                                                                                                                                                                                                                                                                   |
-| parent               | `THREE.Object3D`                                                                       | `THREE.Object3D` where lights will be stored.                                                                                                                                                                                                                                                                                                                                                                                                 |
-| cascades             | number                                                                                 | Number of shadow cascades.                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| maxFar               | number                                                                                 | Frustum far plane distance (i.e. shadows are not visible farther this distance from camera). May be smaller than `camera.far` value.                                                                                                                                                                                                                                                                                                          |
-| mode                 | `"uniform" \| "logarithmic" \| "practical" \| "custom"`                                | Defines a split scheme (~ how the large frustum is splitted into smaller ones). Can be `'uniform'`(linear), `'logarithmic'`, `'practical'` or `'custom'`. For most cases `'practical'` may be the best choice. Equations used for each scheme can be found in [GPU Gems 3. Chapter 10.](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch10.html) If mode is set to `'custom'`, you'll need to define your own `customSplitsCallback` |
-| shadowMapSize        | number                                                                                 | Resolution of shadow maps (one per cascade).                                                                                                                                                                                                                                                                                                                                                                                                  |
-| shadowBias           | number                                                                                 | Serves the same purpose as `THREE.LightShadow.bias`, but most likely you will need to use much smaller values.                                                                                                                                                                                                                                                                                                                                |
-| lightDirection       | `THREE.Vector3`                                                                        | Normalized `THREE.Vector3`. Should be set by the prop `lightDirection`                                                                                                                                                                                                                                                                                                                                                                        |
-| lightIntensity       | number                                                                                 | Same as `THREE.DirectionalLight.intensity`. Should be set by the prop `lightIntensity`                                                                                                                                                                                                                                                                                                                                                        |
-| lightNear            | number                                                                                 | Shadow camera frustum near plane.                                                                                                                                                                                                                                                                                                                                                                                                             |
-| lightFar             | number                                                                                 | Shadow camera frustum far plane.                                                                                                                                                                                                                                                                                                                                                                                                              |
-| lightMargin          | number                                                                                 | Defines how far the shadow camera is moved along the z-axis in cascade frustum space. The larger the value is, the more space `LightShadow` will be able to cover. Should be set to a higher values for larger scenes.                                                                                                                                                                                                                        |
-| customSplitsCallback | `(cascades: number, cameraNear: number, cameraFar: number, breaks: number[]) => void;` | A callback to compute custom cascade splits when `mode` is set to `'custom'`. The callback should accept three number parameters: `cascadeCount`, `nearDistance`, `farDistance` and return an array of split distances ranging from 0 to 1, where 0 is equal to `nearDistance` and 1 is equal to `farDistance`.                                                                                                                               |
-
-For implementation details, refer to [the Three.js GitHub repository](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/csm/CSM.js).
-
-## Custom configuration
-
-The `<CSM>` component offers a configuration callback, which is called when CSM is activated.
-This callback facilitates advanced configurations, such as enabling the fade feature.
+Pass a function as `mode` to compute the cascade splits yourself. It receives the cascade count and
+the near and far plane of the camera, and returns one split per cascade as a fraction of the frustum
+depth, the last of which should be `1`:
 
 ```svelte title="Scene.svelte"
 <CSM
-  configure={(csm) => {
-    // advanced CSM configuration can be handle here.
-    csm.fade = true
-  }}
+  cascades={3}
+  mode={() => [0.05, 0.3, 1]}
 >
   <!-- Your scene goes here -->
 </CSM>
 ```
 
-<Tip type="tip">
-  With fade enabled, shadows subtly diminish close to `maxFar` distance, presenting a more aesthetic
-  transition compared to an abrupt cut-off. It may be more visually pleasing, but it's important to
-  consider potential performance implications. While typically minimal, the computational complexity
-  can escalate based on the number of cascades and lights present in the scene. Fade is disabled by
-  default.
-</Tip>
+## Visualizing the cascades
+
+Bind `csm` to get at the underlying Three.js instance, for instance to drive a `CSMHelper`:
+
+```svelte title="Scene.svelte"
+<script lang="ts">
+  import { T, useTask } from '@threlte/core'
+  import { CSM } from '@threlte/extras'
+  import type { CSM as CSMRef } from 'three/examples/jsm/csm/CSM.js'
+  import { CSMHelper } from 'three/examples/jsm/csm/CSMHelper.js'
+
+  let csm = $state.raw<CSMRef>()
+  const helper = $derived(csm ? new CSMHelper(csm) : undefined)
+
+  useTask(() => helper?.update(), { autoInvalidate: false })
+</script>
+
+<CSM bind:csm>
+  <!-- Your scene goes here -->
+</CSM>
+
+{#if helper}
+  <T is={helper} />
+{/if}
+```
 
 ## Providing a fallback
 
@@ -12007,9 +12307,14 @@ URL: https://threlte.xyz/previews/pr-1835/docs/reference/extras/gizmo
 
 A gizmo for snap-to camera controls.
 
-Uses the [Three Viewport Gizmo library](https://fennec-hub.github.io/three-viewport-gizmo/).
-
-<Example path="extras/gizmo" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/gizmo" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/gizmo-webgpu" />
+  </Tab>
+</Tabs>
 
 Three's `OrbitControls` or yomotsu's [`CameraControls`](https://github.com/yomotsu/camera-controls) can be provided as a `controls` prop.
 
@@ -12022,9 +12327,45 @@ Alternatively, the `<Gizmo>` can be placed as a child of a controls component.
 </OrbitControls>
 ```
 
-In addition to the props listed below, `<Gizmo>` can accept [any of the options](https://fennec-hub.github.io/three-viewport-gizmo/api.html#gizmooptions) from the underlying Three Viewport Gizmo instance as a prop.
+### Configuring an axis
 
-<Tip type="warning">These props cause the gizmo to rebuild itself, so update them sparingly.</Tip>
+Each of `x`, `y`, `z`, `nx`, `ny` and `nz` takes a `GizmoAxisOptions` object:
+
+```ts
+type GizmoAxisOptions = {
+  enabled?: boolean
+  label?: string
+  color?: ColorRepresentation
+  labelColor?: ColorRepresentation
+  opacity?: number
+  scale?: number
+  line?: boolean
+  border?: {
+    size: number
+    color: ColorRepresentation
+  }
+  hover?: {
+    color?: ColorRepresentation
+    labelColor?: ColorRepresentation
+    opacity?: number
+    scale?: number
+    border?: {
+      size: number
+      color: ColorRepresentation
+    }
+  }
+}
+```
+
+The cube type accepts `right`, `top`, `front`, `left`, `bottom` and `back` as aliases for `x`, `y`, `z`, `nx`, `ny` and `nz` respectively, which reads more naturally when labelling faces.
+
+```svelte
+<Gizmo
+  type="cube"
+  right={{ label: 'R', color: '#ff3653' }}
+  top={{ label: 'U', color: '#8adb00' }}
+/>
+```
 
 ---
 
@@ -12191,6 +12532,12 @@ You have the option to insert your own custom geometry into the `<Grid/>` slot. 
 ### Follow camera
 
 Setting `followCamera` to true applies a transform that moves the grid to the camera's position on the chosen `plane`.
+
+### Depth
+
+The grid doesn't write to the depth buffer by default, so transparent objects rendered after it aren't hidden behind it. Set `depthWrite` to `true` if you want the grid to occlude them.
+
+The grid also loses depth ties with geometry lying on the same plane, so objects resting on it render cleanly along their base edges.
 
 ---
 
@@ -13871,7 +14218,14 @@ URL: https://threlte.xyz/previews/pr-1835/docs/reference/extras/mesh-line-materi
 
 Used in combination with [`<MeshLineGeometry>`](/docs/reference/extras/meshline-geometry) to create a line formed of a strip of billboarded triangles, based on <a href="https://github.com/spite/THREE.MeshLine" target="_blank">THREE.MeshLine</a>.
 
-<Example path="extras/meshline-material/animated" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/meshline-material/animated" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/meshline-material-webgpu/animated" />
+  </Tab>
+</Tabs>
 
 ## Usage
 
@@ -13917,7 +14271,14 @@ You can use a combination of `dashArray`, `dashRatio` and `dashOffset` to create
 You can pass a texture to the `alphaMap` property to use as an alpha mask along the length of the line, where black is invisible and white is visible.
 In the example below we load a paint brush texture with the `useTexture` hook.
 
-<Example path="extras/meshline-material/alpha-map" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/meshline-material/alpha-map" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/meshline-material-webgpu/alpha-map" />
+  </Tab>
+</Tabs>
 
 ---
 
@@ -14112,6 +14473,10 @@ be passed explicitly via the `camera` prop.
 This example shows off just a few of the configurable properties of
 `<OrbitControls>`. To see all 30+ properties, consult the [Three.js
 docs](https://threejs.org/docs/#examples/en/controls/OrbitControls).
+
+Enable `autoRotate` and adjust `autoRotateSpeed` to change the automatic orbit
+speed. The `rotateSpeed` setting controls how fast the camera rotates when
+you drag.
 
 ## Usage
 
@@ -14624,6 +14989,39 @@ You can override the alpha map or disable it:
   limitation](https://github.com/mrdoob/three.js/issues/10600). It will be deprecated when Three.js
   adds native support for shadows from transparent objects.
 </Tip>
+
+### WebGPU
+
+There is no WebGPU implementation it isn't needed. [Node
+materials](/docs/reference/core/webgpu#nodes) expose `castShadowNode`, which does the same job in a single
+prop and gives a true fractional shadow rather than a dither pattern:
+
+```svelte title="Scene.svelte"
+<script lang="ts">
+  import { T, useThrelte } from '@threlte/core/webgpu'
+  import { uniform, vec4 } from 'three/tsl'
+
+  const { renderer } = useThrelte()
+
+  // Set this before the first render, because compiled shadow shaders are never invalidated.
+  renderer.shadowMap.transmitted = true
+
+  const shadowOpacity = uniform(0.5)
+</script>
+
+<T.Mesh castShadow>
+  <T.TorusKnotGeometry args={[0.6, 0.2, 128, 32]} />
+  <T.MeshStandardNodeMaterial
+    transparent
+    opacity={0.5}
+    castShadowNode={vec4(0, 0, 0, shadowOpacity)}
+  />
+</T.Mesh>
+```
+
+`castShadowNode` is the color the shadow is drawn with, so `vec4(1, 0, 0, shadowOpacity)` casts a
+red one. It's independent of the material's own `opacity` — nothing is inherited, so a fully opaque
+mesh can cast a half-strength shadow.
 
 <Example path="extras/shadow-alpha" />
 
@@ -15443,14 +15841,14 @@ component. You can however extend the types of the `<T>` component by defining
 the `Threlte.UserProps` type in your ambient type definitions. In a typical
 SvelteKit application, you can find these [in
 `src/app.d.ts`](https://svelte.dev/docs/kit/types#app.d.ts). The transitions
-plugin exports the `TransitionsProps` type which you can use as shown below:
+plugin exports the `TransitionProps` type which you can use as shown below:
 
 ```ts title="src/app.d.ts" {1}+ {4-6}+
-import type { TransitionsProps } from '@threlte/extras'
+import type { TransitionProps } from '@threlte/extras'
 
 declare global {
   namespace Threlte {
-    interface UserProps extends TransitionsProps {}
+    interface UserProps extends TransitionProps {}
   }
 }
 
@@ -17513,6 +17911,27 @@ Simply import the component and add it as a child to a mesh
 </T.Mesh>
 ```
 
+## WebGPU
+
+There is no WebGPU implementation because it isn't needed. [Node
+materials](/docs/reference/core/webgpu#nodes) take the uvs as a `colorNode`:
+
+```svelte title="Scene.svelte"
+<script lang="ts">
+  import { T } from '@threlte/core/webgpu'
+  import { uv, vec3 } from 'three/tsl'
+</script>
+
+<T.Mesh>
+  <T.BoxGeometry />
+  <T.MeshBasicNodeMaterial colorNode={vec3(uv(), 0)} />
+</T.Mesh>
+```
+
+`<UvMaterial>` is a raw `ShaderMaterial`, which skips tone mapping on WebGL. WebGPU tone maps the
+whole frame in one pass once every material has drawn, so these uvs are tone mapped and the gradient
+reads a little differently between the two renderers.
+
 ## Caveats
 
 The mesh's geometry must have a "uv" attribute in order for `UvMaterial` to work properly. If
@@ -17553,7 +17972,14 @@ per normal.
 The following example is equivalent to three.js's [multiple elements
 example](https://threejs.org/examples/#webgl_multiple_elements).
 
-<Example path="extras/view/multiple-scenes" />
+<Tabs>
+  <Tab name="WebGL">
+    <Example path="extras/view/multiple-scenes" />
+  </Tab>
+  <Tab name="WebGPU">
+    <Example path="extras/view/multiple-scenes-webgpu" />
+  </Tab>
+</Tabs>
 
 Under the hood, this component uses the renderer's [scissor-cut
 method](https://threejs.org/docs/index.html#api/en/renderers/WebGLRenderer.setScissor).
@@ -17720,7 +18146,7 @@ Package: @threlte/extras
 URL: https://threlte.xyz/previews/pr-1835/docs/reference/extras/webgpu
 
 `@threlte/extras` ships a `webgpu` export that pairs with
-[`@threlte/core/webgpu`](/docs/learn/advanced/webgpu). Import from it instead of
+[`@threlte/core/webgpu`](/docs/reference/core/webgpu). Import from it instead of
 the package root whenever your `<Canvas>` comes from `@threlte/core/webgpu`.
 
 ```svelte title="Scene.svelte"
@@ -17751,29 +18177,41 @@ and abstractions such as `<Float>`, `<Align>`, `<GLTF>`, `<InstancedMesh>`,
 `<SVG>` and `<View>`. These behave identically to their `@threlte/extras`
 counterparts, and you can read their regular reference pages.
 
-Components written against WebGL fall into two groups.
+Components written against WebGL fall into three groups.
 
-### Rewritten in TSL
+### Supported
 
-These have a separate WebGPU implementation and match the behavior of their
-WebGL counterparts:
+These match the behavior of their WebGL counterparts:
 
+- [`<AnimatedSpriteMaterial>`](/docs/reference/extras/animated-sprite-material)
+- [`<BakeShadows>`](/docs/reference/extras/bake-shadows)
+- [`<CSM>`](/docs/reference/extras/csm)
+- [`<CubeCamera>`](/docs/reference/extras/cube-camera)
+- [`<Gizmo>`](/docs/reference/extras/gizmo)
 - [`<Grid>`](/docs/reference/extras/grid)
 - [`<HTML>`](/docs/reference/extras/html)
 - [`<MeshDiscardMaterial>`](/docs/reference/extras/mesh-discard-material)
+- [`<MeshLineMaterial>`](/docs/reference/extras/mesh-line-material)
+
+### Native on WebGPU
+
+These exist to work around a WebGL limitation that WebGPU doesn't have. Their reference pages carry
+a WebGPU section showing the node material property that replaces them, so there is nothing to
+import:
+
+- [`<ShadowAlpha>`](/docs/reference/extras/shadow-alpha#webgpu)
+- [`<UvMaterial>`](/docs/reference/extras/uv-material#webgpu)
 
 ### Awaiting a WebGPU implementation
 
-|                            |                            |                     |
-| -------------------------- | -------------------------- | ------------------- |
-| `<AnimatedSpriteMaterial>` | `<AsciiRenderer>`          | `<BakeShadows>`     |
-| `<ContactShadows>`         | `<CSM>`                    | `<CubeCamera>`      |
-| `<FakeGlowMaterial>`       | `<ImageMaterial>`          | `<InstancedSprite>` |
-| `<MeshLineMaterial>`       | `<MeshRefractionMaterial>` | `<Outlines>`        |
-| `<PerfMonitor>`            | `<PointsMaterial>`         | `<ShadowAlpha>`     |
-| `<Sky>`                    | `<SoftShadows>`            | `<Sparkles>`        |
-| `<Stars>`                  | `<Text>`                   | `<UvMaterial>`      |
-| `<VirtualEnvironment>`     | `<Wireframe>`              | `<Wobble>`          |
+|                   |                     |                            |
+| ----------------- | ------------------- | -------------------------- |
+| `<AsciiRenderer>` | `<ContactShadows>`  | `<FakeGlowMaterial>`       |
+| `<ImageMaterial>` | `<InstancedSprite>` | `<MeshRefractionMaterial>` |
+| `<Outlines>`      | `<PerfMonitor>`     | `<PointsMaterial>`         |
+| `<Sky>`           | `<SoftShadows>`     | `<Sparkles>`               |
+| `<Stars>`         | `<Text>`            | `<VirtualEnvironment>`     |
+| `<Wireframe>`     | `<Wobble>`          |                            |
 
 <Tip type="note">
   Migration to TSL is ongoing and each component is ported in place, so a future release can move

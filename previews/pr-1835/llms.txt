@@ -25,7 +25,6 @@ These docs describe Threlte 8, the current stable major version. Threlte 7 docs 
 
 - [Plugins](https://threlte.xyz/previews/pr-1835/docs/learn/advanced/plugins)
 - [Custom Abstractions](https://threlte.xyz/previews/pr-1835/docs/learn/advanced/custom-abstractions)
-- [WebGPU and TSL](https://threlte.xyz/previews/pr-1835/docs/learn/advanced/webgpu)
 
 ### More
 
@@ -37,6 +36,7 @@ These docs describe Threlte 8, the current stable major version. Threlte 7 docs 
 ### @threlte/core
 
 - [Getting Started](https://threlte.xyz/previews/pr-1835/docs/reference/core/getting-started)
+- [WebGPU](https://threlte.xyz/previews/pr-1835/docs/reference/core/webgpu)
 - [<Canvas>](https://threlte.xyz/previews/pr-1835/docs/reference/core/canvas)
 - [<T>](https://threlte.xyz/previews/pr-1835/docs/reference/core/t)
 - [useThrelte](https://threlte.xyz/previews/pr-1835/docs/reference/core/use-threlte)
@@ -140,6 +140,7 @@ These docs describe Threlte 8, the current stable major version. Threlte 7 docs 
 ### @threlte/rapier
 
 - [Getting Started](https://threlte.xyz/previews/pr-1835/docs/reference/rapier/getting-started)
+- [Your First Simulation](https://threlte.xyz/previews/pr-1835/docs/reference/rapier/your-first-simulation)
 - [Physics Framerate](https://threlte.xyz/previews/pr-1835/docs/reference/rapier/framerate)
 - [<World>](https://threlte.xyz/previews/pr-1835/docs/reference/rapier/world)
 - [<RigidBody>](https://threlte.xyz/previews/pr-1835/docs/reference/rapier/rigid-body)
