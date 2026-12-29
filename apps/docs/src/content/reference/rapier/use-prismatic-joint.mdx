@@ -16,7 +16,12 @@ A prismatic joint is a slider — it constrains two rigid bodies to translate al
 <script>
   import { usePrismaticJoint, RigidBody, Collider } from '@threlte/rapier'
 
-  const { joint, rigidBodyA, rigidBodyB } = usePrismaticJoint({ x: 1 }, {}, { y: 1 }, [0, 1])
+  const { joint, rigidBodyA, rigidBodyB } = usePrismaticJoint(
+    [1, 0, 0],
+    [0, 0, 0],
+    [0, 1, 0],
+    [0, 1]
+  )
 </script>
 
 <RigidBody bind:rigidBody={$rigidBodyA}>
