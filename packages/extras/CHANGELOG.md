@@ -1,5 +1,15 @@
 # @threlte/extras
 
+## 9.25.2
+
+### Patch Changes
+
+- 43e679e: Fix `<Sky>` not updating the scene environment when `setEnvironment` is switched on after mounting.
+- 22ab22b: `<Audio>` and `<PositionalAudio>`: changing `src` while the previous file is still loading no longer lets the previous file replace the new one when it finishes last. `onload` and `onerror` are no longer called for a source that has been replaced, or after the component is destroyed.
+- 226f38c: `<Text>`: changing `font` or `sdfGlyphSize` now redraws the text when the new glyphs are ready and calls `onsync`. Previously the old text stayed on screen until something else requested a frame.
+- 7de0497: Fix `useViewport`: every instance now updates when the camera moves and measures the distance from its own target, including on the first run.
+- 4f0b0ed: Fix `<Environment>` and `<CubeEnvironment>` using an older texture when `url` or `urls` changes while it is still loading.
+
 ## 9.25.1
 
 ### Patch Changes
