@@ -405,6 +405,21 @@ const processAxis = (
   }
 }
 
+/**
+ * Stops polling once the release from an empty snapshot has settled. The
+ * transient `justPressed` and `justReleased` flags are cleared at the start
+ * of the next frame, so the task keeps running until no transient state is
+ * left.
+ */
+const stopWhenSettled = (
+  buttons: readonly { justPressed: boolean; justReleased: boolean }[],
+  stop: () => void
+): void => {
+  if (!buttons.some((button) => button.justPressed || button.justReleased)) {
+    stop()
+  }
+}
+
 type StandardGamepadButton = ReturnType<typeof createButton>
 type StandardGamepadStick = ReturnType<typeof createAxis>
 export type StandardGamepad = ReturnType<typeof createStandard> & { task: Task }
@@ -426,42 +441,54 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
     const gamepad = createXrStandard(allEvents, events)
     const { xr } = useThrelte().renderer
 
-    const processSnapshot = () => {
-      xr.getSession()?.inputSources.forEach((source) => {
-        if (source.handedness !== options.hand) {
-          return
-        }
-
-        gamepad.raw = source.gamepad ?? null
-
-        const { buttons = [], axes = [] } = gamepad.raw ?? {}
-
-        xrButtons.forEach((name, index) =>
-          processButton(name, gamepad[name], allEvents, events[index], buttons[index])
-        )
-
-        processAxis(
-          'touchpad',
-          gamepad.stick('touchpad'),
-          allEvents,
-          events[6],
-          axisDeadzone,
-          axes[0],
-          axes[1]
-        )
-        processAxis(
-          'thumbstick',
-          gamepad.stick('thumbstick'),
-          allEvents,
-          events[7],
-          axisDeadzone,
-          axes[2],
-          axes[3]
-        )
-      })
-    }
-
     let running = $state(false)
+
+    const processSnapshot = () => {
+      let source: XRInputSource | undefined
+      for (const inputSource of xr.getSession()?.inputSources ?? []) {
+        if (inputSource.handedness === options.hand) {
+          source = inputSource
+          break
+        }
+      }
+
+      const pad = source?.gamepad ?? null
+      gamepad.raw = pad
+
+      // Without a matching source the snapshot is empty, which releases any
+      // held buttons and sticks.
+      const { buttons = [], axes = [] } = pad ?? {}
+
+      xrButtons.forEach((name, index) =>
+        processButton(name, gamepad[name], allEvents, events[index], buttons[index])
+      )
+
+      processAxis(
+        'touchpad',
+        gamepad.stick('touchpad'),
+        allEvents,
+        events[6],
+        axisDeadzone,
+        axes[0],
+        axes[1]
+      )
+      processAxis(
+        'thumbstick',
+        gamepad.stick('thumbstick'),
+        allEvents,
+        events[7],
+        axisDeadzone,
+        axes[2],
+        axes[3]
+      )
+
+      if (!pad) {
+        stopWhenSettled(
+          xrButtons.map((name) => gamepad[name]),
+          () => (running = false)
+        )
+      }
+    }
 
     const { task } = useTask(Symbol('useGamepad'), processSnapshot, {
       autoInvalidate: false,
@@ -497,7 +524,8 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
 
       gamepad.raw = null
       gamepad.connected.set(false)
-      running = false
+      // The task keeps running until processSnapshot has released held buttons
+      // and sticks from the empty snapshot, then stops itself.
     }
 
     // Check if gamepads are already connected. Since XR controllers do not show
@@ -545,6 +573,8 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
     const { index: gamepadIndex = 0, mappings: userMappings, useBuiltinMappings = true } = options
     const gamepad = createStandard(allEvents, events)
 
+    let running = $state(false)
+
     // Cache the resolved remap per-pad so the lookup only runs when the
     // connected controller's id changes (e.g. user swaps gamepads).
     let cachedMappingForId: string | null = null
@@ -559,12 +589,16 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
       gamepad.raw = pad
 
       if (!pad) {
-        // Clear transient button/axis state by feeding empty sources.
+        // Release any held buttons and sticks by feeding empty sources.
         for (let i = 0; i < standardButtons.length; i += 1) {
           processButton(standardButtons[i], gamepad[standardButtons[i]], allEvents, events[i])
         }
         processAxis('leftStick', gamepad.leftStick, allEvents, events[17], axisDeadzone, 0, 0)
         processAxis('rightStick', gamepad.rightStick, allEvents, events[18], axisDeadzone, 0, 0)
+        stopWhenSettled(
+          standardButtons.map((name) => gamepad[name]),
+          () => (running = false)
+        )
         return
       }
 
@@ -629,21 +663,20 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
       )
     }
 
-    let running = $state(false)
-
     const { task } = useTask(Symbol('useGamepad'), processSnapshot, {
       autoInvalidate: false,
       running: () => running
     })
 
     const handleGamepadDisconnected = (event: GamepadEvent): void => {
-      const { id } = event.gamepad
+      // Match by index rather than id: two controllers of the same model report
+      // the same id, so comparing ids would release the wrong gamepad.
+      if (event.gamepad.index !== gamepadIndex) return
 
-      if (id === gamepad.raw?.id) {
-        gamepad.raw = null
-        gamepad.connected.set(false)
-        // The task keeps running so it can release any held buttons and sticks.
-      }
+      gamepad.raw = null
+      gamepad.connected.set(false)
+      // The task keeps running until processSnapshot has released held buttons
+      // and sticks from the empty snapshot, then stops itself.
     }
 
     const handleGamepadConnected = (): void => {
