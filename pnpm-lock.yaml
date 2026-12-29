@@ -83,9 +83,6 @@ patchedDependencies:
   '@theatre/studio':
     hash: 1be11589f12d362f0a72e118ac4ef7b2c48bbd564289a80be63f7f5ac6f4e07f
     path: patches/@theatre__studio.patch
-  mitt:
-    hash: 325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42
-    path: patches/mitt.patch
 
 importers:
 
@@ -456,9 +453,6 @@ importers:
 
   packages/flex:
     dependencies:
-      mitt:
-        specifier: ^3.0.1
-        version: 3.0.1(patch_hash=325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42)
       yoga-layout:
         specifier: ^3.2.1
         version: 3.2.1
@@ -5141,9 +5135,6 @@ packages:
 
   minimatch@3.0.8:
     resolution: {integrity: sha512-6FsRAQsxQ61mw+qP1ZzbL9Bc78x2p5OqNgNpnoAFLTrX8n5Kxph0CsnhmKKNXTWjXqU5L0pGPR7hYk+XWZr60Q==}
-
-  mitt@3.0.1:
-    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
@@ -11643,8 +11634,6 @@ snapshots:
     dependencies:
       brace-expansion: 1.1.11
     optional: true
-
-  mitt@3.0.1(patch_hash=325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42): {}
 
   mlly@1.8.2:
     dependencies:
