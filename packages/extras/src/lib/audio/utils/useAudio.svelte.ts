@@ -163,6 +163,10 @@ export const useAudio = <T extends Audio<GainNode> | PositionalAudio>(
             onprogress?.(event)
           }
         })
+
+        // `src` changed or the component was destroyed while loading
+        if (!isCurrentAudio(currentAudio, epoch)) return
+
         currentAudio.setBuffer(audioBuffer)
       } else if (source instanceof AudioBuffer) {
         currentAudio.setBuffer(source)
@@ -178,6 +182,8 @@ export const useAudio = <T extends Audio<GainNode> | PositionalAudio>(
 
       onload?.(currentAudio.buffer)
     } catch (error) {
+      if (!isCurrentAudio(currentAudio, epoch)) return
+
       onerror?.(error as ErrorEvent)
     }
   }
