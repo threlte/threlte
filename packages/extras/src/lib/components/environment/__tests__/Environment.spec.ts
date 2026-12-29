@@ -28,6 +28,7 @@ describe('<Environment>', () => {
     const finish = controlLoads<Texture>(TextureLoader.prototype)
     const older = new Texture()
     const newer = new Texture()
+    const dispose = vi.spyOn(older, 'dispose')
 
     const { scene, rerender } = render(Environment, { props: { url: 'older.jpg' } })
     await rerender({ url: 'newer.jpg' })
@@ -37,6 +38,7 @@ describe('<Environment>', () => {
 
     await finish('older.jpg', older)
     expect(scene.environment).toBe(newer)
+    expect(dispose).toHaveBeenCalled()
   })
 })
 
@@ -49,6 +51,7 @@ describe('<CubeEnvironment>', () => {
     const finish = controlLoads<CubeTexture>(CubeTextureLoader.prototype)
     const older = new CubeTexture()
     const newer = new CubeTexture()
+    const dispose = vi.spyOn(older, 'dispose')
 
     const { scene, rerender } = render(CubeEnvironment, { props: { urls: faces('older') } })
     await rerender({ urls: faces('newer') })
@@ -58,5 +61,6 @@ describe('<CubeEnvironment>', () => {
 
     await finish(faces('older'), older)
     expect(scene.environment).toBe(newer)
+    expect(dispose).toHaveBeenCalled()
   })
 })
