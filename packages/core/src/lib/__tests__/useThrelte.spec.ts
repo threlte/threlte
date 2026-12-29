@@ -81,7 +81,8 @@ describe('useThrelte', () => {
 
   it('invalidates the frame for on-demand rendering', () => {
     const { context } = render(T.Group)
-    expect(context.shouldRender()).toBe(true)
+    context.frameInvalidated.current = false
+    expect(context.shouldRender()).toBe(false)
 
     context.invalidate()
     expect(context.shouldRender()).toBe(true)
@@ -89,10 +90,11 @@ describe('useThrelte', () => {
 
   it('shouldRender reflects the current renderMode', () => {
     const { context } = render(T.Group)
+    context.frameInvalidated.current = false
 
-    // on-demand: shouldRender is true when frame is invalidated (initial state)
+    // on-demand: shouldRender is false until the frame is invalidated
     expect(context.renderMode.current).toBe('on-demand')
-    expect(context.shouldRender()).toBe(true)
+    expect(context.shouldRender()).toBe(false)
 
     // always: shouldRender is always true
     context.renderMode.set('always')

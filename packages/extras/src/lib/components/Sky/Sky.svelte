@@ -92,7 +92,16 @@
   )
 
   observe.pre(
-    () => [scale, turbidity, rayleigh, mieCoefficient, mieDirectionalG, elevation, azimuth],
+    () => [
+      scale,
+      turbidity,
+      rayleigh,
+      mieCoefficient,
+      mieDirectionalG,
+      elevation,
+      azimuth,
+      setEnvironment
+    ],
     () => {
       running = true
     }

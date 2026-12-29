@@ -69,12 +69,16 @@
       }, [url])
     )
 
+    let stale = false
+
     suspendedTexture.then((t) => {
+      if (stale) return
       t.mapping = EquirectangularReflectionMapping
       texture = t
     })
 
     return () => {
+      stale = true
       suspendedTexture.then((texture) => {
         texture.dispose()
       })

@@ -134,9 +134,8 @@ export type InstanceProps<Type> = Partial<
           [K in keyof MaybeInstance<Type>]?: MaybeInstance<Type>[K] extends {
             set: (...args: any[]) => any
           }
-            ?
-                | Parameters<MaybeInstance<Type>[K]['set']>
-                | Parameters<MaybeInstance<Type>[K]['set']>[0]
+            ? | Parameters<MaybeInstance<Type>[K]['set']>
+              | Parameters<MaybeInstance<Type>[K]['set']>[0]
             : MaybeInstance<Type>[K] extends AnyFn
               ? never
               : MaybeInstance<Type>[K]
@@ -212,3 +211,16 @@ export type Props<
 export type TProps<Type> = {
   is: Type
 } & Props<Type>
+
+/**
+ * ### `OmitProps<Type, Keys>`
+ *
+ * `Omit` for `Props<Type>`. The built-in `Omit` drops every typed prop, because
+ * the arbitrary-props index signature collapses `keyof Props<Type>` to `string`.
+ * The index signature is kept, so omitted keys are untyped rather than rejected.
+ *
+ * @example OmitProps<Props<ShaderMaterial>, 'vertexShader' | 'fragmentShader'>
+ */
+export type OmitProps<Type, Keys extends PropertyKey> = {
+  [Key in keyof Type as Key extends Keys ? never : Key]: Type[Key]
+}

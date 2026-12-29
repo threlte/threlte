@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import Scene from './Scene.svelte'
   import type { AsciiEffectOptions } from 'three/examples/jsm/Addons.js'
   import { AsciiRenderer } from '@threlte/extras'
@@ -27,7 +28,7 @@
     scale
   })
 
-  let autoRotate = $state(true)
+  let autoRotate = $derived(!prefersReducedMotion.current)
 </script>
 
 <div>

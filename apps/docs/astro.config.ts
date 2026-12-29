@@ -10,10 +10,8 @@ import tailwindcss from '@tailwindcss/vite'
 import preact from '@astrojs/preact'
 import svelte from '@astrojs/svelte'
 import mdx from '@astrojs/mdx'
+import { unified } from '@astrojs/markdown-remark'
 import sitemap from '@astrojs/sitemap'
-import { cpus } from 'os'
-
-const CPU_COUNT = cpus().length
 
 // "@theatre/core" needs to be externalized in development mode but not in production!
 const noExternal = ['three', 'troika-three-text', 'postprocessing', '@pmndrs/vanilla']
@@ -28,7 +26,10 @@ export default defineConfig({
   base: process.env.BASE_PATH ? `/${process.env.BASE_PATH.replace(/^\/|\/$/g, '')}/` : '/',
   compressHTML: false,
   markdown: {
-    syntaxHighlight: false
+    syntaxHighlight: false,
+    processor: unified({
+      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings]
+    })
   },
   prefetch: {
     prefetchAll: true
@@ -46,9 +47,7 @@ export default defineConfig({
       ]
     }),
     svelte(),
-    mdx({
-      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings]
-    }),
+    mdx(),
     preact({ compat: true, include: ['**/*.tsx'] }),
     sitemap({
       // `/examples/*` are iframe runtimes with no indexable content; keep `/docs/examples/*`.
@@ -81,19 +80,17 @@ export default defineConfig({
     },
     optimizeDeps: {
       exclude: ['threlte-uikit'],
-      esbuildOptions: {
-        target: 'esnext'
+      rolldownOptions: {
+        transform: {
+          target: 'esnext'
+        }
       }
     },
     build: {
       target: 'esnext',
       minify: 'esbuild',
-      terserOptions: {
-        keep_classnames: true
-      },
       rollupOptions: {
         external: ['sharp'],
-        maxParallelFileOps: CPU_COUNT * 3,
         output: {
           manualChunks: undefined
         }

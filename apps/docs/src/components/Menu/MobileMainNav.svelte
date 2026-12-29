@@ -4,6 +4,7 @@
   interface Props {
     logo?: Snippet
     socials?: Snippet
+    children?: Snippet
   }
 
   let { logo, socials }: Props = $props()

@@ -11,7 +11,11 @@
   const tree: Directory['files'] = []
 
   filePaths.forEach((path) => {
-    const parts = path.split('/')
+    // Files that steps share live one level up, so their path starts with `../`.
+    // The prefix has to stay in `path` — it is what file selection and the
+    // StackBlitz export resolve against — but it should not be shown as a
+    // directory literally named `..`.
+    const parts = (path.startsWith('../') ? path.slice(3) : path).split('/')
 
     if (parts.length === 1) {
       // this is a file in the root dir

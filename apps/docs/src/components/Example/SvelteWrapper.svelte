@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Maximize2, Minimize2 } from 'lucide-svelte'
+  import { Maximize2, Minimize2 } from '@lucide/svelte'
   import { onMount } from 'svelte'
   import OpenInStackblitz from './OpenInStackblitz.svelte'
   import { getAllAppModules } from './globLoader'

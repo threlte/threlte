@@ -13,7 +13,7 @@ import { createPhysicsStages } from './createPhysicsStages.js'
 import { createPhysicsTasks } from './createPhysicsTasks.js'
 
 export const createRapierContext = (
-  worldArgs: ConstructorParameters<typeof RAPIER.World>,
+  gravity: ConstructorParameters<typeof RAPIER.World>[0],
   options: {
     framerate?: Framerate
     autoStart?: boolean
@@ -27,7 +27,7 @@ export const createRapierContext = (
     }
   }
 ): RapierContext => {
-  const world = new RAPIER.World(...worldArgs)
+  const world = new RAPIER.World(gravity)
 
   const colliderObjects = new Map<ColliderHandle, Object3D>()
   const rigidBodyObjects = new Map<RigidBodyHandle, Object3D>()

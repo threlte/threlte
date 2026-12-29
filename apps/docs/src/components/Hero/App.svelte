@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { useThrelte } from '@threlte/core'
-  import { useGltf, useTexture } from '@threlte/extras'
+  import { useThrelte } from '@threlte/core/webgpu'
+  import { useGltf, useTexture } from '@threlte/extras/webgpu'
   import { SheetObject } from '@threlte/theatre'
-  import type { Mesh } from 'three'
-  import { EquirectangularReflectionMapping, SRGBColorSpace } from 'three'
+  import { EquirectangularReflectionMapping, SRGBColorSpace, type Mesh } from 'three/webgpu'
   import Scene from './Scene.svelte'
   import ScrollSheet from './ScrollSheet.svelte'
   import { cubeGeometry } from './state'

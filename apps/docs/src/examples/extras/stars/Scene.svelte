@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { OrbitControls, Grid, Stars } from '@threlte/extras'
 
@@ -31,7 +32,7 @@
     enableDamping
     enablePan={false}
     enableZoom={false}
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={0.3}
   />
 </T.PerspectiveCamera>

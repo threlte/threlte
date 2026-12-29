@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { OrbitControls, Grid, Float } from '@threlte/extras'
   import Diamond from './Diamond.svelte'
@@ -23,7 +24,7 @@
 >
   <OrbitControls
     enableDamping
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enablePan={false}
     enableZoom={false}
   />

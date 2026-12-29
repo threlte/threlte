@@ -15,6 +15,7 @@
 </script>
 
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { fragmentShader, vertexShader } from './rgbaProcessingTexture'
   import { BentPlaneGeometry } from './BentPlaneGeometry'
   import { Card } from './Card.svelte'
@@ -125,7 +126,7 @@
   position={[2, 2, 10]}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enableDamping
     enableZoom={false}
     enablePan={false}
@@ -162,8 +163,10 @@
         <HTML center>
           <span
             style:color="white"
-            style:opacity={+textureOverrideEnabled}>{text}</span
+            style:opacity={+textureOverrideEnabled}
           >
+            {text}
+          </span>
         </HTML>
       </T.Group>
     {/each}

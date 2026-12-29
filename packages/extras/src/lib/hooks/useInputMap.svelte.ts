@@ -3,12 +3,10 @@ import type { UseKeyboardReturn } from './useKeyboard.svelte.js'
 import type { StandardGamepad, StandardXRGamepad } from './useGamepad/useGamepad.svelte.js'
 
 type GamepadButtonName =
-  | Parameters<StandardGamepad['button']>[0]
-  | Parameters<StandardXRGamepad['button']>[0]
+  Parameters<StandardGamepad['button']>[0] | Parameters<StandardXRGamepad['button']>[0]
 
 type GamepadStickName =
-  | Parameters<StandardGamepad['stick']>[0]
-  | Parameters<StandardXRGamepad['stick']>[0]
+  Parameters<StandardGamepad['stick']>[0] | Parameters<StandardXRGamepad['stick']>[0]
 
 interface KeyboardBinding {
   type: 'keyboard'

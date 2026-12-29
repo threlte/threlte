@@ -36,7 +36,3 @@
     ></div>
   </div>
 </div>
-
-<style lang="postcss">
-  @import '../../colors.postcss';
-</style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { ContactShadows, Environment, Float, OrbitControls } from '@threlte/extras'
   import {
@@ -19,7 +20,7 @@
 >
   <OrbitControls
     enabled={false}
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={0.5}
     target.y={1}
   />

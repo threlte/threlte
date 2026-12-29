@@ -1,5 +1,88 @@
 # @threlte/extras
 
+## 9.25.1
+
+### Patch Changes
+
+- e1b7fda: `<Gizmo>` under `WebGPURenderer` no longer rebuilds the output pass every frame when drawn in the canvas corner
+- 4341873: `useGltfAnimations` no longer invalidates every frame when no animation is playing
+
+## 9.25.0
+
+### Minor Changes
+
+- bd8cb5f: Upgrade `three-mesh-bvh` to v0.10: the `bvh` plugin's `maxLeafTris` option is now `targetLeafSize`, and `Points` use the built-in `PointsBVH`
+
+### Patch Changes
+
+- f386012: Fix `useCursor` types referencing the uninstalled `type-fest` package
+
+## 9.24.0
+
+### Minor Changes
+
+- b723e7a: Add WebGPU support to `<AnimatedSpriteMaterial>`, a `sheet` prop with `useAnimatedSpriteSheet` for sharing spritesheets, and fix frame timing, `flipX` and packed sheets.
+
+## 9.23.2
+
+### Patch Changes
+
+- 56e91ec: Fix `<TransformControls>` dropping the grabbed axis on drag start when the target is passed via the `object` prop, which left the object unmovable
+
+## 9.23.1
+
+### Patch Changes
+
+- 2a08a85: Fix `delay` on `<AnimatedSpriteMaterial>` starting the animation early, and restart its timing when the animation changes
+- f451d41: Declare component props as interfaces, restoring typed props on components that used `Omit<Props<…>>` and on the `webgpu` entrypoint
+- 2a08a85: Document every component prop with accurate JSDoc and defaults
+- 2a08a85: Fix `falloff` having no effect on `<FakeGlowMaterial>`
+- 2a08a85: Fix `bind:ref` on `<GLTF>`
+- 2a08a85: Fix `saturation` having no effect on `<ImageMaterial>`
+- 2a08a85: Fix `onrendered` never being called on `<Text3DGeometry>`
+- 748196a: Fix `bind:ref` on `<TransformControls>`
+
+## 9.23.0
+
+### Minor Changes
+
+- 4ae9faa: Fix `<Grid>` z-fighting with geometry resting on the grid plane and add a `depthWrite` prop that defaults to `false`
+
+## 9.22.4
+
+### Patch Changes
+
+- 23d2626: Fix `<Gizmo>` recompiling the output pipeline every frame and clearing tone mapping behind the widget under `WebGPURenderer`
+- 23d2626: Fix `<View>` rendering vertically mirrored under `WebGPURenderer`
+
+## 9.22.3
+
+### Patch Changes
+
+- 6723ed3: Fix `<Gizmo>` skipping its view change animation after returning from a hidden tab
+- 816512c: Fix `<Gizmo>` continuing to orbit the camera after being disabled mid-drag
+- 816512c: Fix `<Gizmo>` leaving camera controls disabled when destroyed mid-interaction
+- 816512c: Fix `<Gizmo>` dispatching `start` twice for a single axis click
+- 6723ed3: Fix `<Gizmo>` dispatching `end` before the final `change` of a view change
+- 6723ed3: Fix `<Gizmo>` leaving camera controls disabled after a click that misses every axis
+- 816512c: Fix `<Gizmo>` leaving camera controls disabled when a pointer interaction is cancelled
+- 94c8c71: Fix imports of `@threlte/extras` with Three.js r172–r178
+
+## 9.22.2
+
+### Patch Changes
+
+- d9b906b: Add WebGPU support to `<CSM>` and give both renderers one reactive prop signature
+- d9b906b: Add WebGPU support to `<BakeShadows>`
+- d9b906b: Add WebGPU support to `<MeshLineMaterial>`
+- d9b906b: Add WebGPU support to `<CubeCamera>`
+
+## 9.22.1
+
+### Patch Changes
+
+- 5e66429: [@threlte/extras] Add WebGPU support to `<Gizmo>` and drop the `three-viewport-gizmo` dependency
+
 ## 9.22.0
 
 ### Minor Changes

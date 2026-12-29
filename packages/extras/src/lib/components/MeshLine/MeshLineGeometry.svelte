@@ -124,7 +124,6 @@ https://github.com/lume/three-meshline/blob/main/src/MeshLineGeometry.ts
     nextIndex += 1
 
     next.setXYZ(nextIndex, p2.x, p2.y, p2.z)
-    nextIndex += 1
 
     positions.needsUpdate = true
     previous.needsUpdate = true

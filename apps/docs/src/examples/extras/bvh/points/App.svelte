@@ -10,7 +10,7 @@
     indirect: false,
     verbose: false,
     maxDepth: 40,
-    maxLeafTris: 20,
+    targetLeafSize: 20,
     setBoundingBox: true,
 
     firstHitOnly: false,
@@ -53,8 +53,8 @@
     step={1}
   />
   <Slider
-    label="maxLeafTris"
-    bind:value={options.maxLeafTris}
+    label="targetLeafSize"
+    bind:value={options.targetLeafSize}
     step={1}
   />
 </Pane>

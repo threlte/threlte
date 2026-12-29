@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { SVG, OrbitControls } from '@threlte/extras'
   import url from './ordering.svg?url'
@@ -16,7 +17,7 @@
   position.y={1}
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enablePan={false}
     enableZoom={false}
   />

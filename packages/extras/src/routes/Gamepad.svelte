@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
   import { onDestroy, onMount } from 'svelte'
 
-  let sim
+  let sim: typeof import('./gamepadSimulator.js').default | undefined
 
   onMount(async () => {
     sim = (await import('./gamepadSimulator.js')).default

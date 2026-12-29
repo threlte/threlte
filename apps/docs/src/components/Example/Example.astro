@@ -1,4 +1,5 @@
 ---
+import { posix } from 'node:path'
 import SvelteWrapper from './SvelteWrapper.svelte'
 import Code from '../Code/Code.astro'
 import CodeWrapper from './CodeWrapper.svelte'
@@ -20,19 +21,54 @@ interface Props {
 
 const allModules = getAllExamplesModules()
 
+/**
+ * Multi-step examples may keep files that are identical in every step in a
+ * `shared` directory next to the step directories. Those files are included
+ * in a step when it imports them, e.g. `../shared/Component.svelte`.
+ */
+const parentDir = Astro.props.path.split('/').slice(0, -1).join('/')
+const sharedPrefix = parentDir ? `${parentDir}/shared/` : ''
+
+const relativize = (key: string) => {
+  const path = key.replace('../../examples/', '')
+  if (path.startsWith(Astro.props.path + '/')) {
+    return path.slice(Astro.props.path.length + 1)
+  }
+  // a file from the sibling `shared` directory
+  return `../shared/${path.slice(sharedPrefix.length)}`
+}
+
+const isInDirectory = (key: string, directory: string) =>
+  key.startsWith(`../../examples/${directory}`)
+
+const sharedKeys = Object.keys(allModules).filter(
+  (key) => sharedPrefix && isInDirectory(key, sharedPrefix)
+)
+
+/**
+ * The step's own files, plus the shared files they import. Sets also iterate
+ * over entries added during iteration, so imports between shared files are
+ * followed too.
+ */
+const moduleKeys = new Set(
+  Object.keys(allModules).filter((key) => isInDirectory(key, `${Astro.props.path}/`))
+)
+for (const key of moduleKeys) {
+  // any quoted relative path, without a query such as `?raw`
+  for (const [, specifier] of allModules[key].matchAll(/['"](\.\.?\/[^'"?]+)/g)) {
+    const target = posix.join(posix.dirname(key), specifier)
+    const sharedKey = sharedKeys.find((k) => k === target || k.replace(/\.\w+$/, '') === target)
+    if (sharedKey) moduleKeys.add(sharedKey)
+  }
+}
+
 const filteredModules = Object.fromEntries(
-  Object.entries(allModules).filter(([key]) => {
-    return key.replace('../../examples/', '').startsWith(Astro.props.path + '/')
-  })
+  Object.entries(allModules).filter(([key]) => moduleKeys.has(key))
 )
 
 const files: Record<string, string> = {}
 for (const path in filteredModules) {
-  let relativePath = path.replace('../../examples/', '').replace(Astro.props.path, '').slice(1)
-  if (relativePath.startsWith('/')) {
-    relativePath = relativePath.slice(1)
-  }
-  files[relativePath] = filteredModules[path] as string
+  files[relativize(path)] = filteredModules[path] as string
 }
 
 const hideCode = Astro.props.hideCode ?? false
@@ -40,45 +76,38 @@ const hidePreview = Astro.props.hidePreview ?? false
 ---
 
 <>
-  {
-    !hidePreview && (
-      <SvelteWrapper
-        hideStackblitz={Astro.props.hideStackblitz}
-        class={Astro.props.previewClass}
-        hideCode={hideCode}
-        path={Astro.props.path}
-        client:load
-        files={files}
-        iframe={Astro.props.iframe ?? true}
-      />
-    )
-  }
+  {!hidePreview && (
+    <SvelteWrapper
+      hideStackblitz={Astro.props.hideStackblitz}
+      class={Astro.props.previewClass}
+      {hideCode}
+      path={Astro.props.path}
+      client:load
+      {files}
+      iframe={Astro.props.iframe ?? true}
+    />
+  )}
 
-  {
-    !hideCode && (
-      <CodeWrapper
-        showFile={Astro.props.showFile}
-        exampleBasePath={Astro.props.path}
-        expanded={hidePreview || (Astro.props.expandCode ?? false)}
-        hidePreview={hidePreview}
-        client:load
-        filePaths={Object.keys(filteredModules).map((path) =>
-          path.replace('../../examples/', '').replace(Astro.props.path, '').slice(1)
-        )}
-      >
-        {Object.entries(filteredModules).map(([path, mod]) => (
-          <div
-            data-path={path}
-            class="h-full"
-          >
-            <Code
-              code={mod}
-              lang={(path.split('.').pop() ?? 'svelte') as any}
-              class="mt-0! mb-0! h-full rounded-none border-none"
-            />
-          </div>
-        ))}
-      </CodeWrapper>
-    )
-  }
+  {!hideCode && (
+    <CodeWrapper
+      showFile={Astro.props.showFile}
+      expanded={hidePreview || (Astro.props.expandCode ?? false)}
+      {hidePreview}
+      client:load
+      filePaths={Object.keys(filteredModules).map(relativize)}
+    >
+      {Object.entries(filteredModules).map(([path, mod]) => (
+        <div
+          data-path={relativize(path)}
+          class="h-full"
+        >
+          <Code
+            code={mod}
+            lang={(path.split('.').pop() ?? 'svelte') as any}
+            class="mt-0! mb-0! h-full rounded-none border-none"
+          />
+        </div>
+      ))}
+    </CodeWrapper>
+  )}
 </>

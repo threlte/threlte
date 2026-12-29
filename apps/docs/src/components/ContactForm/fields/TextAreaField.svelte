@@ -27,6 +27,5 @@
     name={id}
     {rows}
     {required}
-    bind:value
-  ></textarea>
+    bind:value></textarea>
 </Field>

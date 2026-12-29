@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import { MathUtils } from 'three'
+  import { MathUtils } from 'three/webgpu'
 
   interface Props {
     progress: number

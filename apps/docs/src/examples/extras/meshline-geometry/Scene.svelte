@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T } from '@threlte/core'
   import { Grid, MeshLineGeometry, MeshLineMaterial, OrbitControls } from '@threlte/extras'
   import { CatmullRomCurve3, Vector3 } from 'three'
@@ -48,7 +49,7 @@
   }}
 >
   <OrbitControls
-    autoRotate={true}
+    autoRotate={!prefersReducedMotion.current}
     autoRotateSpeed={2}
     enableDamping
     enableZoom={false}

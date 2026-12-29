@@ -3,7 +3,7 @@
   import { observe, T, useTask } from '@threlte/core'
   import { MeshLineGeometry, MeshLineMaterial } from '@threlte/extras'
   import { Collider, RigidBody, useRopeJoint } from '@threlte/rapier'
-  import { Vector3, type Object3D, type Vector3Tuple } from 'three'
+  import { CatmullRomCurve3, Vector3, type Object3D, type Vector3Tuple } from 'three'
 
   type Props = {
     segments: number
@@ -23,6 +23,15 @@
   // make new Array with segments - 1 elements
   const joints = Array.from({ length: segments - 1 }, () => {
     return useRopeJoint([0, 0, 0], [0, 0, 0], lengthBetweenSegments)
+  })
+
+  const longRangeJoints = Array.from({ length: Math.max(0, segments - 3) }, (_, offset) => {
+    const index = offset + 2
+    return {
+      index,
+      toStart: useRopeJoint([0, 0, 0], [0, 0, 0], index * lengthBetweenSegments),
+      toEnd: useRopeJoint([0, 0, 0], [0, 0, 0], (segments - 1 - index) * lengthBetweenSegments)
+    }
   })
 
   const rigidBodies = $state<RapierRigidBody[]>([])
@@ -45,14 +54,24 @@
       joint.rigidBodyB.set(rigidBodies[index + 1])
     })
 
+    longRangeJoints.forEach(({ index, toStart, toEnd }) => {
+      toStart.rigidBodyA.set(rigidBodies[0])
+      toStart.rigidBodyB.set(rigidBodies[index])
+      toEnd.rigidBodyA.set(rigidBodies[segments - 1])
+      toEnd.rigidBodyB.set(rigidBodies[index])
+    })
+
     jointsInitialized = true
   })
 
-  let points = $state(
-    Array.from({ length: segments }, () => {
-      return new Vector3(0, 0, 0)
-    })
-  )
+  const points = Array.from({ length: segments }, () => {
+    return new Vector3(0, 0, 0)
+  })
+
+  const curve = new CatmullRomCurve3(points)
+  const smoothPointCount = (segments - 1) * 4
+
+  let smoothPoints = $state.raw(curve.getPoints(smoothPointCount))
 
   useTask(() => {
     if (!jointsInitialized) return
@@ -60,7 +79,7 @@
       const obj = objects[i]
       obj?.getWorldPosition(points[i]!)
     }
-    points = [...points]
+    smoothPoints = curve.getPoints(smoothPointCount)
   })
 
   observe(
@@ -93,7 +112,7 @@
     >
       <Collider
         shape="ball"
-        args={[ballRadius]}
+        args={[Math.min(ballRadius, lengthBetweenSegments / 2)]}
       >
         <T.Object3D bind:ref={objects[i]!} />
       </Collider>
@@ -103,7 +122,7 @@
 
 <T.Mesh>
   <MeshLineGeometry
-    {points}
+    points={smoothPoints}
     shape="none"
   />
   <MeshLineMaterial

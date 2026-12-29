@@ -1,5 +1,11 @@
 # @threlte/extras
 
+## 3.2.3
+
+### Patch Changes
+
+- f386012: Fix `<Sync>` prop types referencing the uninstalled `type-fest` package
+
 ## 3.2.2
 
 ### Patch Changes

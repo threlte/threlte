@@ -71,7 +71,6 @@
     <div
       role="tablist"
       class="mt-4 flex flex-row items-center gap-2"
-      {onkeydown}
     >
       {#each panels as panel, index (index)}
         <button
@@ -89,6 +88,7 @@
               : 'text-faded hover:text-white'
           ]}
           onclick={() => (selected = index)}
+          {onkeydown}
         >
           {panel.dataset.tabName}
         </button>

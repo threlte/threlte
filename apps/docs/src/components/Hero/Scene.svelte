@@ -1,28 +1,19 @@
 <script lang="ts">
-  import type { ISheet } from '@theatre/core'
-  import { T, useThrelte } from '@threlte/core'
-  import { Float, Grid, OrbitControls, RadialGradientTexture } from '@threlte/extras'
+  import { T, useThrelte } from '@threlte/core/webgpu'
+  import { Float, Grid, OrbitControls, RadialGradientTexture } from '@threlte/extras/webgpu'
   import { SheetObject } from '@threlte/theatre'
   import AnimatableCube from './AnimatableCube.svelte'
   import AnimatableStarField from './AnimatableStarField.svelte'
   import KeyboardControls from './KeyboardControls.svelte'
   import PostProcessing from './PostProcessing.svelte'
   import ScrollSheet from './ScrollSheet.svelte'
-  import { mouseCoordsSpring, springScrollPos } from './scrollPos'
+  import { mouseCoordsSpring } from './scrollPos'
   import { debug } from './state'
   import { innerWidth } from 'svelte/reactivity/window'
 
-  let sheet = $state<ISheet>()
-
-  $effect(() => {
-    if (sheet) {
-      sheet.sequence.position = $springScrollPos * 10
-    }
-  })
-
   const { scene } = useThrelte()
 
-  let fov = $derived((innerWidth.current ?? 0 > 640) ? 35 : 40)
+  let fov = $derived((innerWidth.current ?? 0) > 640 ? 35 : 40)
 </script>
 
 <T.Group position.x={-mouseCoordsSpring.current.x * 0.6}>

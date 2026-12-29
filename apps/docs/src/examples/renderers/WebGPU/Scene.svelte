@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { T, useTask, useThrelte } from '@threlte/core/webgpu'
   import { OrbitControls } from '@threlte/extras'
   import Stats from 'three/addons/libs/stats.module.js'
@@ -103,7 +104,7 @@
   makeDefault
 >
   <OrbitControls
-    autoRotate
+    autoRotate={!prefersReducedMotion.current}
     enableZoom={false}
     autoRotateSpeed={1}
     onchange={invalidate}

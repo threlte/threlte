@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { MathUtils } from 'three'
   import { Canvas, T } from '@threlte/core'
   import Scene from './Scene.svelte'
@@ -17,7 +18,7 @@
       position.y={4}
     >
       <OrbitControls
-        autoRotate
+        autoRotate={!prefersReducedMotion.current}
         autoRotateSpeed={0.5}
         minPolarAngle={MathUtils.DEG2RAD * 65}
         maxPolarAngle={MathUtils.DEG2RAD * 85}

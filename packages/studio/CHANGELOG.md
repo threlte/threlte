@@ -1,5 +1,15 @@
 # @threlte/studio
 
+## 0.4.5
+
+### Patch Changes
+
+- 8ddf74c: Bundle only the icons Studio uses instead of all of `@mdi/js`
+- e9fd067: Remove the CommonJS build of the Vite plugin, which could not be loaded
+- 4cf3237: Remove the `index-to-position` dependency
+- e9fd067: Upgrade `magic-string` to v1
+- 8ddf74c: Upgrade `vite-dev-rpc` to v2
+
 ## 0.4.4
 
 ### Patch Changes

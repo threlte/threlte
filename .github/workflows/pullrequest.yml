@@ -47,6 +47,26 @@ jobs:
       - name: Check
         run: pnpm run check
 
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install pnpm 🔧
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: true
+
+      - name: Package 📦
+        run: pnpm run package
+
   test-core:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { T } from '@threlte/core'
   import { Grid, OrbitControls, Sky } from '../lib/index.js'
   import Gamepad from './Gamepad.svelte'

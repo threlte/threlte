@@ -2,8 +2,8 @@
   module
   lang="ts"
 >
-  import type * as AllIcons from '@mdi/js'
-  export type Icons = Exclude<keyof typeof AllIcons, "default">
+  import * as paths from './icons.js'
+  export type Icons = keyof typeof paths
 </script>
 
 <script lang="ts">
@@ -30,18 +30,16 @@
   let r = $derived(Number.isNaN(rotate) ? rotate : `${rotate}deg`)
 </script>
 
-{#await import(`@mdi/js`) then paths}
-  <svg
-    width={size}
-    height={size}
-    {viewBox}
-    style="--sx:{sx}; --sy:{sy}; --r:{r}"
-    class:spin={name === 'mdiLoading'}
-    {...rest}
-  >
-    <path d={paths[name]} />
-  </svg>
-{/await}
+<svg
+  width={size}
+  height={size}
+  {viewBox}
+  style="--sx:{sx}; --sy:{sy}; --r:{r}"
+  class:spin={name === 'mdiLoading'}
+  {...rest}
+>
+  <path d={paths[name]} />
+</svg>
 
 <style>
   svg {

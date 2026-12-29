@@ -1,12 +1,12 @@
 import { resolve } from 'path'
-import { threeMinifier } from '@yushijinhun/three-minifier-rollup'
+import adapter from '@sveltejs/adapter-auto'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
 import { playwright } from '@vitest/browser-playwright'
 
 export default defineConfig(({ mode }) => ({
-  plugins: [mode === 'test' ? svelte() : sveltekit(), { ...threeMinifier(), enforce: 'pre' }],
+  plugins: [mode === 'test' ? svelte() : sveltekit({ adapter: adapter() })],
   resolve: {
     conditions: mode === 'test' ? ['browser'] : undefined,
     alias: {

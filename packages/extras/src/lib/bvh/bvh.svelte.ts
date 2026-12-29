@@ -12,7 +12,7 @@ export const bvh = (options?: () => BVHOptions) => {
     verbose: false,
     setBoundingBox: true,
     maxDepth: 20,
-    maxLeafTris: 10,
+    targetLeafSize: 10,
     indirect: false,
     ...options?.()
   })

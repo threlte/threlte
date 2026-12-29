@@ -1,8 +1,7 @@
 import { useThrelteUserContext } from '@threlte/core'
 import { fromStore, toStore, writable, type Readable, type Writable } from 'svelte/store'
-import type { LiteralUnion } from 'type-fest'
 
-type Cursor = LiteralUnion<
+type Cursor =
   | 'alias'
   | 'all-scroll'
   | 'auto'
@@ -37,9 +36,8 @@ type Cursor = LiteralUnion<
   | 'w-resize'
   | 'wait'
   | 'zoom-in'
-  | 'zoom-out',
-  string
->
+  | 'zoom-out'
+  | (string & Record<never, never>)
 
 interface CursorInstance {
   cursor: string
