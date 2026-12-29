@@ -1,11 +1,27 @@
 import adapter from '@sveltejs/adapter-auto'
 import { sveltekit } from '@sveltejs/kit/vite'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { playwright } from '@vitest/browser-playwright'
+import { defineConfig } from 'vite'
 
-/**
- * @type {import('vite').UserConfig}
- */
-const config = {
-  plugins: [sveltekit({ adapter: adapter() })]
-}
-
-export default config
+export default defineConfig(({ mode }) => ({
+  plugins: [mode === 'test' ? svelte() : sveltekit({ adapter: adapter() })],
+  resolve: {
+    conditions: mode === 'test' ? ['browser'] : undefined
+  },
+  optimizeDeps:
+    mode === 'test'
+      ? {
+          exclude: ['@threlte/core', '@threlte/extras'],
+          entries: ['src/lib/**/*.svelte', '../extras/src/lib/index.ts']
+        }
+      : undefined,
+  test: {
+    include: ['src/**/*.{test,spec}.ts'],
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      instances: [{ browser: 'chromium' }]
+    }
+  }
+}))
