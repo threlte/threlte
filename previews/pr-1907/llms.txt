@@ -25,7 +25,6 @@ These docs describe Threlte 8, the current stable major version. Threlte 7 docs 
 
 - [Plugins](https://threlte.xyz/previews/pr-1907/docs/learn/advanced/plugins)
 - [Custom Abstractions](https://threlte.xyz/previews/pr-1907/docs/learn/advanced/custom-abstractions)
-- [TSL](https://threlte.xyz/previews/pr-1907/docs/learn/advanced/webgpu)
 
 ### More
 

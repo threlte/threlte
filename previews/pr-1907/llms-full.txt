@@ -1648,72 +1648,6 @@ type checking.
 
 ---
 
-## TSL
-
-Category: Advanced  
-URL: https://threlte.xyz/previews/pr-1907/docs/learn/advanced/webgpu
-
-A question that comes up often in Three.js development is "How do I extend materials?". External libraries such as
-[three-custom-shader-material](https://www.npmjs.com/package/three-custom-shader-material)
-use a find and replace solution to get this job done. Three.js has identified
-that it's not an ideal solution and recommends using the [Three.js Shading
-Language](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language) or
-TSL for short.
-
-TSL is written against node materials, which Threlte reaches through the
-`webgpu` export of `@threlte/core` — see
-[WebGPU](/docs/reference/core/webgpu) for setting that up.
-
-The example below is an adaptation of
-[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
-example. There are many more [TSL
-examples](https://threejs.org/examples/?q=tsl) that you can use
-or adapt for your project.
-
-<Example path="shaders/webgpu/slice" />
-
-## Nodes
-
-The material's
-[nodes](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language#nodematerial)
-can be directly assigned like any other prop on the `<T>` component.
-
-```svelte
-<T.MeshPhysicalNodeMaterial
-  {outputNode}
-  castShadowNode={Fn(() => {
-    /* ... */
-  })()}
-/>
-```
-
-Or can create the material in the script tag and use `<T>`'s `is` prop to
-attach the material.
-
-```svelte
-<script>
-  const material = new MeshPhysicalNodeMaterial()
-  material.outputNode = outputNode
-  material.castShadowNode = Fn(() => {
-    /* ... */
-  })()
-</script>
-
-<T is={material} />
-```
-
-Node materials give you the ability to modify builtin materials. In the
-sliced gear example, two nodes are modified; the `outputNode` and the
-`castShadowNode`. The `outputNode` is set up in such a way that it discards any
-fragments that are outside the permitted `startAngle` and `arcAngle`. If a
-fragment is not discarded and it is not front-facing, it is assigned the color
-in the `uColor` uniform. The material needs its `side` set to
-`THREE.DoubleSide` otherwise they will be culled if they are facing
-away from the camera. Any fragment that is discarded in the shadowNode will not
-cast shadows.
-
----
-
 ## Migration Guides
 
 Category: More  
@@ -3127,8 +3061,9 @@ The following libraries are foundational to understanding Threlte's architecture
 
 ## Shaders
 
-GLSL (Graphics Library Shader Language) is a critical part of shader programming, which is central to achieving high-quality visual effects in Threlte.
+Shaders control how geometry and materials are rendered. Depending on the renderer and material system, you can write them with GLSL (OpenGL Shading Language) or the node-based Three.js Shading Language (TSL).
 
+- [Three.js Shading Language](https://threejs.org/tsl/#welcome) - The official guide to Three.js's node-based approach to writing shaders.
 - [The Book of Shaders](https://thebookofshaders.com/) - This resource breaks down complex shader programming into bite-sized lessons. A great starting point for anyone new to shaders.
 - [Learn OpenGL](https://learnopengl.com/) - An in-depth resource for learning OpenGL and GLSL, covering topics from beginner to advanced levels. Learn OpenGL offers tutorials that are easily applicable to Threlte's context.
 
@@ -3700,8 +3635,45 @@ been rewritten in TSL, and the rest throw until they are migrated. See
 
 ## TSL
 
-Materials on WebGPU are extended with nodes rather than string shaders. See
-[TSL](/docs/learn/advanced/webgpu) for what that looks like in Threlte.
+TSL stands for Three.js Shading Language. It is a huge improvement compared to
+Three.js's previous solution. The official [TSL
+docs](https://threejs.org/tsl/#welcome) is the best place to get started. Below
+simply outlines that you can use TSL nodes in your project however suits best.
+
+The material's nodes can be directly assigned like any other prop on the `<T>`
+component.
+
+```svelte
+<T.MeshPhysicalNodeMaterial
+  {outputNode}
+  castShadowNode={Fn(() => {
+    /* ... */
+  })()}
+/>
+```
+
+Or you can create the material in the script tag and use `<T>`'s `is` prop to
+attach the material.
+
+```svelte
+<script>
+  const material = new MeshPhysicalNodeMaterial()
+  material.outputNode = outputNode
+  material.castShadowNode = Fn(() => {
+    /* ... */
+  })()
+</script>
+
+<T is={material} />
+```
+
+As another example we've adapted
+[this](https://threejs.org/examples/?q=tsl#webgpu_tsl_angular_slicing) Three.js
+example. There are many more [TSL
+examples](https://threejs.org/examples/?q=tsl) in the offical Three.js docs
+that you can use for your project.
+
+<Example path="shaders/webgpu/slice" />
 
 ---
 
@@ -15011,7 +14983,7 @@ You can override the alpha map or disable it:
 ### WebGPU
 
 There is no WebGPU implementation it isn't needed. [Node
-materials](/docs/learn/advanced/webgpu#nodes) expose `castShadowNode`, which does the same job in a single
+materials](/docs/reference/core/webgpu#nodes) expose `castShadowNode`, which does the same job in a single
 prop and gives a true fractional shadow rather than a dither pattern:
 
 ```svelte title="Scene.svelte"
@@ -17932,7 +17904,7 @@ Simply import the component and add it as a child to a mesh
 ## WebGPU
 
 There is no WebGPU implementation because it isn't needed. [Node
-materials](/docs/learn/advanced/webgpu#nodes) take the uvs as a `colorNode`:
+materials](/docs/reference/core/webgpu#nodes) take the uvs as a `colorNode`:
 
 ```svelte title="Scene.svelte"
 <script lang="ts">
