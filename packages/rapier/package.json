@@ -12,6 +12,7 @@
     "check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
+    "test": "vitest run",
     "cleanup": "node -e \"for (const p of ['node_modules','.svelte-kit','dist']) require('node:fs').rmSync(p, { recursive: true, force: true })\""
   },
   "devDependencies": {
@@ -22,11 +23,14 @@
     "@sveltejs/package": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@threlte/core": "workspace:*",
+    "@threlte/test": "catalog:",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
+    "@vitest/browser-playwright": "^5.1.2",
     "eslint": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
+    "playwright": "catalog:",
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:",
     "publint": "catalog:",
@@ -35,7 +39,8 @@
     "three": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "@dimforge/rapier3d-compat": ">=0.16",
