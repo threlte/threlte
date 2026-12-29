@@ -1,8 +1,7 @@
 import { transforms } from '@sveltejs/sv-utils'
 import { defineAddon, defineAddonOptions } from 'sv'
 
-// TODO: update caret versions when a package gets a new major release
-// (and for 0.x packages like three, @theatre and studio, when a new minor is released)
+// TODO: update caret versions when a package gets a new major release or otherwise appropriate
 const threeVersion = '^0.187.0'
 const typesThreeVersion = '^0.187.0'
 const typesWebxrVersion = '^0.5.24'
