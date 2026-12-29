@@ -2510,7 +2510,8 @@ import ManualInstallGuide from '$components/ManualInstallGuide/ManualInstallGuid
 
 ## Quick Start
 
-The fastest way to add Threlte is using the Svelte CLI `sv`
+The fastest way to add Threlte is using the Svelte CLI `sv`. Run it inside an existing Svelte or
+SvelteKit project - if you don't have one yet, create it with `npx sv create`.
 
 ```bash
 npx sv add @threlte/sv
