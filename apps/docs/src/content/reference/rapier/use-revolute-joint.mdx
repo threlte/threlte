@@ -16,7 +16,7 @@ A revolute joint is a hinge — it pins two rigid bodies together at a shared po
 <script>
   import { useRevoluteJoint, RigidBody, Collider } from '@threlte/rapier'
 
-  const { joint, rigidBodyA, rigidBodyB } = useRevoluteJoint({ x: 1 }, {}, { y: 1 })
+  const { joint, rigidBodyA, rigidBodyB } = useRevoluteJoint([1, 0, 0], [0, 0, 0], [0, 1, 0])
 </script>
 
 <RigidBody bind:rigidBody={$rigidBodyA}>
