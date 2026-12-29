@@ -16,7 +16,12 @@ A fixed joint welds two rigid bodies together, locking their relative position a
 <script>
   import { useFixedJoint, RigidBody, Collider } from '@threlte/rapier'
 
-  const { joint, rigidBodyA, rigidBodyB } = useFixedJoint({ x: 1 }, {}, { x: -1 }, {})
+  const { joint, rigidBodyA, rigidBodyB } = useFixedJoint(
+    [1, 0, 0],
+    [0, 0, 0],
+    [-1, 0, 0],
+    [0, 0, 0]
+  )
 </script>
 
 <RigidBody bind:rigidBody={$rigidBodyA}>
