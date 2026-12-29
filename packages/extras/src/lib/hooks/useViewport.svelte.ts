@@ -13,12 +13,11 @@ export interface Viewport {
   distance: number
 }
 
-const position = new Vector3()
-
 export const useViewport = (
   target?: Vector3 | Vector3Tuple
 ): Readable<Viewport> & { current: Viewport } => {
-  // Each instance needs its own target and last seen camera position
+  // Each instance needs its own scratch vector, target and last seen camera position
+  const position = new Vector3()
   const origin = new Vector3()
   const lastPosition = new Vector3()
 
