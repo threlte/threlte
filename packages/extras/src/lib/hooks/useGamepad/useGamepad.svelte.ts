@@ -642,7 +642,7 @@ export function useGamepad(options: UseGamepadOptions = {}): StandardGamepad | S
       if (id === gamepad.raw?.id) {
         gamepad.raw = null
         gamepad.connected.set(false)
-        running = false
+        // The task keeps running so it can release any held buttons and sticks.
       }
     }
 
