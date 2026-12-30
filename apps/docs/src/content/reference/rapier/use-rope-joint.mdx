@@ -15,7 +15,7 @@ distance between two bodies.
 <script>
   import { useRopeJoint, RigidBody, Collider } from '@threlte/rapier'
 
-  const { joint, rigidBodyA, rigidBodyB } = useRopeJoint({ x: 1 }, { y: 1 }, 2)
+  const { joint, rigidBodyA, rigidBodyB } = useRopeJoint([1, 0, 0], [0, 1, 0], 2)
 </script>
 
 <RigidBody bind:rigidBody={$rigidBodyA}>

@@ -16,7 +16,7 @@ A spherical joint is a ball-and-socket — it pins two rigid bodies together at 
 <script>
   import { useSphericalJoint, RigidBody, Collider } from '@threlte/rapier'
 
-  const { joint, rigidBodyA, rigidBodyB } = useSphericalJoint({ x: 1 }, { x: -1 })
+  const { joint, rigidBodyA, rigidBodyB } = useSphericalJoint([1, 0, 0], [-1, 0, 0])
 </script>
 
 <RigidBody bind:rigidBody={$rigidBodyA}>
