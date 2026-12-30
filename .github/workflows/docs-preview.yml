@@ -10,6 +10,15 @@ name: Docs Preview Deploy
 # Both `workflow_run` and `pull_request_target` always execute the version
 # of this workflow on the default branch, so a malicious PR cannot alter
 # this workflow to gain privileges. See GHSA-p368-h5pf-7fc2.
+#
+# Stale-deploy protection:
+# - `deploy` is serialized per PR branch (one pending run max, and an
+#   in-flight deploy is never cancelled mid-push), so the newest build wins.
+# - Before deploying, the run re-checks that the PR is still open, still at
+#   the built commit, and that no newer Docs Preview Build run exists.
+# - gh-pages writes go through `.github/scripts/gh-pages-sync.sh`, which
+#   rebuilds on top of origin/gh-pages and retries pushes instead of
+#   rebasing after a commit.
 
 on:
   workflow_run:
@@ -32,6 +41,10 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: docs-preview-deploy-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
     steps:
       - name: Resolve PR number from head SHA
         id: pr
@@ -45,15 +58,19 @@ jobs:
               repo: context.repo.repo,
               head,
               state: 'open',
+              per_page: 100,
             });
             const pr = prs.find((p) => p.head.sha === run.head_sha);
             if (!pr) {
-              core.setFailed(`No matching open PR for ${head}@${run.head_sha}`);
+              core.notice(`No matching open PR for ${head}@${run.head_sha}; skipping deploy`);
+              core.setOutput('skip', 'true');
               return;
             }
+            core.setOutput('skip', 'false');
             core.setOutput('number', pr.number);
 
       - name: Download preview artifact
+        if: steps.pr.outputs.skip != 'true'
         uses: actions/download-artifact@v4
         with:
           name: docs-preview
@@ -61,40 +78,100 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check build is still fresh
+        id: fresh
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const prNumber = Number('${{ steps.pr.outputs.number }}');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            core.setOutput('skip', 'false');
+
+            // 1. The PR must still be open at the commit we built.
+            const { data: pr } = await github.rest.pulls.get({
+              owner, repo, pull_number: prNumber,
+            });
+            if (pr.state !== 'open') {
+              core.notice(`PR #${prNumber} is ${pr.state}; skipping deploy`);
+              core.setOutput('skip', 'true');
+              return;
+            }
+            if (pr.head.sha !== run.head_sha) {
+              core.notice(`PR #${prNumber} head moved from ${run.head_sha} to ${pr.head.sha}; skipping stale deploy`);
+              core.setOutput('skip', 'true');
+              return;
+            }
+
+            // 2. No newer Docs Preview Build run for this branch. This also
+            //    covers a newer build that failed: deploying an older commit
+            //    after it would show stale content as if it were current.
+            const { data: runs } = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: 'docs-preview-build.yml',
+              event: 'pull_request',
+              per_page: 100,
+            });
+            const newer = runs.workflow_runs.find((r) =>
+              r.run_number > run.run_number &&
+              r.head_branch === run.head_branch &&
+              r.head_repository?.full_name === run.head_repository.full_name
+            );
+            if (newer) {
+              const state = newer.conclusion ? `${newer.status}/${newer.conclusion}` : newer.status;
+              core.notice(`Newer Docs Preview Build run #${newer.run_number} (${state}) exists for ${run.head_branch}; skipping deploy of run #${run.run_number}`);
+              core.setOutput('skip', 'true');
+              return;
+            }
+
+      - name: Checkout workflow scripts
+        if: steps.pr.outputs.skip != 'true' && steps.fresh.outputs.skip != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: workflow
+
       - name: Checkout gh-pages
+        if: steps.pr.outputs.skip != 'true' && steps.fresh.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: gh-pages
 
       - name: Deploy preview
+        if: steps.pr.outputs.skip != 'true' && steps.fresh.outputs.skip != 'true'
+        working-directory: gh-pages
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
-        run: |
-          cd gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          rm -rf "previews/pr-$PR_NUMBER"
-          mkdir -p "previews/pr-$PR_NUMBER"
-          cp -r ../dist/* "previews/pr-$PR_NUMBER/"
-
-          git add -A
-          git diff --staged --quiet || git commit -m "Deploy preview for PR #$PR_NUMBER"
-          git pull --rebase
-          git push
+        run: bash ../workflow/.github/scripts/gh-pages-sync.sh deploy "$PR_NUMBER" "$GITHUB_WORKSPACE/dist"
 
       - name: Comment preview URL
+        if: steps.pr.outputs.skip != 'true' && steps.fresh.outputs.skip != 'true'
         uses: actions/github-script@v7
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
         with:
           script: |
             const prNumber = Number(process.env.PR_NUMBER);
+            const deployedSha = process.env.DEPLOYED_SHA;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const previewUrl = `https://threlte.xyz/previews/pr-${prNumber}/`;
-            const body = `📖 Docs preview deployed to: ${previewUrl}\n\nLast updated: <relative-time datetime="${new Date().toISOString()}">${new Date().toISOString()}</relative-time>`;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner, repo, pull_number: prNumber,
+            });
+            const short = (sha) => sha.slice(0, 7);
+            let commitLine = `Deployed commit: \`${short(deployedSha)}\``;
+            if (pr.head.sha !== deployedSha) {
+              commitLine += ` (PR head has since moved to \`${short(pr.head.sha)}\`)`;
+            }
+
+            const body = `📖 Docs preview deployed to: ${previewUrl}\n\n${commitLine}`;
 
             // Delete previous preview comment so the new one appears at the bottom
             const comments = await github.rest.issues.listComments({
@@ -118,22 +195,22 @@ jobs:
       github.event_name == 'pull_request_target' &&
       github.event.action == 'closed'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
+      - name: Checkout workflow scripts
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: workflow
+
       - name: Checkout gh-pages
         uses: actions/checkout@v4
         with:
           ref: gh-pages
+          path: gh-pages
 
       - name: Remove preview
+        working-directory: gh-pages
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          rm -rf "previews/pr-$PR_NUMBER"
-
-          git add -A
-          git diff --staged --quiet || git commit -m "Remove preview for PR #$PR_NUMBER"
-          git pull --rebase
-          git push
+        run: bash ../workflow/.github/scripts/gh-pages-sync.sh remove "$PR_NUMBER"
