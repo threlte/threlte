@@ -6189,7 +6189,7 @@ The state of a project edited in the [\<Studio\>](./studio) is saved in your bro
 
 ```svelte
 <script>
-  import { Project, Sheet, SheetObject } from '@threlte/theatre'
+  import { Project, Sheet, SheetObject, Sequence } from '@threlte/theatre'
   import state from './state.json'
 </script>
 
@@ -6202,11 +6202,10 @@ The state of a project edited in the [\<Studio\>](./studio) is saved in your bro
   config={{ state }}
   name="Project A"
 >
-  <Sheet
-    name="Sheet A"
-    autoplay
-  >
-    <SheetObject key="ObjectA" />
+  <Sheet name="Sheet A">
+    <Sequence autoplay>
+      <SheetObject key="ObjectA" />
+    </Sequence>
   </Sheet>
 </Project>
 ```
@@ -6649,7 +6648,7 @@ To get started, import and call the plugin in a component within your app.
 ```svelte
 <script>
   import { pointerControls } from '@threlte/xr'
-  pointerControls('left' | 'right')
+  pointerControls('right') // or 'left'
 </script>
 ```
 
@@ -6792,7 +6791,7 @@ The `teleportControls` plugin creates teleportation controls similar to many nat
 ```svelte
 <script>
   import { teleportControls } from '@threlte/xr'
-  teleportControls('left' | 'right')
+  teleportControls('right') // or 'left'
 </script>
 ```
 
