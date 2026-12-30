@@ -46,7 +46,7 @@ The state of a project edited in the [\<Studio\>](./studio) is saved in your bro
 
 ```svelte
 <script>
-  import { Project, Sheet, SheetObject } from '@threlte/theatre'
+  import { Project, Sheet, SheetObject, Sequence } from '@threlte/theatre'
   import state from './state.json'
 </script>
 
@@ -59,11 +59,10 @@ The state of a project edited in the [\<Studio\>](./studio) is saved in your bro
   config={{ state }}
   name="Project A"
 >
-  <Sheet
-    name="Sheet A"
-    autoplay
-  >
-    <SheetObject key="ObjectA" />
+  <Sheet name="Sheet A">
+    <Sequence autoplay>
+      <SheetObject key="ObjectA" />
+    </Sequence>
   </Sheet>
 </Project>
 ```
