@@ -70,10 +70,18 @@ jobs:
       - name: Deploy preview
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Remove previews of PRs that are no longer open. List the PRs after the
+          # checkout, so a preview deployed in the meantime is never removed.
+          open_prs=$(gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 1000 --json number --jq '.[].number')
+          for dir in previews/pr-*; do
+            grep -qx "${dir#previews/pr-}" <<< "$open_prs" || rm -rf "$dir"
+          done
 
           rm -rf "previews/pr-$PR_NUMBER"
           mkdir -p "previews/pr-$PR_NUMBER"
