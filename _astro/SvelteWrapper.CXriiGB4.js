@@ -29,7 +29,7 @@ import{Ft as he,Pt as q,X as W,Yt as g,Zt as O,bn as Y,d as R,it as l,rn as ge,t
     "svelte-check": "*",
     "three": "*",
     "tslib": "*",
-    "typescript": "*",
+    "typescript": "^6.0.0",
     "vite": "*"
   }
 }
