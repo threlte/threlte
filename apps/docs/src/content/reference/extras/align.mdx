@@ -52,7 +52,11 @@ You can also specify a number between -1 and 1 to align the objects on a respect
 </script>
 
 <!-- Align left on the x-axis, ignore the y- and z-axes -->
-<Align x={-1} y={false} z={false}>
+<Align
+  x={-1}
+  y={false}
+  z={false}
+>
   <T.Mesh position={[-1, 0, 0]}>
     <T.BoxGeometry />
     <T.MeshBasicMaterial />

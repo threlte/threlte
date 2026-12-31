@@ -121,7 +121,10 @@ XR sessions have to be requested actively and you might want to show contents to
   <Controller right />
 
   {#snippet fallback()}
-    <T.PerspectiveCamera makeDefault position.z={5}>
+    <T.PerspectiveCamera
+      makeDefault
+      position.z={5}
+    >
       <OrbitControls />
     </T.PerspectiveCamera>
   {/snippet}

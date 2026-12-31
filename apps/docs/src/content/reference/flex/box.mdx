@@ -151,7 +151,10 @@ To trigger a [layout reflow](/docs/reference/flex/flex#layout-reflow), you can u
 
 <Box>
   {#snippet children({ reflow })}
-    <Text text="Hello World" onsync={reflow} />
+    <Text
+      text="Hello World"
+      onsync={reflow}
+    />
   {/snippet}
 </Box>
 ```
