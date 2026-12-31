@@ -147,11 +147,10 @@ that is executed on every frame. The delta time is passed as the first argument
 to make animations frame rate independent.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
-  import { Mesh } from 'svelte-three'
 
-  let mesh = $state.raw<Mesh>()
+  let mesh = $state.raw()
 
   useTask((delta) => {
     if (!mesh) return
