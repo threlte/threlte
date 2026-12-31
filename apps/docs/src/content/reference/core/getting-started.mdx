@@ -20,7 +20,7 @@ Every Threlte application must be wrapped in a [`<Canvas>` component](/docs/refe
 for creating `THREE.WebGLRenderer` and providing a state for every child component.
 
 ```svelte title="App.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import Scene from './Scene.svelte'
 </script>
@@ -34,7 +34,7 @@ The main building block of a Threlte application is the [`<T>` component](/docs/
 any Three.js object available in the `THREE` namespace.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
 </script>
 

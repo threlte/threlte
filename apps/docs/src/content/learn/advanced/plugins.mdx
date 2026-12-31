@@ -216,7 +216,7 @@ const bvhRaycasting = () => {
 Implementing this plugin in your scene looks like this.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import bvhRaycasting from './plugins/bvhRaycasting.svelte'
 
@@ -280,7 +280,7 @@ The prop `lookAt` is now available on the `<T>` component and is typed as
 `[number, number, number] | undefined`.
 
 ```svelte title="Svelte.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
 </script>
 

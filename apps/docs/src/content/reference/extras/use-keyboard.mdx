@@ -14,7 +14,7 @@ like [`Input.is_action_just_pressed()`](https://docs.godotengine.org/en/stable/c
 <Example path="extras/use-keyboard" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useKeyboard } from '@threlte/extras'
 
@@ -53,7 +53,7 @@ The `KeyState` object is stable — calling `keyboard.key('Space')` always retur
 same object reference, so you can store it:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useKeyboard } from '@threlte/extras'
 
@@ -77,7 +77,7 @@ same object reference, so you can store it:
 or in `$derived` expressions without a game loop:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()
@@ -93,7 +93,7 @@ For immediate (non-polling) reactions, use `on()`. Events fire as soon as the br
 delivers them, before frame processing.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()

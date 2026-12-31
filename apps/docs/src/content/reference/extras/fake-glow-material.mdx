@@ -25,7 +25,7 @@ which displays a glowing outline around a mesh using a custom shader, instead of
 ### Basic Example
 
 ```svelte title="FakeGlowMaterial.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { FakeGlowMaterial } from '@threlte/extras'
 </script>
@@ -42,7 +42,7 @@ The mesh must also be smooth enough that glsl can calculate the normals properly
 For sharp meshes like a cube, you can use a sphere to simulate the glow, instead of a copy of the cube.
 
 ```svelte title="FakeGlowMaterialCube.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { FakeGlowMaterial } from '@threlte/extras'
 </script>

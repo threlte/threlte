@@ -14,7 +14,7 @@ button — just like [`useKeyboard`](/docs/reference/extras/use-keyboard).
 <Example path="extras/use-gamepad" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useGamepad } from '@threlte/extras'
 
@@ -88,7 +88,7 @@ Button and stick properties are reactive, so you can use them directly in your
 template or in `$derived` expressions:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()
@@ -105,7 +105,7 @@ template or in `$derived` expressions:
 Event listeners can be attached to individual buttons, sticks, or the gamepad itself.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()
@@ -186,7 +186,7 @@ The `connected` property is a `currentWritable` that updates when a gamepad
 connects or disconnects.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()

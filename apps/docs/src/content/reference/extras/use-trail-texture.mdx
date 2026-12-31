@@ -15,7 +15,7 @@ A hook that creates a canvas-based trail texture driven by pointer movement. The
 Pass the returned `onPointerMove` handler to a mesh and use the `texture` as a displacement map:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useTrailTexture, interactivity } from '@threlte/extras'
 
@@ -45,7 +45,7 @@ Use `setTrail` to drive the trail from any source, not just pointer events.
 <Example path="extras/use-trail-texture/programmatic" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useTrailTexture } from '@threlte/extras'
 

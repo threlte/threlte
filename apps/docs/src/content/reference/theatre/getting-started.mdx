@@ -35,7 +35,7 @@ To get started quickly, encapsulate your whole scene in the component [`<Theatre
 </Tip>
 
 ```svelte title=App.svelte {3,8,10}+
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { Theatre } from '@threlte/theatre'
   import Scene from './Scene.svelte'
@@ -56,7 +56,7 @@ In your Scene, add the component `<SheetObject>` as a parent of any component yo
 </Tip>
 
 ```svelte title=Scene.svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { OrbitControls } from '@threlte/extras'
   import { SheetObject } from '@threlte/theatre'
