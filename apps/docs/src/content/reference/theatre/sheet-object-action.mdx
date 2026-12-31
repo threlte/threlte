@@ -31,7 +31,7 @@ This hook must be initialized inside a child component of `<Sheet>`:
 	use:sheetObjectAction={{
 		key: 'foo',
 		props: { width: 230 },
-		callback: {node, { width }} => {
+		callback: (node, { width }) => {
 			node.style.width = `${width}px`;
 		}
 	}}
