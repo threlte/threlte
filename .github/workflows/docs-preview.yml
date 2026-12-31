@@ -2,23 +2,18 @@ name: Docs Preview Deploy
 
 # Privileged half of the docs preview pipeline. Triggered by `workflow_run`
 # after Docs Preview Build completes; downloads the built artifact and
-# deploys it to gh-pages without ever executing PR code. Cleanup runs on
-# `pull_request_target` closed events, which is safe because cleanup only
-# manipulates the gh-pages branch using the integer PR number from the
-# trusted base-repo event payload — it never checks out PR code.
+# deploys it to gh-pages without ever executing PR code. Previews of PRs
+# that are no longer open are pruned in the same job, so no close event
+# trigger (and no `pull_request_target`) is needed.
 #
-# Both `workflow_run` and `pull_request_target` always execute the version
-# of this workflow on the default branch, so a malicious PR cannot alter
-# this workflow to gain privileges. See GHSA-p368-h5pf-7fc2.
+# `workflow_run` always executes the version of this workflow on the default
+# branch, so a malicious PR cannot alter this workflow to gain privileges.
+# See GHSA-p368-h5pf-7fc2.
 
 on:
   workflow_run:
     workflows: [Docs Preview Build]
     types: [completed]
-  pull_request_target:
-    branches:
-      - main
-    types: [closed]
 
 permissions:
   contents: write
@@ -79,6 +74,9 @@ jobs:
           # Remove previews of PRs that are no longer open. List the PRs after the
           # checkout, so a preview deployed in the meantime is never removed.
           open_prs=$(gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 1000 --json number --jq '.[].number')
+          # An empty list would delete every preview, including the one being
+          # deployed, so treat it as an error and leave gh-pages untouched.
+          [ -n "$open_prs" ] || { echo "Open PR list is empty; refusing to prune previews" >&2; exit 1; }
           for dir in previews/pr-*; do
             grep -qx "${dir#previews/pr-}" <<< "$open_prs" || rm -rf "$dir"
           done
@@ -120,28 +118,3 @@ jobs:
             await github.rest.issues.createComment({
               owner, repo, issue_number: prNumber, body
             });
-
-  cleanup:
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout gh-pages
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-
-      - name: Remove preview
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          rm -rf "previews/pr-$PR_NUMBER"
-
-          git add -A
-          git diff --staged --quiet || git commit -m "Remove preview for PR #$PR_NUMBER"
-          git pull --rebase
-          git push
