@@ -4671,7 +4671,10 @@ XR sessions have to be requested actively and you might want to show contents to
   <Controller right />
 
   {#snippet fallback()}
-    <T.PerspectiveCamera makeDefault position.z={5}>
+    <T.PerspectiveCamera
+      makeDefault
+      position.z={5}
+    >
       <OrbitControls />
     </T.PerspectiveCamera>
   {/snippet}
@@ -5980,7 +5983,10 @@ To trigger a [layout reflow](/docs/reference/flex/flex#layout-reflow), you can u
 
 <Box>
   {#snippet children({ reflow })}
-    <Text text="Hello World" onsync={reflow} />
+    <Text
+      text="Hello World"
+      onsync={reflow}
+    />
   {/snippet}
 </Box>
 ```
@@ -8445,7 +8451,6 @@ The `createSheetObjectAction` hook allows you to animate DOM elements through a 
 This hook must be initialized inside a child component of `<Sheet>`:
 
 ```svelte
-// Scene.svelte
 <script>
   import { createSheetObjectAction, useSequence } from '@threlte/theatre'
 
@@ -8453,15 +8458,15 @@ This hook must be initialized inside a child component of `<Sheet>`:
 </script>
 
 <div
-	use:sheetObjectAction={{
-		key: 'foo',
-		props: { width: 230 },
-		callback: (node, { width }) => {
-			node.style.width = `${width}px`;
-		}
-	}}
+  use:sheetObjectAction={{
+    key: 'foo',
+    props: { width: 230 },
+    callback: (node, { width }) => {
+      node.style.width = `${width}px`
+    }
+  }}
 >
-	I Am Animated!
+  I Am Animated!
 </div>
 ```
 
@@ -10741,7 +10746,11 @@ You can also specify a number between -1 and 1 to align the objects on a respect
 </script>
 
 <!-- Align left on the x-axis, ignore the y- and z-axes -->
-<Align x={-1} y={false} z={false}>
+<Align
+  x={-1}
+  y={false}
+  z={false}
+>
   <T.Mesh position={[-1, 0, 0]}>
     <T.BoxGeometry />
     <T.MeshBasicMaterial />
@@ -13092,7 +13101,10 @@ Load a gltf file with the [`useGltf`](/docs/reference/extras/use-gltf) hook and 
   -->
   <InstancedMeshes meshes={$gltf.nodes}>
     {#snippet children({ components: { Cube } })}
-      <Cube position.y={2} position.x={-1} />
+      <Cube
+        position.y={2}
+        position.x={-1}
+      />
     {/snippet}
   </InstancedMeshes>
 {/if}
@@ -13118,7 +13130,7 @@ If you don't want to use the `useGltf` hook, you can also pass an array of `THRE
   const meshes = [
     new Mesh(new BoxGeometry(), new MeshStandardMaterial()), // MeshA
     new Mesh(new SphereGeometry(), new MeshStandardMaterial()), // MeshB
-    new Mesh(new PlaneGeometry(), new MeshStandardMaterial())  // MeshC
+    new Mesh(new PlaneGeometry(), new MeshStandardMaterial()) // MeshC
   ]
 </script>
 
@@ -13127,11 +13139,17 @@ If you don't want to use the `useGltf` hook, you can also pass an array of `THRE
     to access the components <MeshA>,
     <MeshB> and <MeshC>
   -->
-<InstancedMeshes meshes={meshes}>
+<InstancedMeshes {meshes}>
   {#snippet children({ components: [MeshA, MeshB, MeshC] })}
-    <MeshA position.y={2} position.x={-1} />
+    <MeshA
+      position.y={2}
+      position.x={-1}
+    />
     <MeshB position.y={-2} />
-    <MeshC position.y={0} position.x={1} />
+    <MeshC
+      position.y={0}
+      position.x={1}
+    />
   {/snippet}
 </InstancedMeshes>
 ```
