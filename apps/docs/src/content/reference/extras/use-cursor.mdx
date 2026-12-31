@@ -39,7 +39,7 @@ Provide arguments to determine the cursor style. The defaults are`'pointer'` for
 
 ### Renaming Event Handlers
 
-You can rename the event handlers to resolve naming conflicts. Additionally Svelte allows binding multiple event handlers to the same event:
+You can rename the event handlers to resolve naming conflicts. Svelte does not allow the same attribute twice on an element, so to run two handlers for one event, call both from a single function:
 
 ```svelte
 <script lang="ts">
@@ -58,8 +58,14 @@ You can rename the event handlers to resolve naming conflicts. Additionally Svel
 </script>
 
 <T.Mesh
-  onpointerenter={cursorEnter}
-  onpointerenter={onPointerEnter}
+  onpointerenter={() => {
+    cursorEnter()
+    onPointerEnter()
+  }}
+  onpointerleave={() => {
+    cursorLeave()
+    onPointerLeave()
+  }}
   geometry={new BoxGeometry()}
   material={new MeshBasicMaterial()}
 />

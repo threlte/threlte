@@ -70,7 +70,7 @@ In the example above, the fox model is much larger than the duck and flower mode
 You can manually trigger a resize by calling the `resize` export.
 
 ```svelte title="Scene.svelte"
-<script>
+<script lang="ts">
   import { Resize } from '@threlte/extras'
 
   let ref = $state<Resize>()
