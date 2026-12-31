@@ -37,13 +37,12 @@ The camera is positioned at the origin and the mesh is positioned down the z-axi
 To get the cursor position we use Threlte's [interactivity](/docs/reference/extras/interactivity) plugin. The event object that is passed to the `onpointermove` callback has a point property which tells you where the cursor position was when the event was triggered. The cursor position is updated and sent into the `<CursorLine>` component as a prop.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { interactivity } from '@threlte/extras'
   import { Spring } from 'svelte/motion'
-  import type { Vector3Tuple } from 'three'
 
-  const cursorPosition = new Spring<Vector3Tuple>([0, 0, 0])
+  const cursorPosition = new Spring([0, 0, 0])
   interactivity()
 </script>
 

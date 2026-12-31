@@ -326,6 +326,8 @@ to clone the bone hierarchy per instance while still sharing geometry and
 materials from the cache:
 
 ```svelte
+{#await}
+ <!-- ... -->
 {:then gltf}
   {@const clonedNodes = cloneScene(gltf.scene)}
   <T is={clonedNodes.Hips} />
@@ -334,7 +336,7 @@ materials from the cache:
     material={gltf.materials.Skin}
     skeleton={clonedNodes.Body.skeleton}
   />
-{/then}
+{/await}
 ```
 
 This gives each component instance its own skeleton and bones, while geometry and

@@ -21,7 +21,7 @@ This hook must be initialized inside a child component of `<Sheet>`:
 
 ```svelte
 // Scene.svelte
-<script lang="ts">
+<script>
   import { createSheetObjectAction, useSequence } from '@threlte/theatre'
 
   const sheetObjectAction = createSheetObjectAction()
@@ -43,7 +43,7 @@ This hook must be initialized inside a child component of `<Sheet>`:
 Where the parent component looks something like this:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Project, Sheet, Sequence, Studio } from '@threlte/theatre'
 
   import Scene from './Scene.svelte'
