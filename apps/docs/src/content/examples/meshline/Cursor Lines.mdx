@@ -38,13 +38,18 @@ To get the cursor position we use Threlte's [interactivity](/docs/reference/extr
 
 ```svelte
 <script lang="ts">
+  import { T } from '@threlte/core'
+  import { interactivity } from '@threlte/extras'
+  import { Spring } from 'svelte/motion'
+  import type { Vector3Tuple } from 'three'
+
   const cursorPosition = new Spring<Vector3Tuple>([0, 0, 0])
   interactivity()
 </script>
 
 <T.Mesh
   onpointermove={(event) => {
-    cursorPosition = event.point.toArray()
+    cursorPosition.target = event.point.toArray()
   }}
 >
   <!-- ...  -->
