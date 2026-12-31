@@ -38,7 +38,10 @@ avoid duplicating the work, since we're running two renderers. To do that, we're
 adding a task that runs right _before_ Threlte's `autoRenderTask`.
 
 ```svelte title="Scene.svelte"
-<script>
+<script lang="ts">
+  import { useTask, useThrelte } from '@threlte/core'
+  import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js'
+
   const { scene, size, autoRenderTask, camera } = useThrelte()
 
   // Set up the CSS2DRenderer to run in a div placed atop the <Canvas>
