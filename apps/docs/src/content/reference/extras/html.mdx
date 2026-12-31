@@ -36,7 +36,7 @@ whereabouts automatically.
 ## Basic example
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -50,7 +50,7 @@ whereabouts automatically.
 `transform` applies matrix3d transformations.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -64,7 +64,7 @@ whereabouts automatically.
 `<Html>` can be occluded behind geometry using the occlude `occlude` property.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -101,10 +101,10 @@ Use the property `occlude` and bind to the event `visibilitychange` to
 implement a custom hide/show behaviour.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
-  const onVisibilityChange = (isVisible: boolean) => {
+  const onVisibilityChange = (isVisible) => {
     console.log(isVisible)
   }
 </script>
@@ -129,7 +129,7 @@ Use the property `sprite` in `transform` mode to render the contents of
 `<HTML>` as a sprite.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -146,7 +146,7 @@ Use the property `sprite` in `transform` mode to render the contents of
 Add a -50%/-50% css transform with `center` when _not_ in `transform` mode.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -162,7 +162,7 @@ another `HTMLElement`. By default the contents are mounted as a sibling to the
 rendering `<canvas>`.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -182,10 +182,10 @@ set `autoRender` back to `true`.
 render based on your needs.
 
 ```svelte title="manually-rendering.svelte"
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
-  let html = $state<HTML>()
+  let html = $state()
 
   $effect(() => {
     html?.render()
@@ -201,7 +201,7 @@ render based on your needs.
 ```
 
 ```svelte title="toggle-rendering.svelte"
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
   // turn this on and off in accordance with your application

@@ -39,7 +39,7 @@ accessor whose `current` is the instance registered by the nearest
 `<CameraControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="FrameButton.svelte"
-<script lang="ts">
+<script>
   import { useCameraControls } from '@threlte/extras'
 
   const controls = useCameraControls()
@@ -53,10 +53,10 @@ accessor whose `current` is the instance registered by the nearest
 ### Basic Example
 
 ```svelte title="CameraControls.svelte"
-<script lang="ts">
-  import { CameraControls, type CameraControlsRef } from '@threlte/extras'
+<script>
+  import { CameraControls } from '@threlte/extras'
 
-  let controls = $state<CameraControlsRef>()
+  let controls = $state()
 
   $effect.pre(() => {
     controls?.truck(1, 0, true)

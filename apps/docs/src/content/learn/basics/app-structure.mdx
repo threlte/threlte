@@ -98,19 +98,15 @@ content to a global `<Canvas>`. For that, let's first create a component that
 renders portal content:
 
 ```svelte title="src/lib/components/CanvasPortalTarget.svelte"
-<script
-  lang="ts"
-  module
->
-  import type { Snippet } from 'svelte'
+<script module>
   import { SvelteSet } from 'svelte/reactivity'
-  let snippets = new SvelteSet<Snippet>()
+  let snippets = new SvelteSet()
 
-  export const addCanvasPortalSnippet = (snippet: Snippet) => {
+  export const addCanvasPortalSnippet = (snippet) => {
     snippets.add(snippet)
   }
 
-  export const removeCanvasPortalSnippet = (snippet: Snippet) => {
+  export const removeCanvasPortalSnippet = (snippet) => {
     snippets.delete(snippet)
   }
 </script>
@@ -123,12 +119,11 @@ renders portal content:
 Then implement this component in the root +layout.svelte component:
 
 ```svelte title="src/routes/+layout.svelte"
-<script lang="ts">
+<script>
   import CanvasPortalTarget from '$lib/components/CanvasPortalTarget.svelte'
   import { Canvas } from '@threlte/core'
-  import type { Snippet } from 'svelte'
 
-  let { children }: { children: Snippet } = $props()
+  let { children } = $props()
 </script>
 
 <div>
@@ -154,14 +149,14 @@ All we need is another component that we can utilize to easily portal 3D content
 into the global canvas:
 
 ```svelte title="src/lib/components/CanvasPortal.svelte"
-<script lang="ts">
+<script>
   import {
     addCanvasPortalSnippet,
     removeCanvasPortalSnippet
   } from '$lib/components/CanvasPortalTarget.svelte'
-  import { onDestroy, type Snippet } from 'svelte'
+  import { onDestroy } from 'svelte'
 
-  let { children }: { children: Snippet } = $props()
+  let { children } = $props()
 
   addCanvasPortalSnippet(children)
 
@@ -176,7 +171,7 @@ anywhere in our app all while using regular DOM elements alongside our 3D
 content:
 
 ```svelte title="src/routes/+page.svelte"
-<script lang="ts">
+<script>
   import CanvasPortal from '$lib/components/CanvasPortal.svelte'
   import { T } from '@threlte/core'
 </script>

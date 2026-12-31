@@ -52,10 +52,15 @@ You can also specify a number between -1 and 1 to align the objects on a respect
 </script>
 
 <!-- Align left on the x-axis, ignore the y- and z-axes -->
-<Align x={-1} y={false} z={false}>
+<Align
+  x={-1}
+  y={false}
+  z={false}
+>
   <T.Mesh position={[-1, 0, 0]}>
     <T.BoxGeometry />
     <T.MeshBasicMaterial />
+  </T.Mesh>
 
   <T.Mesh position={[1, 0, -2]}>
     <T.BoxGeometry args={[1, 5, 2]} />
@@ -80,6 +85,7 @@ By default, the component `<Align>` will calculate the bounding box and align it
   <T.Mesh position={[-1, 0, 0]}>
     <T.BoxGeometry />
     <T.MeshBasicMaterial />
+  </T.Mesh>
 
   {#if showOtherCube}
     <T.Mesh position={[1, 0, -2]}>

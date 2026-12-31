@@ -39,10 +39,13 @@ adding a task that runs right _before_ Threlte's `autoRenderTask`.
 
 ```svelte title="Scene.svelte"
 <script>
+  import { useTask, useThrelte } from '@threlte/core'
+  import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js'
+
   const { scene, size, autoRenderTask, camera } = useThrelte()
 
   // Set up the CSS2DRenderer to run in a div placed atop the <Canvas>
-  const element = document.querySelector('#css-renderer-target') as HTMLElement
+  const element = document.querySelector('#css-renderer-target')
   const cssRenderer = new CSS2DRenderer({ element })
   $effect(() => {
     cssRenderer.setSize($size.width, $size.height)

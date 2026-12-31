@@ -34,7 +34,7 @@ Let's have a look at a simple component that loads a model with the hook `useGlt
 </script>
 
 {#await gltf then { scene }}
-  <T is={scene}>
+  <T is={scene} />
 {/await}
 ```
 
@@ -50,7 +50,7 @@ We can make that component _suspense-ready_ by using the hook `useSuspense` and 
 </script>
 
 {#await gltf then { scene }}
-  <T is={scene}>
+  <T is={scene} />
 {/await}
 ```
 
@@ -134,7 +134,7 @@ The `<Suspense>` component is a great tool to improve the user experience of you
 </script>
 
 {#await gltf then { scene }}
-  <T is={scene}>
+  <T is={scene} />
 {/await}
 ```
 

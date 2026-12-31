@@ -20,30 +20,29 @@ The `createSheetObjectAction` hook allows you to animate DOM elements through a 
 This hook must be initialized inside a child component of `<Sheet>`:
 
 ```svelte
-// Scene.svelte
-<script lang="ts">
+<script>
   import { createSheetObjectAction, useSequence } from '@threlte/theatre'
 
   const sheetObjectAction = createSheetObjectAction()
 </script>
 
 <div
-	use:sheetObjectAction={{
-		key: 'foo',
-		props: { width: 230 },
-		callback: {node, { width }} => {
-			node.style.width = `${width}px`;
-		}
-	}}
+  use:sheetObjectAction={{
+    key: 'foo',
+    props: { width: 230 },
+    callback: (node, { width }) => {
+      node.style.width = `${width}px`
+    }
+  }}
 >
-	I Am Animated!
+  I Am Animated!
 </div>
 ```
 
 Where the parent component looks something like this:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Project, Sheet, Sequence, Studio } from '@threlte/theatre'
 
   import Scene from './Scene.svelte'

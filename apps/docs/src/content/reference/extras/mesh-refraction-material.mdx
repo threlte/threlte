@@ -37,7 +37,7 @@ component](https://github.com/pmndrs/drei#meshrefractionmaterial), a convincing 
 You can either pass in a texture to use as the environment:
 
 ```svelte title="RefractionWithTexture.svelte"
-<script lang="ts">
+<script>
   import { T, useLoader } from '@threlte/core'
   import { MeshRefractionMaterial } from '@threlte/extras'
   import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
@@ -56,13 +56,13 @@ You can either pass in a texture to use as the environment:
 or you can use a cube camera to generate the environment:
 
 ```svelte title="RefractionWithCubeCamera.svelte"
-<script lang="ts">
+<script>
   import { T, useThrelte, useTask } from '@threlte/core'
   import { MeshRefractionMaterial } from '@threlte/extras'
   import { WebGLCubeRenderTarget, CubeCamera } from 'three'
 
-  let renderTarget: WebGLCubeRenderTarget = new WebGLCubeRenderTarget(128)
-  let cubeCamera: CubeCamera = new CubeCamera(0.1, 100, renderTarget)
+  let renderTarget = new WebGLCubeRenderTarget(128)
+  let cubeCamera = new CubeCamera(0.1, 100, renderTarget)
 
   const { scene, renderer } = useThrelte()
 

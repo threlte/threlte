@@ -21,7 +21,7 @@ Convenience hook that wraps `THREE.DefaultLoadingManager`.
 You can use and place this hook anywhere. Typically you would use this hook outside of your `<Canvas>` component to show a loading indicator in your DOM.
 
 ```svelte
-<script lang="ts">
+<script>
   // `useProgress` returns readable stores
   const {
     active, // Readable<boolean> – if the DefaultLoadingManager is active

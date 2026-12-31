@@ -16,12 +16,12 @@ zones, and look-ahead.
 <Example path="extras/use-follow" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { Group } from 'three'
   import { T } from '@threlte/core'
-  import { CameraControls, useFollow, type CameraControlsRef } from '@threlte/extras'
+  import { CameraControls, useFollow } from '@threlte/extras'
 
-  let controls = $state.raw<CameraControlsRef>()
+  let controls = $state.raw()
 
   let character = new Group()
 
@@ -268,18 +268,12 @@ vector into a world-space direction aligned with the camera's horizontal
 basis.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Vector3, Group } from 'three'
   import { T, useTask } from '@threlte/core'
-  import {
-    CameraControls,
-    useFollow,
-    useInputMap,
-    useKeyboard,
-    type CameraControlsRef
-  } from '@threlte/extras'
+  import { CameraControls, useFollow, useInputMap, useKeyboard } from '@threlte/extras'
 
-  let controls = $state.raw<CameraControlsRef>()
+  let controls = $state.raw()
 
   let character = new Group()
 
@@ -358,9 +352,8 @@ limits you allow.
 it. Pass the obstacles as `colliderMeshes`:
 
 ```svelte
-<script lang="ts">
-  import type { Mesh } from 'three'
-  let walls = $state<Mesh[]>([])
+<script>
+  let walls = $state([])
 </script>
 
 <CameraControls

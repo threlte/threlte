@@ -63,7 +63,7 @@ accessor whose `current` is the instance registered by the nearest
 `<TrackballControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="ResetButton.svelte"
-<script lang="ts">
+<script>
   import { useTrackballControls } from '@threlte/extras'
 
   const controls = useTrackballControls()

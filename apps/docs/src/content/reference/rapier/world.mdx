@@ -34,7 +34,7 @@ This component provides the basic physics context and loads [rapier](https://rap
 A typical structure of a physics-enabled wrapper component might look like this:
 
 ```svelte title="Wrapper.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { World } from '@threlte/rapier'
   import Scene from './Scene.svelte'
@@ -55,7 +55,7 @@ This structure ensures that all components inside the component `<Scene>` have a
 [rapier](https://rapier.rs/) is a Rust-based physics engine and as such bundled and used as a WASM module. If loading of rapier fails for any reason, a slot with the name `fallback` is mounted to e.g. display a fallback scene without physics.
 
 ```svelte title="Wrapper.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { World } from '@threlte/rapier'
   import Scene from './Scene.svelte'

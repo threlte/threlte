@@ -14,7 +14,7 @@ game logic from specific input devices.
 <Example path="extras/use-input-map" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useInputMap, useKeyboard, useGamepad } from '@threlte/extras'
 
@@ -53,7 +53,7 @@ The definitions are passed as a function, so you can reactively update bindings 
 runtime — for example, when the user remaps controls in a settings screen:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useInputMap, useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()
@@ -248,7 +248,7 @@ useTask(
 If you don't need gamepad support, just use `key()` bindings:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
   import { useInputMap, useKeyboard } from '@threlte/extras'
 

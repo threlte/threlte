@@ -22,9 +22,9 @@ The plugin can be configured by passing a function that returns an object or `$s
 The following options are available and will be set for every Three.js object.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
-  import { bvh, interactivity, BVHSplitStrategy, type BVHOptions } from '@threlte/extras'
+  import { bvh, interactivity, BVHSplitStrategy } from '@threlte/extras'
 
   // Usually, you'll also want to call the interactivity plugin.
   const { raycaster } = interactivity()
@@ -34,7 +34,7 @@ The following options are available and will be set for every Three.js object.
   raycaster.firstHitOnly = true
 
   // These are the default options.
-  const options = $state<BVHOptions>({
+  const options = $state({
     enabled: true,
     helper: false,
     strategy: BVHSplitStrategy.SAH,
@@ -54,7 +54,7 @@ Setting options at a per object level is possible with the `bvh` prop.
 ```svelte
 <T.Mesh bvh={{ maxDepth: 10 }}>
   <T.TorusGeometry />
-  <T.MeshStandardMaterial >
+  <T.MeshStandardMaterial />
 </T.Mesh>
 ```
 

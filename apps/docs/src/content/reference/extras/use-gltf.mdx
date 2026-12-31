@@ -23,7 +23,7 @@ Use the component [`<GLTF>`](/docs/reference/extras/gltf) if you want to use a m
 `gltf` is a store which gets populated as soon as the model loaded.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useGltf } from '@threlte/extras'
   import { MeshBasicMaterial } from 'three'
@@ -136,7 +136,7 @@ const gltf = useGltf('/path/to/model.glb', {
 The hook provides a map of all objects and materials in the loaded glTF.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGltf } from '@threlte/extras'
 
   const gltf = useGltf('/path/to/model.glb')

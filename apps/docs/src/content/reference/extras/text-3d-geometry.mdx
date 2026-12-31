@@ -17,7 +17,7 @@ Render 3D text as a geometry using Three.js' [TextGeometry](https://threejs.org/
 ### Basic Example
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Text3DGeometry } from '@threlte/extras'
 </script>
@@ -45,7 +45,7 @@ The component `<Text3DGeometry>` is _suspense-ready_. Using it in a
 rendering until the provided font is loaded:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Text3DGeometry, Suspense } from '@threlte/extras'
   import Fallback from './Fallback.svelte'
@@ -71,7 +71,7 @@ rendering until the provided font is loaded:
 You can also load the font yourself and pass it to the component, like so:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T, useLoader } from '@threlte/core'
   import { Text3DGeometry } from '@threlte/extras'
   import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
@@ -87,7 +87,7 @@ You can also load the font yourself and pass it to the component, like so:
     />
     <T.MeshStandardMaterial />
   </T.Mesh>
-{/await}
+{/if}
 ```
 
 ### Centering Text

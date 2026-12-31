@@ -100,7 +100,7 @@ Since there's no viewport to fill, you must specify the size of the container
 with the props `width` and `height`.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 
@@ -154,7 +154,7 @@ using a parser provided, for instance the Tailwind CSS parser
 [`tailwindParser`](/docs/reference/flex/tailwind-parser).
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex, tailwindParser } from '@threlte/flex'
 </script>
 
@@ -194,7 +194,7 @@ into view after the initial layout has been computed. To manually request a
 reflow, you can use the snippet prop `reflow`:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex, Box } from '@threlte/flex'
   import { GLTF } from '@threlte/extras'
 </script>
@@ -226,7 +226,7 @@ mainStage](/docs/learn/basics/scheduling-tasks#default-stages). To change in
 what stage the layout should reflow, use the prop `reflowStage`:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useStage, useThrelte } from '@threlte/core'
   import { Flex } from '@threlte/flex'
 
@@ -253,7 +253,7 @@ Although the width and the height of the `<Flex>` component are required, the
 - Using the snippet props `width` and `height`
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 
@@ -267,7 +267,7 @@ Although the width and the height of the `<Flex>` component are required, the
 - Using the `reflow` event
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 

@@ -28,7 +28,7 @@ shadows over vast terrains, ensuring detailed and performance-optimized shadow r
 ## Usage
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { CSM } from '@threlte/extras'
 </script>
 
@@ -90,13 +90,12 @@ depth, the last of which should be `1`:
 Bind `csm` to get at the underlying Three.js instance, for instance to drive a `CSMHelper`:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
   import { CSM } from '@threlte/extras'
-  import type { CSM as CSMRef } from 'three/examples/jsm/csm/CSM.js'
   import { CSMHelper } from 'three/examples/jsm/csm/CSMHelper.js'
 
-  let csm = $state.raw<CSMRef>()
+  let csm = $state.raw()
   const helper = $derived(csm ? new CSMHelper(csm) : undefined)
 
   useTask(() => helper?.update(), { autoInvalidate: false })
