@@ -141,19 +141,15 @@ content to a global `<Canvas>`. For that, let's first create a component that
 renders portal content:
 
 ```svelte title="src/lib/components/CanvasPortalTarget.svelte"
-<script
-  lang="ts"
-  module
->
-  import type { Snippet } from 'svelte'
+<script module>
   import { SvelteSet } from 'svelte/reactivity'
-  let snippets = new SvelteSet<Snippet>()
+  let snippets = new SvelteSet()
 
-  export const addCanvasPortalSnippet = (snippet: Snippet) => {
+  export const addCanvasPortalSnippet = (snippet) => {
     snippets.add(snippet)
   }
 
-  export const removeCanvasPortalSnippet = (snippet: Snippet) => {
+  export const removeCanvasPortalSnippet = (snippet) => {
     snippets.delete(snippet)
   }
 </script>
@@ -166,12 +162,11 @@ renders portal content:
 Then implement this component in the root +layout.svelte component:
 
 ```svelte title="src/routes/+layout.svelte"
-<script lang="ts">
+<script>
   import CanvasPortalTarget from '$lib/components/CanvasPortalTarget.svelte'
   import { Canvas } from '@threlte/core'
-  import type { Snippet } from 'svelte'
 
-  let { children }: { children: Snippet } = $props()
+  let { children } = $props()
 </script>
 
 <div>
@@ -197,14 +192,14 @@ All we need is another component that we can utilize to easily portal 3D content
 into the global canvas:
 
 ```svelte title="src/lib/components/CanvasPortal.svelte"
-<script lang="ts">
+<script>
   import {
     addCanvasPortalSnippet,
     removeCanvasPortalSnippet
   } from '$lib/components/CanvasPortalTarget.svelte'
-  import { onDestroy, type Snippet } from 'svelte'
+  import { onDestroy } from 'svelte'
 
-  let { children }: { children: Snippet } = $props()
+  let { children } = $props()
 
   addCanvasPortalSnippet(children)
 
@@ -219,7 +214,7 @@ anywhere in our app all while using regular DOM elements alongside our 3D
 content:
 
 ```svelte title="src/routes/+page.svelte"
-<script lang="ts">
+<script>
   import CanvasPortal from '$lib/components/CanvasPortal.svelte'
   import { T } from '@threlte/core'
 </script>
@@ -1400,7 +1395,7 @@ const bvhRaycasting = () => {
 Implementing this plugin in your scene looks like this.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import bvhRaycasting from './plugins/bvhRaycasting.svelte'
 
@@ -1464,7 +1459,7 @@ The prop `lookAt` is now available on the `<T>` component and is typed as
 `[number, number, number] | undefined`.
 
 ```svelte title="Svelte.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
 </script>
 
@@ -3116,7 +3111,7 @@ container. Since there's no viewport to fill, you must specify the size of the
 container. Add flex items with the component [`<Box>`](/docs/reference/flex/box).
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
   import Plane from './Plane.svelte'
 </script>
@@ -3266,7 +3261,7 @@ allows you to create complex layouts.
 The component [`<Align>`](/docs/reference/extras/align) can be used to align the resulting flex container.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Align } from '@threlte/extras'
   import { Flex } from '@threlte/flex'
   import Plane from './Plane.svelte'
@@ -3481,7 +3476,7 @@ Every Threlte application must be wrapped in a [`<Canvas>` component](/docs/refe
 for creating `THREE.WebGLRenderer` and providing a state for every child component.
 
 ```svelte title="App.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import Scene from './Scene.svelte'
 </script>
@@ -3495,7 +3490,7 @@ The main building block of a Threlte application is the [`<T>` component](/docs/
 any Three.js object available in the `THREE` namespace.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
 </script>
 
@@ -3753,7 +3748,7 @@ Since there's no viewport to fill, you must specify the size of the container
 with the props `width` and `height`.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 
@@ -3807,7 +3802,7 @@ using a parser provided, for instance the Tailwind CSS parser
 [`tailwindParser`](/docs/reference/flex/tailwind-parser).
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex, tailwindParser } from '@threlte/flex'
 </script>
 
@@ -3847,7 +3842,7 @@ into view after the initial layout has been computed. To manually request a
 reflow, you can use the snippet prop `reflow`:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex, Box } from '@threlte/flex'
   import { GLTF } from '@threlte/extras'
 </script>
@@ -3879,7 +3874,7 @@ mainStage](/docs/learn/basics/scheduling-tasks#default-stages). To change in
 what stage the layout should reflow, use the prop `reflowStage`:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useStage, useThrelte } from '@threlte/core'
   import { Flex } from '@threlte/flex'
 
@@ -3906,7 +3901,7 @@ Although the width and the height of the `<Flex>` component are required, the
 - Using the snippet props `width` and `height`
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 
@@ -3920,7 +3915,7 @@ Although the width and the height of the `<Flex>` component are required, the
 - Using the `reflow` event
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex } from '@threlte/flex'
 </script>
 
@@ -4262,6 +4257,8 @@ to clone the bone hierarchy per instance while still sharing geometry and
 materials from the cache:
 
 ```svelte
+{#await}
+ <!-- ... -->
 {:then gltf}
   {@const clonedNodes = cloneScene(gltf.scene)}
   <T is={clonedNodes.Hips} />
@@ -4270,7 +4267,7 @@ materials from the cache:
     material={gltf.materials.Skin}
     skeleton={clonedNodes.Body.skeleton}
   />
-{/then}
+{/await}
 ```
 
 This gives each component instance its own skeleton and bones, while geometry and
@@ -4482,7 +4479,7 @@ npm install @threlte/studio
 To get started, encapsulate your whole scene in the [`<Studio>`](./studio) component.
 
 ```svelte title=App.svelte {3,8,10}+
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { Studio } from '@threlte/studio'
   import Scene from './Scene.svelte'
@@ -4565,7 +4562,7 @@ To get started quickly, encapsulate your whole scene in the component [`<Theatre
 </Tip>
 
 ```svelte title=App.svelte {3,8,10}+
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { Theatre } from '@threlte/theatre'
   import Scene from './Scene.svelte'
@@ -4586,7 +4583,7 @@ In your Scene, add the component `<SheetObject>` as a parent of any component yo
 </Tip>
 
 ```svelte title=Scene.svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { OrbitControls } from '@threlte/extras'
   import { SheetObject } from '@threlte/theatre'
@@ -4848,6 +4845,7 @@ The shot works, but it doesn't yet feel right. Four properties fix that:
     restitution={0}
     friction={0.8}
   />
+</RigidBody>
 ```
 
 `ccd` is [continuous collision
@@ -5902,7 +5900,7 @@ create a nested flex layout.
 ## Usage
 
 ```svelte
-<script lang="ts">
+<script>
   import { Flex, Box } from '@threlte/flex'
   import Model from './Model.svelte'
 </script>
@@ -5947,7 +5945,7 @@ knowledge about the inner content's sizing mechanisms. For this purpose,
 - Using the [`useDimensions`](/docs/reference/flex/use-dimensions) hook in a child component to `<Box>`:
 
 ```svelte title="Child.svelte"
-<script lang="ts">
+<script>
   import { useDimensions } from '@threlte/flex'
   const { width, height } = useDimensions()
 </script>
@@ -5975,7 +5973,7 @@ knowledge about the inner content's sizing mechanisms. For this purpose,
 To trigger a [layout reflow](/docs/reference/flex/flex#layout-reflow), you can use the `reflow` slot prop:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Box } from '@threlte/flex'
   import { Text } from '@threlte/extras'
 </script>
@@ -5994,7 +5992,7 @@ the component tree. If for any reason you need to change the order of a flex
 item manually, you can use the `order` prop:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Box } from '@threlte/flex'
 </script>
 
@@ -6026,7 +6024,7 @@ This component provides the basic physics context and loads [rapier](https://rap
 A typical structure of a physics-enabled wrapper component might look like this:
 
 ```svelte title="Wrapper.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { World } from '@threlte/rapier'
   import Scene from './Scene.svelte'
@@ -6047,7 +6045,7 @@ This structure ensures that all components inside the component `<Scene>` have a
 [rapier](https://rapier.rs/) is a Rust-based physics engine and as such bundled and used as a WASM module. If loading of rapier fails for any reason, a slot with the name `fallback` is mounted to e.g. display a fallback scene without physics.
 
 ```svelte title="Wrapper.svelte"
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { World } from '@threlte/rapier'
   import Scene from './Scene.svelte'
@@ -6117,7 +6115,7 @@ The component `<Theatre>` is a convenience shortcut and provides a default `<Pro
 The component `<Theatre>` is a good choice if you want to test the waters or to quickly spin up an experiment.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Canvas, T } from '@threlte/core'
   import { SheetObject, Theatre } from '@threlte/theatre'
 </script>
@@ -6301,7 +6299,7 @@ The audio options allow you to attach a soundtrack to your animation sequence. T
 When using the sequence in a child component, a snippet prop can come in handy.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Sheet, Sequence, SheetObject } from '@threlte/theatre'
 </script>
@@ -6344,7 +6342,7 @@ See the Theatre.js docs for extended instructions for using the studio interface
 In most cases, you want the interface while editing animations or laying out scenes. While other parts of Theatre.js are performant and built for production, `@theatre/studio` is currently not, and shouldn't be included in your production bundle.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { Studio } from '@threlte/theatre'
   import Scene from './Scene.svelte'
@@ -7658,11 +7656,10 @@ that is executed on every frame. The delta time is passed as the first argument
 to make animations frame rate independent.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
-  import { Mesh } from 'svelte-three'
 
-  let mesh = $state.raw<Mesh>()
+  let mesh = $state.raw()
 
   useTask((delta) => {
     if (!mesh) return
@@ -8350,7 +8347,7 @@ The `useStudio` hook allows you to access the Theatre.js studio object.
 Unlike most Threlte hooks, this is _not_ a context hook, which means it can be used anywhere in your app.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useStudio } from '@threlte/theatre'
   const studio = useStudio()
 </script>
@@ -8371,7 +8368,7 @@ The hook can be used within the [`<Sheet>`](/docs/reference/theatre/sheet) conte
 
 ```svelte
 <!-- child of a <Sheet> or <Sequence> -->
-<script lang="ts">
+<script>
   import { useSequence } from '@threlte/theatre'
   const { position, playing, length, play, pause, config } = useSequence()
 </script>
@@ -8449,7 +8446,7 @@ This hook must be initialized inside a child component of `<Sheet>`:
 
 ```svelte
 // Scene.svelte
-<script lang="ts">
+<script>
   import { createSheetObjectAction, useSequence } from '@threlte/theatre'
 
   const sheetObjectAction = createSheetObjectAction()
@@ -8471,7 +8468,7 @@ This hook must be initialized inside a child component of `<Sheet>`:
 Where the parent component looks something like this:
 
 ```svelte
-<script lang="ts">
+<script>
   import { Project, Sheet, Sequence, Studio } from '@threlte/theatre'
 
   import Scene from './Scene.svelte'
@@ -9701,7 +9698,7 @@ component composition. Calls to `reflow` will be limited to once per frame, so
 it's safe to call it from multiple components at a time.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { Flex, Box } from '@threlte/flex'
   import Label from './Label.svelte'
 </script>
@@ -10031,7 +10028,7 @@ Adding the extension to the Studio is as simple as importing the extension file
 and passing it to the `Studio` component.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Canvas } from '@threlte/core'
   import { Studio } from '@threlte/studio'
   import MyExtension from './MyExtension.svelte'
@@ -10262,7 +10259,7 @@ console.log(registry.isOrIsChildOfStudioObject(object)) // true | false
 ### Creating a studio object reference
 
 ```svelte
-<script lang="ts">
+<script>
   import { useStudioObjectsRegistry } from '@threlte/studio/extensions'
 
   const registry = useStudioObjectsRegistry()
@@ -11204,7 +11201,7 @@ to always face the camera or specified object.
 ### Basic Example
 
 ```svelte title="Billboard.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Billboard } from '@threlte/extras'
 </script>
@@ -11256,9 +11253,9 @@ The plugin can be configured by passing a function that returns an object or `$s
 The following options are available and will be set for every Three.js object.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
-  import { bvh, interactivity, BVHSplitStrategy, type BVHOptions } from '@threlte/extras'
+  import { bvh, interactivity, BVHSplitStrategy } from '@threlte/extras'
 
   // Usually, you'll also want to call the interactivity plugin.
   const { raycaster } = interactivity()
@@ -11268,7 +11265,7 @@ The following options are available and will be set for every Three.js object.
   raycaster.firstHitOnly = true
 
   // These are the default options.
-  const options = $state<BVHOptions>({
+  const options = $state({
     enabled: true,
     helper: false,
     strategy: BVHSplitStrategy.SAH,
@@ -11288,7 +11285,7 @@ Setting options at a per object level is possible with the `bvh` prop.
 ```svelte
 <T.Mesh bvh={{ maxDepth: 10 }}>
   <T.TorusGeometry />
-  <T.MeshStandardMaterial >
+  <T.MeshStandardMaterial />
 </T.Mesh>
 ```
 
@@ -11365,7 +11362,7 @@ accessor whose `current` is the instance registered by the nearest
 `<CameraControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="FrameButton.svelte"
-<script lang="ts">
+<script>
   import { useCameraControls } from '@threlte/extras'
 
   const controls = useCameraControls()
@@ -11379,10 +11376,10 @@ accessor whose `current` is the instance registered by the nearest
 ### Basic Example
 
 ```svelte title="CameraControls.svelte"
-<script lang="ts">
-  import { CameraControls, type CameraControlsRef } from '@threlte/extras'
+<script>
+  import { CameraControls } from '@threlte/extras'
 
-  let controls = $state<CameraControlsRef>()
+  let controls = $state()
 
   $effect.pre(() => {
     controls?.truck(1, 0, true)
@@ -11468,7 +11465,7 @@ Currently it has the same limitations of drei's version: It yields unexpected re
 ### Example
 
 ```svelte
-<script lang="ts">
+<script>
   import { ContactShadows } from '@threlte/extras'
 </script>
 
@@ -11507,7 +11504,7 @@ shadows over vast terrains, ensuring detailed and performance-optimized shadow r
 ## Usage
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { CSM } from '@threlte/extras'
 </script>
 
@@ -11569,13 +11566,12 @@ depth, the last of which should be `1`:
 Bind `csm` to get at the underlying Three.js instance, for instance to drive a `CSMHelper`:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
   import { CSM } from '@threlte/extras'
-  import type { CSM as CSMRef } from 'three/examples/jsm/csm/CSM.js'
   import { CSMHelper } from 'three/examples/jsm/csm/CSMHelper.js'
 
-  let csm = $state.raw<CSMRef>()
+  let csm = $state.raw()
   const helper = $derived(csm ? new CSMHelper(csm) : undefined)
 
   useTask(() => helper?.update(), { autoInvalidate: false })
@@ -11718,7 +11714,7 @@ component export
 `restart` is also available through the `children` snippet.
 
 ```svelte
-<CubeCamerae frames={1}>
+<CubeCamera frames={1}>
   {#snippet children({ restart })}
     <T.Mesh oncreate={restart}>
       <!-- ... -->
@@ -11829,7 +11825,7 @@ You can also pass a single number as the rotation, which will spin the decal alo
 ### Basic example
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Decal } from '@threlte/extras'
 </script>
@@ -11917,7 +11913,7 @@ Edges are displayed when the angle between two faces exceeds the angle defined b
 ### Example
 
 ```svelte
-<script lang="ts">
+<script>
   import { BoxGeometry, MeshBasicMaterial } from 'three'
   import { Edges } from '@threlte/extras'
   import { T } from '@threlte/core'
@@ -12075,7 +12071,7 @@ which displays a glowing outline around a mesh using a custom shader, instead of
 ### Basic Example
 
 ```svelte title="FakeGlowMaterial.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { FakeGlowMaterial } from '@threlte/extras'
 </script>
@@ -12092,7 +12088,7 @@ The mesh must also be smooth enough that glsl can calculate the normals properly
 For sharp meshes like a cube, you can use a sphere to simulate the glow, instead of a copy of the cube.
 
 ```svelte title="FakeGlowMaterialCube.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { FakeGlowMaterial } from '@threlte/extras'
 </script>
@@ -12124,7 +12120,7 @@ This component is a port of [drei's `<Float>` component](https://github.com/pmnd
 ### Basic Example
 
 ```svelte title="FloatingMesh.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Float } from '@threlte/extras'
 </script>
@@ -12573,7 +12569,7 @@ whereabouts automatically.
 ## Basic example
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12587,7 +12583,7 @@ whereabouts automatically.
 `transform` applies matrix3d transformations.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12601,7 +12597,7 @@ whereabouts automatically.
 `<Html>` can be occluded behind geometry using the occlude `occlude` property.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12638,10 +12634,10 @@ Use the property `occlude` and bind to the event `visibilitychange` to
 implement a custom hide/show behaviour.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
-  const onVisibilityChange = (isVisible: boolean) => {
+  const onVisibilityChange = (isVisible) => {
     console.log(isVisible)
   }
 </script>
@@ -12666,7 +12662,7 @@ Use the property `sprite` in `transform` mode to render the contents of
 `<HTML>` as a sprite.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12683,7 +12679,7 @@ Use the property `sprite` in `transform` mode to render the contents of
 Add a -50%/-50% css transform with `center` when _not_ in `transform` mode.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12699,7 +12695,7 @@ another `HTMLElement`. By default the contents are mounted as a sibling to the
 rendering `<canvas>`.
 
 ```svelte
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 </script>
 
@@ -12719,10 +12715,10 @@ set `autoRender` back to `true`.
 render based on your needs.
 
 ```svelte title="manually-rendering.svelte"
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
-  let html = $state<HTML>()
+  let html = $state()
 
   $effect(() => {
     html?.render()
@@ -12738,7 +12734,7 @@ render based on your needs.
 ```
 
 ```svelte title="toggle-rendering.svelte"
-<script lang="ts">
+<script>
   import { HTML } from '@threlte/extras'
 
   // turn this on and off in accordance with your application
@@ -12839,7 +12835,7 @@ A shader-based image material component with auto-cover (similar to css/backgrou
 ## Example
 
 ```svelte
-<script lang="ts">
+<script>
   import { DoubleSide } from 'three'
   import { ImageMaterial } from '@threlte/extras'
 </script>
@@ -13077,7 +13073,7 @@ It takes the same arguments as [`<InstancedMesh>`](/docs/reference/extras/instan
 Load a gltf file with the [`useGltf`](/docs/reference/extras/use-gltf) hook and pass the result to the `<InstancedMeshes>` component. The [slot prop](https://svelte.dev/docs#template-syntax-slot) `components` can be used to instantiate a mesh multiple times.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGltf, InstancedMeshes } from '@threlte/extras'
 
   // Let's say the file contains a mesh named "Cube".
@@ -13115,7 +13111,7 @@ Load a gltf file with the [`useGltf`](/docs/reference/extras/use-gltf) hook and 
 If you don't want to use the `useGltf` hook, you can also pass an array of `THREE.Mesh` instances to the `<InstancedMeshes>` component.
 
 ```svelte
-<script lang="ts">
+<script>
   import { InstancedMeshes } from '@threlte/extras'
   import { Mesh, BoxGeometry, SphereGeometry, PlaneGeometry, MeshStandardMaterial } from 'three'
 
@@ -13986,7 +13982,7 @@ First you need to define a mask, give it the shape that you want.
 Now refer to it with the `useMask` hook and the same id, your content will now be masked out by the geometry defined above.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useMask } from '@threlte/extras'
   const stencil = useMask(1)
 </script>
@@ -14320,7 +14316,7 @@ component](https://github.com/pmndrs/drei#meshrefractionmaterial), a convincing 
 You can either pass in a texture to use as the environment:
 
 ```svelte title="RefractionWithTexture.svelte"
-<script lang="ts">
+<script>
   import { T, useLoader } from '@threlte/core'
   import { MeshRefractionMaterial } from '@threlte/extras'
   import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
@@ -14339,13 +14335,13 @@ You can either pass in a texture to use as the environment:
 or you can use a cube camera to generate the environment:
 
 ```svelte title="RefractionWithCubeCamera.svelte"
-<script lang="ts">
+<script>
   import { T, useThrelte, useTask } from '@threlte/core'
   import { MeshRefractionMaterial } from '@threlte/extras'
   import { WebGLCubeRenderTarget, CubeCamera } from 'three'
 
-  let renderTarget: WebGLCubeRenderTarget = new WebGLCubeRenderTarget(128)
-  let cubeCamera: CubeCamera = new CubeCamera(0.1, 100, renderTarget)
+  let renderTarget = new WebGLCubeRenderTarget(128)
+  let cubeCamera = new CubeCamera(0.1, 100, renderTarget)
 
   const { scene, renderer } = useThrelte()
 
@@ -14517,7 +14513,7 @@ accessor whose `current` is the instance registered by the nearest
 `<OrbitControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="ResetButton.svelte"
-<script lang="ts">
+<script>
   import { useOrbitControls } from '@threlte/extras'
 
   const controls = useOrbitControls()
@@ -14546,7 +14542,7 @@ An ornamental component that extracts the geometry from its parent and displays 
 ### Example
 
 ```svelte
-<script lang="ts">
+<script>
   import { BoxGeometry, MeshBasicMaterial } from 'three'
   import { T } from '@threlte/core'
   import { Outlines } from '@threlte/extras'
@@ -14606,7 +14602,7 @@ An extended `THREE.PointsMaterial` that renders antialiased round dots.
 ## Usage
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { PointsMaterial } from '@threlte/extras'
 </script>
@@ -14878,10 +14874,10 @@ In the example above, the fox model is much larger than the duck and flower mode
 You can manually trigger a resize by calling the `resize` export.
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { Resize } from '@threlte/extras'
 
-  let ref = $state<Resize>()
+  let ref = $state()
 
   // ... later on
   ref?.resize()
@@ -15008,7 +15004,7 @@ materials](/docs/reference/core/webgpu#nodes) expose `castShadowNode`, which doe
 prop and gives a true fractional shadow rather than a dither pattern:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T, useThrelte } from '@threlte/core/webgpu'
   import { uniform, vec4 } from 'three/tsl'
 
@@ -15068,7 +15064,7 @@ This component adds a [Three.js `Sky` object](https://github.com/mrdoob/three.js
 ## Usage
 
 ```svelte
-<script lang="ts">
+<script>
   import { T, Canvas } from '@threlte/core'
   import { Sky } from '@threlte/extras'
 </script>
@@ -15143,7 +15139,7 @@ component](https://github.com/pmndrs/drei#stars), which adds a blinking shader-b
 ### Basic Example
 
 ```svelte title="Billboard.svelte"
-<script lang="ts">
+<script>
   import { Stars } from '@threlte/extras'
 </script>
 
@@ -15306,7 +15302,7 @@ Renders an SVG using Three.js' SVGLoader.
 ### Basic Example
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { SVG } from '@threlte/extras'
 </script>
@@ -15380,7 +15376,7 @@ Render 3D text as a geometry using Three.js' [TextGeometry](https://threejs.org/
 ### Basic Example
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Text3DGeometry } from '@threlte/extras'
 </script>
@@ -15408,7 +15404,7 @@ The component `<Text3DGeometry>` is _suspense-ready_. Using it in a
 rendering until the provided font is loaded:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Text3DGeometry, Suspense } from '@threlte/extras'
   import Fallback from './Fallback.svelte'
@@ -15434,7 +15430,7 @@ rendering until the provided font is loaded:
 You can also load the font yourself and pass it to the component, like so:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T, useLoader } from '@threlte/core'
   import { Text3DGeometry } from '@threlte/extras'
   import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
@@ -15530,7 +15526,7 @@ accessor whose `current` is the instance registered by the nearest
 `<TrackballControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="ResetButton.svelte"
-<script lang="ts">
+<script>
   import { useTrackballControls } from '@threlte/extras'
 
   const controls = useTrackballControls()
@@ -15601,7 +15597,7 @@ reactive accessor whose `current` is the instance registered by the nearest
 `<TransformControls>` within the `<Canvas>`, or `undefined` until it has mounted.
 
 ```svelte title="ModeToggle.svelte"
-<script lang="ts">
+<script>
   import { useTransformControls } from '@threlte/extras'
 
   const controls = useTransformControls()
@@ -15927,7 +15923,7 @@ If a context is present, the cursor property will be set on the DOM element of t
 Provide arguments to determine the cursor style. The defaults are`'pointer'` for `onPointerOver` and `'auto'` for `onPointerOut`. `useCursor` returns event handlers that you can use to set the hovering state:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useCursor } from '@threlte/extras'
   import { BoxGeometry, MeshBasicMaterial } from 'three'
@@ -15950,7 +15946,7 @@ Provide arguments to determine the cursor style. The defaults are`'pointer'` for
 You can rename the event handlers to resolve naming conflicts. Svelte does not allow the same attribute twice on an element, so to run two handlers for one event, call both from a single function:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useCursor } from '@threlte/extras'
   import { BoxGeometry, MeshBasicMaterial } from 'three'
@@ -15984,7 +15980,7 @@ You can rename the event handlers to resolve naming conflicts. Svelte does not a
 If you want to implement custom logic, you can use the returned svelte store to set the hovering state:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useCursor } from '@threlte/extras'
   import { BoxGeometry, MeshBasicMaterial } from 'three'
@@ -16005,7 +16001,7 @@ If you want to implement custom logic, you can use the returned svelte store to 
 Provide svelte stores to change the cursor style also while hovering:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useCursor } from '@threlte/extras'
   import { BoxGeometry, MeshBasicMaterial } from 'three'
@@ -16189,12 +16185,12 @@ zones, and look-ahead.
 <Example path="extras/use-follow" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { Group } from 'three'
   import { T } from '@threlte/core'
-  import { CameraControls, useFollow, type CameraControlsRef } from '@threlte/extras'
+  import { CameraControls, useFollow } from '@threlte/extras'
 
-  let controls = $state.raw<CameraControlsRef>()
+  let controls = $state.raw()
 
   let character = new Group()
 
@@ -16441,18 +16437,12 @@ vector into a world-space direction aligned with the camera's horizontal
 basis.
 
 ```svelte
-<script lang="ts">
+<script>
   import { Vector3, Group } from 'three'
   import { T, useTask } from '@threlte/core'
-  import {
-    CameraControls,
-    useFollow,
-    useInputMap,
-    useKeyboard,
-    type CameraControlsRef
-  } from '@threlte/extras'
+  import { CameraControls, useFollow, useInputMap, useKeyboard } from '@threlte/extras'
 
-  let controls = $state.raw<CameraControlsRef>()
+  let controls = $state.raw()
 
   let character = new Group()
 
@@ -16531,9 +16521,8 @@ limits you allow.
 it. Pass the obstacles as `colliderMeshes`:
 
 ```svelte
-<script lang="ts">
-  import type { Mesh } from 'three'
-  let walls = $state<Mesh[]>([])
+<script>
+  let walls = $state([])
 </script>
 
 <CameraControls
@@ -16581,7 +16570,7 @@ button — just like [`useKeyboard`](/docs/reference/extras/use-keyboard).
 <Example path="extras/use-gamepad" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useGamepad } from '@threlte/extras'
 
@@ -16655,7 +16644,7 @@ Button and stick properties are reactive, so you can use them directly in your
 template or in `$derived` expressions:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()
@@ -16672,7 +16661,7 @@ template or in `$derived` expressions:
 Event listeners can be attached to individual buttons, sticks, or the gamepad itself.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()
@@ -16753,7 +16742,7 @@ The `connected` property is a `currentWritable` that updates when a gamepad
 connects or disconnects.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGamepad } from '@threlte/extras'
 
   const gamepad = useGamepad()
@@ -16875,7 +16864,7 @@ Use the component [`<GLTF>`](/docs/reference/extras/gltf) if you want to use a m
 `gltf` is a store which gets populated as soon as the model loaded.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useGltf } from '@threlte/extras'
   import { MeshBasicMaterial } from 'three'
@@ -16988,7 +16977,7 @@ const gltf = useGltf('/path/to/model.glb', {
 The hook provides a map of all objects and materials in the loaded glTF.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useGltf } from '@threlte/extras'
 
   const gltf = useGltf('/path/to/model.glb')
@@ -17102,7 +17091,7 @@ Bind a local `$state` variable to the `<GLTF>` component's `gltf` prop and pass 
 When you want to reuse parts of the GLTF such as materials, nodes, or the embedded camera, load it with [`useGltf`](/docs/reference/extras/use-gltf) and pass the value through the getter.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useGltfAnimations, useGltf } from '@threlte/extras'
 
@@ -17124,7 +17113,7 @@ When you want to reuse parts of the GLTF such as materials, nodes, or the embedd
 `useGltfAnimations`'s second optional argument is a getter for an alternative root `Object3D`. Use this when you want to retarget the clips onto a separate rig rather than the gltf's own scene.
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useGltfAnimations, useGltf } from '@threlte/extras'
   import { Group } from 'three'
@@ -17161,7 +17150,7 @@ game logic from specific input devices.
 <Example path="extras/use-input-map" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useInputMap, useKeyboard, useGamepad } from '@threlte/extras'
 
@@ -17200,7 +17189,7 @@ The definitions are passed as a function, so you can reactively update bindings 
 runtime — for example, when the user remaps controls in a settings screen:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useInputMap, useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()
@@ -17395,7 +17384,7 @@ useTask(
 If you don't need gamepad support, just use `key()` bindings:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T, useTask } from '@threlte/core'
   import { useInputMap, useKeyboard } from '@threlte/extras'
 
@@ -17452,7 +17441,7 @@ like [`Input.is_action_just_pressed()`](https://docs.godotengine.org/en/stable/c
 <Example path="extras/use-keyboard" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useKeyboard } from '@threlte/extras'
 
@@ -17491,7 +17480,7 @@ The `KeyState` object is stable — calling `keyboard.key('Space')` always retur
 same object reference, so you can store it:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useKeyboard } from '@threlte/extras'
 
@@ -17515,7 +17504,7 @@ same object reference, so you can store it:
 or in `$derived` expressions without a game loop:
 
 ```svelte
-<script lang="ts">
+<script>
   import { useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()
@@ -17531,7 +17520,7 @@ For immediate (non-polling) reactions, use `on()`. Events fire as soon as the br
 delivers them, before frame processing.
 
 ```svelte
-<script lang="ts">
+<script>
   import { useKeyboard } from '@threlte/extras'
 
   const keyboard = useKeyboard()
@@ -17614,7 +17603,7 @@ Convenience hook that wraps `THREE.DefaultLoadingManager`.
 You can use and place this hook anywhere. Typically you would use this hook outside of your `<Canvas>` component to show a loading indicator in your DOM.
 
 ```svelte
-<script lang="ts">
+<script>
   // `useProgress` returns readable stores
   const {
     active, // Readable<boolean> – if the DefaultLoadingManager is active
@@ -17784,7 +17773,7 @@ A hook that creates a canvas-based trail texture driven by pointer movement. The
 Pass the returned `onPointerMove` handler to a mesh and use the `texture` as a displacement map:
 
 ```svelte
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { useTrailTexture, interactivity } from '@threlte/extras'
 
@@ -17814,7 +17803,7 @@ Use `setTrail` to drive the trail from any source, not just pointer events.
 <Example path="extras/use-trail-texture/programmatic" />
 
 ```svelte
-<script lang="ts">
+<script>
   import { useTask } from '@threlte/core'
   import { useTrailTexture } from '@threlte/extras'
 
@@ -17934,7 +17923,7 @@ There is no WebGPU implementation because it isn't needed. [Node
 materials](/docs/reference/core/webgpu#nodes) take the uvs as a `colorNode`:
 
 ```svelte title="Scene.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core/webgpu'
   import { uv, vec3 } from 'three/tsl'
 </script>
@@ -18290,7 +18279,7 @@ pick the look you want, then drop `<Wobble>` in to make it move.
 ### Basic Example
 
 ```svelte title="WobblingTorus.svelte"
-<script lang="ts">
+<script>
   import { T } from '@threlte/core'
   import { Wobble } from '@threlte/extras'
 </script>
@@ -18385,7 +18374,7 @@ Provide `time` (in seconds) to drive the clock yourself. Useful for syncing many
 a single timeline, scrubbing back and forth, or pausing:
 
 ```svelte
-<script lang="ts">
+<script>
   let clock = $state(0)
   // ...your own time source...
 </script>
@@ -18406,7 +18395,7 @@ By default `<Wobble>` patches the parent mesh's material once when it mounts. If
 materials at runtime, pass it in:
 
 ```svelte
-<script lang="ts">
+<script>
   let { material } = $props()
 </script>
 
