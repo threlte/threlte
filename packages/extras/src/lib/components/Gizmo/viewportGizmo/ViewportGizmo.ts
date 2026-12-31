@@ -302,6 +302,11 @@ export class ViewportGizmo extends Object3D<ViewportGizmoEventMap> {
     return this.#domElement
   }
 
+  /** The `[x, y, width, height]` rectangle the gizmo occupies on the canvas, in CSS pixels. */
+  get viewport(): Readonly<[number, number, number, number]> {
+    return this.#viewport
+  }
+
   /**
    * Rebuilds the gizmo with new options. Expensive — not intended for use in an
    * animation loop. Prefer the dedicated accessors for anything they cover,

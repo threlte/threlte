@@ -1,5 +1,11 @@
 # @threlte/extras
 
+## 3.6.1
+
+### Patch Changes
+
+- eced208: Fix `<AutoColliders>` misplacing `cuboid`, `ball` and `capsule` colliders when a mesh's geometry is off-center and the mesh is scaled or rotated.
+
 ## 3.6.0
 
 ### Minor Changes

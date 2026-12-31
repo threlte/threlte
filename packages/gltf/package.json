@@ -3,7 +3,7 @@
   "version": "3.1.1",
   "description": "GLTF to Threlte converter",
   "scripts": {
-    "cleanup": "rimraf node_modules",
+    "cleanup": "node -e \"for (const p of ['node_modules']) require('node:fs').rmSync(p, { recursive: true, force: true })\"",
     "lint": "prettier --check .",
     "format": "prettier --write ."
   },
@@ -51,8 +51,7 @@
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "rimraf": "^6.1.5"
+    "lint-staged": "^17.7.0"
   },
   "husky": {
     "hooks": {

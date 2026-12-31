@@ -1,5 +1,11 @@
 # @threlte/flex
 
+## 2.2.3
+
+### Patch Changes
+
+- 7a9e743: Remove mitt runtime dependency by using a smaller internal event emitter
+
 ## 2.2.2
 
 ### Patch Changes

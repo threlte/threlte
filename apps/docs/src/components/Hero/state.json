@@ -3038,7 +3038,7 @@
               "z": 1
             },
             "amount": 300,
-            "size": 0.14,
+            "size": 0.5,
             "radius": 30,
             "speed": 3,
             "direction": {
@@ -3050,7 +3050,7 @@
           },
           "Star Field Top": {
             "radius": 30,
-            "size": 0.14,
+            "size": 0.5,
             "opacity": 1,
             "position": {
               "x": 0,
@@ -3652,7 +3652,7 @@
           "Star Field": {
             "amount": 300,
             "radius": 30,
-            "size": 0.14,
+            "size": 0.5,
             "speed": 3,
             "opacity": 1,
             "direction": {
@@ -3667,7 +3667,7 @@
           "Star Field Top": {
             "amount": 300,
             "radius": 30,
-            "size": 0.14,
+            "size": 0.5,
             "speed": 3,
             "opacity": 1,
             "direction": {

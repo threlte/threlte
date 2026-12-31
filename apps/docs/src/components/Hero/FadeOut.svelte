@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MathUtils } from 'three'
+  import { MathUtils } from 'three/webgpu'
 
   interface Props {
     progress: number

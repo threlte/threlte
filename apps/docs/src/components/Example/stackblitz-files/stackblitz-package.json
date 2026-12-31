@@ -28,7 +28,7 @@
     "svelte-check": "*",
     "three": "*",
     "tslib": "*",
-    "typescript": "*",
+    "typescript": "^6.0.0",
     "vite": "*"
   }
 }

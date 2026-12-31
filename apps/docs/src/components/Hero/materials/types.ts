@@ -1,8 +1,7 @@
-import type { Props } from '@threlte/core'
-import type { MeshStandardMaterial } from 'three'
-import type CustomShaderMaterial from 'three-custom-shader-material/vanilla'
+import type { Props } from '@threlte/core/webgpu'
+import type { MeshStandardNodeMaterial } from 'three/webgpu'
 
-export type DissolveMaterialProps = Props<CustomShaderMaterial<typeof MeshStandardMaterial>> & {
+export type DissolveMaterialProps = Props<MeshStandardNodeMaterial> & {
   progress: number
   scale: number
 }

@@ -1,0 +1,43 @@
+{
+  "name": "@threlte/sv",
+  "version": "0.1.0",
+  "description": "Svelte CLI (sv) add-on for Threlte",
+  "keywords": [
+    "sv",
+    "sv-add",
+    "svelte",
+    "sveltekit",
+    "threlte",
+    "three",
+    "threejs",
+    "3d"
+  ],
+  "homepage": "https://threlte.xyz",
+  "bugs": {
+    "url": "https://github.com/threlte/threlte/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/threlte/threlte.git",
+    "directory": "packages/sv"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "peerDependencies": {
+    "@sveltejs/sv-utils": "^1.1.0",
+    "sv": "^1.0.0"
+  },
+  "devDependencies": {
+    "prettier": "catalog:"
+  }
+}

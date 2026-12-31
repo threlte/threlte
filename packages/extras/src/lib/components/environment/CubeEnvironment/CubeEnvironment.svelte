@@ -60,11 +60,15 @@
       }, urls)
     )
 
+    let stale = false
+
     suspendedTexture.then((t) => {
+      if (stale) return
       texture = t
     })
 
     return () => {
+      stale = true
       suspendedTexture.then((texture) => {
         texture.dispose()
       })

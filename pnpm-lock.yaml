@@ -54,9 +54,6 @@ catalogs:
     publint:
       specifier: ^0.3.25
       version: 0.3.25
-    rimraf:
-      specifier: ^6.1.5
-      version: 6.1.5
     svelte:
       specifier: 5.61.0
       version: 5.61.0
@@ -86,9 +83,6 @@ patchedDependencies:
   '@theatre/studio':
     hash: 1be11589f12d362f0a72e118ac4ef7b2c48bbd564289a80be63f7f5ac6f4e07f
     path: patches/@theatre__studio.patch
-  mitt:
-    hash: 325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42
-    path: patches/mitt.patch
 
 importers:
 
@@ -106,9 +100,6 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.10.3
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       turbo:
         specifier: ^2.11.14
         version: 2.11.14
@@ -148,18 +139,12 @@ importers:
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@astrojs/markdown-remark@7.4.0)(@types/node@24.12.2)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      gl-noise:
-        specifier: ^1.6.1
-        version: 1.6.1
       highlight.js:
         specifier: ^11.12.0
         version: 11.12.0
       preact:
         specifier: ^10.27.1
         version: 10.27.1
-      three-custom-shader-material:
-        specifier: ^6.4.0
-        version: 6.4.0(react@18.2.0)(three@0.187.0)
       threlte-uikit:
         specifier: ^2.0.1
         version: 2.0.1(@threlte/core@packages+core)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(three@0.187.0)
@@ -187,7 +172,7 @@ importers:
         version: 4.6.1
       '@sparkjsdev/spark':
         specifier: ^2.4.0
-        version: 2.4.0(three@0.187.0)
+        version: 2.5.0(three@0.187.0)
       '@stackblitz/sdk':
         specifier: ^1.11.1
         version: 1.11.1
@@ -263,9 +248,6 @@ importers:
       rehype-slug:
         specifier: ^6.0.0
         version: 6.0.0
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@24.12.2)
@@ -353,9 +335,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -450,9 +429,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -477,9 +453,6 @@ importers:
 
   packages/flex:
     dependencies:
-      mitt:
-        specifier: ^3.0.1
-        version: 3.0.1(patch_hash=325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42)
       yoga-layout:
         specifier: ^3.2.1
         version: 3.2.1
@@ -529,9 +502,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -605,9 +575,6 @@ importers:
       lint-staged:
         specifier: ^17.7.0
         version: 17.7.0
-      rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
 
   packages/rapier:
     devDependencies:
@@ -656,9 +623,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -765,9 +729,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -798,6 +759,19 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@18.0.1)(jsdom@27.4.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/sv:
+    dependencies:
+      '@sveltejs/sv-utils':
+        specifier: ^1.1.0
+        version: 1.3.0
+      sv:
+        specifier: ^1.0.0
+        version: 1.12.1
+    devDependencies:
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.3
 
   packages/theatre:
     dependencies:
@@ -853,9 +827,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      rimraf:
-        specifier: 'catalog:'
-        version: 6.1.5
       svelte:
         specifier: 'catalog:'
         version: 5.61.0(@typescript-eslint/types@8.76.0)
@@ -1962,6 +1933,10 @@ packages:
     resolution: {integrity: sha512-8pNussqb3nGqsQsCVy88QFufzJ6rd+S0oVbyGgAEnADlUgUGK2pmZa+jTKGLKLeaklgybN9e28ADhccrT/TAgQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
+  '@inquirer/ansi@3.0.1':
+    resolution: {integrity: sha512-eaoeTfNA/fm/klDWxmIj4ceK4UzAZVi4q+lSF7sD+w6FuFoyaqptG5S/McsVVFmFFkPkaYQKwg8NdIEopfrOIw==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+
   '@inquirer/checkbox@7.0.0':
     resolution: {integrity: sha512-IKRiU+rUwFMoKG2joZrWVsQRSqKJ5JfRWfPpRl7GMgvvcqZCn1KHswE0rGDTMYzSSp8jOsCAo4lYZTL/8MtzTg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -1982,6 +1957,15 @@ packages:
 
   '@inquirer/core@14.0.0':
     resolution: {integrity: sha512-bEX+PO/A65rycDAUr63SNejxncGGhEpF8DaVlkGe8xovBlQp+mPYM+P+e+0Y3ikShZ38oP2IadZubmrpkjrOeA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@inquirer/core@14.1.0':
+    resolution: {integrity: sha512-LzQAQm/FIdXrvNsexrOBszx+bnS91bqyrJRkSA9no4oyvHDqs3A+wsrQuVSBw5AHQ0v4xFOFhm9jpKjUPGOWsA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -2020,6 +2004,10 @@ packages:
     resolution: {integrity: sha512-ky0IXEptzTbT/z8OhIbk2L/jl3VMHMsdROXZPgMgsrdZQrMaTumKVA9hydmSt9nJnhBTdDKY3yF5u1/0sBJQ4A==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
+  '@inquirer/figures@3.0.1':
+    resolution: {integrity: sha512-RxwkUHEGbVqyzwwUj3TJAZKtCkE1bLb+uh9iBIJpQMxcT2a0cS5Z5dD1IZRROHApCJbDAq3Nj6bdjcNIXHvzqQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+
   '@inquirer/input@7.0.0':
     resolution: {integrity: sha512-Tl6YSx4yCkkyVVM5sfjI/iH7kCPqa7XDBb5mMb8q3ND8F4Jr9CEEksbsuRPIYLkIy+I5jK6k0t8nL0SSD3gGDA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -2056,8 +2044,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/rawlist@7.0.0':
-    resolution: {integrity: sha512-BqFtSQZiNQmLMHScI0U/YJxj2d/Bs7I8cMXT1DD4sBrPpi+ElVy8oO2T4Vd+nXRWt7Pr847x7U1re/UUatTF6Q==}
+  '@inquirer/rawlist@7.0.3':
+    resolution: {integrity: sha512-5SED7JPzZFNVC8S7APQSF0mLqN2CLGZU7P7XJ5vZqZ0OCXhUJAonHpFBs/JmwqwyI/NVXnixQTPSiQ8ZluHmRQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -2065,8 +2053,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/search@6.0.0':
-    resolution: {integrity: sha512-/Qj0t60XqY+DEyOfIYflW3L0Wd5WW1YCOtodhHXdnnoFUENP4WzZZpGIR/pio+7mbGxnCb8l0PpkckO50//eXQ==}
+  '@inquirer/search@6.1.0':
+    resolution: {integrity: sha512-JhUBHy92MCpkdA6sQdzELgbmXqfVDXiWBA5AA9bksF5ajSob9Y/hpSl76xWZaytzhQpuPok79a4aSn/xw3OMtg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -2085,6 +2073,15 @@ packages:
 
   '@inquirer/type@5.1.0':
     resolution: {integrity: sha512-6GiRugio+hNwfI5Y+qWSh0zYASS1lIHk375187xFJOQO6YDWOXaJH6ZlG+tVCGeRXL0OdGVpGy1UaG+jqKhVzQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@inquirer/type@5.1.1':
+    resolution: {integrity: sha512-dQWr4BCYf9CUXaYcEdJX79mMFvZpykBtTtXl21CPHA649ZbSnspuTx+JZ3AFmsniYDiQUqmznX9vN0JEBcgXRg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -3073,8 +3070,8 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@sparkjsdev/spark@2.4.0':
-    resolution: {integrity: sha512-aUjgBfhwDRcF3nUwiAD6Nh7IwvxEmW9liz2qrAXIm2BlPYBmn81QbXIpGFLBSr/o0TKGvEXbNIsKujgPGV/7QQ==}
+  '@sparkjsdev/spark@2.5.0':
+    resolution: {integrity: sha512-7tQXSaJhwxNA1iblSUIrCaKzKfiUxLrp+nWigcIw92ftqr6JM85xzQxBhoLywQGI//PbboRIhxWC7smjLEvaOw==}
     peerDependencies:
       three: '>=0.180.0'
 
@@ -3124,6 +3121,9 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@sveltejs/sv-utils@1.3.0':
+    resolution: {integrity: sha512-SsENw67By1uLCXh8hmuM/0wjzW3GiVlRMtEqAlmWrYyVWV+v3gA30rTzSMyJlgQbSlHBnSRW+Jarjh0PHnMAcA==}
 
   '@sveltejs/vite-plugin-svelte@7.3.3':
     resolution: {integrity: sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==}
@@ -4359,9 +4359,6 @@ packages:
   github-slugger@2.0.0:
     resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
 
-  gl-noise@1.6.1:
-    resolution: {integrity: sha512-2rkGehq5bqHCONQ4b8ssvQmbu8VVhzkHa+hR229xz3rdMIzZ1TmR87Gzgrf6bQex3Su8ZLAotp/97JW0hZi1bA==}
-
   glob-parent@5.1.2:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
@@ -4369,10 +4366,6 @@ packages:
   glob-parent@6.0.2:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
-
-  glob@15.0.5:
-    resolution: {integrity: sha512-mjC33OaVpvGP6fgQfG4IC/NdDnC50EgW0mTvOqMdW43l8UW7tU5iSUEhR8YgZ3z8lEiCCJKVocWcTmQgpnLIzw==}
-    engines: {node: 20 || >=22}
 
   globals@16.1.0:
     resolution: {integrity: sha512-aibexHNbb/jiUSObBgpHLj+sIuUmJnYcgXBlrfsiDZ9rt4aF2TFRbyLgZ2iFQuVZ1K5Mx3FVkbKRSgKrbK3K2g==}
@@ -4844,8 +4837,12 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.6.0:
-    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
+  lru-cache@11.2.7:
+    resolution: {integrity: sha512-aY/R+aEsRelme17KGQa/1ZSIpLpNYYrhcrepKTZgE+W3WM16YMCaPwOHLHsmopZHELU0Ojin1lPVxKR0MihncA==}
+    engines: {node: 20 || >=22}
+
+  lru-cache@11.6.8:
+    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -5185,9 +5182,6 @@ packages:
   minimatch@3.0.8:
     resolution: {integrity: sha512-6FsRAQsxQ61mw+qP1ZzbL9Bc78x2p5OqNgNpnoAFLTrX8n5Kxph0CsnhmKKNXTWjXqU5L0pGPR7hYk+XWZr60Q==}
 
-  mitt@3.0.1:
-    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
-
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
 
@@ -5339,9 +5333,6 @@ packages:
     resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
     engines: {node: '>=22'}
 
-  package-json-from-dist@1.0.1:
-    resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
-
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
 
@@ -5380,10 +5371,6 @@ packages:
 
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
-
-  path-scurry@4.1.2:
-    resolution: {integrity: sha512-oq4e9nNEdqaaFQVKfx2agcXj8kQbUq0R3dHXYuI5vOUfDKgCamsNKqvpeEaCTJa2MkYSvsfH9s2RH0CSIzoBug==}
-    engines: {node: 20 || >=22}
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
@@ -5792,11 +5779,6 @@ packages:
   retext@9.0.0:
     resolution: {integrity: sha512-sbMDcpHCNjvlheSgMfEcVrZko3cDzdbe1x/e7G66dFp0Ff7Mldvi2uv6JkJQzdRcvLYE8CA8Oe8siQx8ZOgTcA==}
 
-  rimraf@6.1.5:
-    resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
-    engines: {node: 20 || >=22}
-    hasBin: true
-
   rolldown@1.4.0:
     resolution: {integrity: sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -6020,6 +6002,10 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
+  sv@1.12.1:
+    resolution: {integrity: sha512-IGFmWcNqlhhCsGlz48NPpI45cZe7HkVkMj/Q6VzMOWqUMK/RgNmJA/lhOdJEBcuX8G9KcPC/ZWHIfc+YyHm5uA==}
+    hasBin: true
+
   svelte-check@4.8.0:
     resolution: {integrity: sha512-ODLTE5asl7FuWP3C6pKnsYCaf+oGia/aMTVTFFH4prVHU+CKjKTNekdailb4ct8GWjMJJmacVEmyp7G59NaHdg==}
     engines: {node: '>= 18.0.0'}
@@ -6084,18 +6070,6 @@ packages:
 
   thenify@3.3.1:
     resolution: {integrity: sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==}
-
-  three-custom-shader-material@6.4.0:
-    resolution: {integrity: sha512-dIbkwX1P4DcHMOZrywW+/TDp5qJhlyU6NP/2kmHw91UqC+TrK4JSBtAV3qGc6UnkqSOmR1i0O+Yz5EnTp2aQ1g==}
-    peerDependencies:
-      '@react-three/fiber': '>=8.0'
-      react: '>=18.0'
-      three: '>=0.159'
-    peerDependenciesMeta:
-      '@react-three/fiber':
-        optional: true
-      react:
-        optional: true
 
   three-instanced-uniforms-mesh@0.52.4:
     resolution: {integrity: sha512-YwDBy05hfKZQtU+Rp0KyDf9yH4GxfhxMbVt9OYruxdgLfPwmDG5oAbGoW0DrKtKZSM3BfFcCiejiOHCjFBTeng==}
@@ -6897,7 +6871,7 @@ snapshots:
       '@csstools/css-color-parser': 4.0.2(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)
       '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.0)
       '@csstools/css-tokenizer': 4.0.0
-      lru-cache: 11.6.0
+      lru-cache: 11.2.7
 
   '@asamuzakjp/dom-selector@6.8.1':
     dependencies:
@@ -6905,7 +6879,7 @@ snapshots:
       bidi-js: 1.0.3
       css-tree: 3.1.0
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.6.0
+      lru-cache: 11.2.7
 
   '@asamuzakjp/nwsapi@2.3.9': {}
 
@@ -7908,6 +7882,8 @@ snapshots:
 
   '@inquirer/ansi@3.0.0': {}
 
+  '@inquirer/ansi@3.0.1': {}
+
   '@inquirer/checkbox@7.0.0(@types/node@24.12.2)':
     dependencies:
       '@inquirer/ansi': 3.0.0
@@ -7929,6 +7905,19 @@ snapshots:
       '@inquirer/ansi': 3.0.0
       '@inquirer/figures': 3.0.0
       '@inquirer/type': 5.1.0(@types/node@24.12.2)
+      cli-width: 4.1.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.4
+      mute-stream: 4.0.0
+      signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 24.12.2
+
+  '@inquirer/core@14.1.0(@types/node@24.12.2)':
+    dependencies:
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@24.12.2)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
@@ -7961,6 +7950,8 @@ snapshots:
 
   '@inquirer/figures@3.0.0': {}
 
+  '@inquirer/figures@3.0.1': {}
+
   '@inquirer/input@7.0.0(@types/node@24.12.2)':
     dependencies:
       '@inquirer/core': 14.0.0(@types/node@24.12.2)
@@ -7992,24 +7983,24 @@ snapshots:
       '@inquirer/input': 7.0.0(@types/node@24.12.2)
       '@inquirer/number': 6.0.0(@types/node@24.12.2)
       '@inquirer/password': 7.0.0(@types/node@24.12.2)
-      '@inquirer/rawlist': 7.0.0(@types/node@24.12.2)
-      '@inquirer/search': 6.0.0(@types/node@24.12.2)
+      '@inquirer/rawlist': 7.0.3(@types/node@24.12.2)
+      '@inquirer/search': 6.1.0(@types/node@24.12.2)
       '@inquirer/select': 7.0.0(@types/node@24.12.2)
     optionalDependencies:
       '@types/node': 24.12.2
 
-  '@inquirer/rawlist@7.0.0(@types/node@24.12.2)':
+  '@inquirer/rawlist@7.0.3(@types/node@24.12.2)':
     dependencies:
-      '@inquirer/core': 14.0.0(@types/node@24.12.2)
-      '@inquirer/type': 5.1.0(@types/node@24.12.2)
+      '@inquirer/core': 14.1.0(@types/node@24.12.2)
+      '@inquirer/type': 5.1.1(@types/node@24.12.2)
     optionalDependencies:
       '@types/node': 24.12.2
 
-  '@inquirer/search@6.0.0(@types/node@24.12.2)':
+  '@inquirer/search@6.1.0(@types/node@24.12.2)':
     dependencies:
-      '@inquirer/core': 14.0.0(@types/node@24.12.2)
-      '@inquirer/figures': 3.0.0
-      '@inquirer/type': 5.1.0(@types/node@24.12.2)
+      '@inquirer/core': 14.1.0(@types/node@24.12.2)
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@24.12.2)
     optionalDependencies:
       '@types/node': 24.12.2
 
@@ -8023,6 +8014,10 @@ snapshots:
       '@types/node': 24.12.2
 
   '@inquirer/type@5.1.0(@types/node@24.12.2)':
+    optionalDependencies:
+      '@types/node': 24.12.2
+
+  '@inquirer/type@5.1.1(@types/node@24.12.2)':
     optionalDependencies:
       '@types/node': 24.12.2
 
@@ -8890,7 +8885,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@sparkjsdev/spark@2.4.0(three@0.187.0)':
+  '@sparkjsdev/spark@2.5.0(three@0.187.0)':
     dependencies:
       three: 0.187.0
 
@@ -8954,6 +8949,8 @@ snapshots:
       svelte2tsx: 0.7.65(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3)
     optionalDependencies:
       typescript: 6.0.3
+
+  '@sveltejs/sv-utils@1.3.0': {}
 
   '@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.0(@typescript-eslint/types@8.76.0))(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.7)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
@@ -9929,7 +9926,7 @@ snapshots:
       '@asamuzakjp/css-color': 4.1.2
       '@csstools/css-syntax-patches-for-csstree': 1.1.1(css-tree@3.1.0)
       css-tree: 3.1.0
-      lru-cache: 11.6.0
+      lru-cache: 11.2.7
 
   csstype@3.1.3: {}
 
@@ -10403,8 +10400,6 @@ snapshots:
 
   github-slugger@2.0.0: {}
 
-  gl-noise@1.6.1: {}
-
   glob-parent@5.1.2:
     dependencies:
       is-glob: 4.0.3
@@ -10412,11 +10407,6 @@ snapshots:
   glob-parent@6.0.2:
     dependencies:
       is-glob: 4.0.3
-
-  glob@15.0.5:
-    dependencies:
-      minimatch: 11.0.13
-      path-scurry: 4.1.2
 
   globals@16.1.0: {}
 
@@ -10921,7 +10911,9 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.6.0: {}
+  lru-cache@11.2.7: {}
+
+  lru-cache@11.6.8: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -11718,8 +11710,6 @@ snapshots:
       brace-expansion: 1.1.11
     optional: true
 
-  mitt@3.0.1(patch_hash=325af173b7ab05fc16e066f43bc80a68f7fd58ddbfc1d0df37f773af1c79bb42): {}
-
   mlly@1.8.2:
     dependencies:
       acorn: 8.19.2
@@ -11915,8 +11905,6 @@ snapshots:
 
   p-queue@10.0.0: {}
 
-  package-json-from-dist@1.0.1: {}
-
   package-manager-detector@1.10.0: {}
 
   parse-entities@4.0.2:
@@ -11962,8 +11950,6 @@ snapshots:
 
   path-parse@1.0.7:
     optional: true
-
-  path-scurry@4.1.2: {}
 
   pathe@2.0.3: {}
 
@@ -12393,11 +12379,6 @@ snapshots:
       retext-stringify: 4.0.0
       unified: 11.0.5
 
-  rimraf@6.1.5:
-    dependencies:
-      glob: 15.0.5
-      package-json-from-dist: 1.0.1
-
   rolldown@1.4.0:
     dependencies:
       '@oxc-project/types': 0.161.0
@@ -12723,6 +12704,10 @@ snapshots:
   supports-preserve-symlinks-flag@1.0.0:
     optional: true
 
+  sv@1.12.1:
+    dependencies:
+      '@sveltejs/sv-utils': 1.3.0
+
   svelte-check@4.8.0(picomatch@4.0.7)(svelte@5.61.0(@typescript-eslint/types@8.76.0))(typescript@6.0.3):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -12831,12 +12816,6 @@ snapshots:
   thenify@3.3.1:
     dependencies:
       any-promise: 1.3.0
-
-  three-custom-shader-material@6.4.0(react@18.2.0)(three@0.187.0):
-    dependencies:
-      three: 0.187.0
-    optionalDependencies:
-      react: 18.2.0
 
   three-instanced-uniforms-mesh@0.52.4(three@0.187.0):
     dependencies:
@@ -13197,7 +13176,7 @@ snapshots:
       chokidar: 5.0.0
       destr: 2.0.5
       h3: 1.15.11
-      lru-cache: 11.6.0
+      lru-cache: 11.6.8
       node-fetch-native: 1.6.7
       ofetch: 1.5.1
       ufo: 1.6.4

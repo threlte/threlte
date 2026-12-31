@@ -1,6 +1,6 @@
 {
   "name": "@threlte/flex",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "author": "Grischa Erbe <hello@legrisch.com> (https://legrisch.com)",
   "license": "MIT",
   "description": "Components to easily use the flexbox spec with Threlte",
@@ -12,7 +12,7 @@
     "check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "cleanup": "rimraf node_modules .svelte-kit dist"
+    "cleanup": "node -e \"for (const p of ['node_modules','.svelte-kit','dist']) require('node:fs').rmSync(p, { recursive: true, force: true })\""
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
@@ -30,7 +30,6 @@
     "prettier": "catalog:",
     "prettier-plugin-svelte": "catalog:",
     "publint": "catalog:",
-    "rimraf": "catalog:",
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "three": "catalog:",
@@ -39,7 +38,6 @@
     "vite": "catalog:"
   },
   "dependencies": {
-    "mitt": "^3.0.1",
     "yoga-layout": "^3.2.1"
   },
   "peerDependencies": {

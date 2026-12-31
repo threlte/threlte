@@ -139,6 +139,9 @@ export const createCollidersFromChildren = (
           break
       }
 
+      // the geometry center is in the mesh's local space
+      offset.multiply(scale).applyQuaternion(rotation)
+
       description
         .setTranslation(
           translation.x + offset.x,
