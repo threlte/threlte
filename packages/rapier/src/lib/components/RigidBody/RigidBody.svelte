@@ -1,17 +1,13 @@
 <script lang="ts">
   import { createParentObject3DContext, useParentObject3D } from '@threlte/core'
   import { untrack } from 'svelte'
-  import { Object3D, Vector3 } from 'three'
+  import { Object3D } from 'three'
   import { useRapier } from '../../hooks/useRapier.js'
   import {
     initializeRigidBodyUserData,
     setInitialRigidBodyState
   } from '../../lib/createPhysicsTasks.js'
-  import {
-    getWorldPosition,
-    getWorldQuaternion,
-    getWorldScale
-  } from '../../lib/getWorldTransforms.js'
+  import { getWorldPosition, getWorldQuaternion } from '../../lib/getWorldTransforms.js'
   import { parseRigidBodyType } from '../../lib/parseRigidBodyType.js'
   import { setParentRigidbodyObject } from '../../lib/rigidBodyObjectContext.js'
   import type { ThrelteRigidBody } from '../../types/types.js'
@@ -83,8 +79,7 @@
   const initPosition = () => {
     object.updateMatrix()
     object.updateWorldMatrix(true, false)
-    const parentWorldScale = object.parent ? getWorldScale(object.parent) : new Vector3(1, 1, 1)
-    const worldPosition = getWorldPosition(object).multiply(parentWorldScale)
+    const worldPosition = getWorldPosition(object)
     const worldQuaternion = getWorldQuaternion(object)
     setInitialRigidBodyState(object, worldPosition, worldQuaternion)
     rigidBodyInternal.setTranslation(worldPosition, true)
