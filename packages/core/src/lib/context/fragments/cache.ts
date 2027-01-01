@@ -53,13 +53,8 @@ export const createCacheContext = () => {
     // The caller holds the original `promise` and will see the rejection through
     // it — re-throwing here would create a separate unhandled rejected promise.
     promise.catch(() => {
-      for (let i = 0; i < items.length; i++) {
-        const entry = items[i]
-        if (shallowEqualArrays(keys, entry.keys)) {
-          items.splice(i, 1)
-          break
-        }
-      }
+      const index = items.findIndex((entry) => entry.promise === promise)
+      if (index !== -1) items.splice(index, 1)
     })
 
     // If no match was found, create a new entry

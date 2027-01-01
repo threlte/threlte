@@ -241,7 +241,7 @@ describe('DAG', () => {
     expect(newActualTasksOrder).toEqual(newExpectedStagesOrder)
   })
 
-  test('stress test', () => {
+  test('runs tasks in order across stages with mixed before and after dependencies', () => {
     let i = 0
 
     const scheduler = new Scheduler()
@@ -320,9 +320,11 @@ describe('DAG', () => {
     })
 
     scheduler.run(0)
+
+    expect(i).toBe(8)
   })
 
-  test('stress test II', () => {
+  test('orders stages that reference stages created later', () => {
     const scheduler = new Scheduler()
 
     enum Stages {
@@ -349,7 +351,8 @@ describe('DAG', () => {
       after: Stages.render
     })
     scheduler.createStage(Stages.afterSomeOther, {
-      after: Stages.someOther
+      after: Stages.someOther,
+      before: Stages.render
     })
     scheduler.createStage(Stages.someOther, {
       after: Stages.default,
@@ -375,34 +378,33 @@ describe('DAG', () => {
     scheduler.run(0)
   })
 
-  it('receives event notitifactions on stages and tasks', () => {
+  it('receives event notifications on stages and tasks', () => {
     const scheduler = new Scheduler()
 
-    let receivedStageAdded = false
-    let receivedStageRemoved = false
-    scheduler.on('node:added', () => {
-      receivedStageAdded = true
-    })
-    scheduler.on('node:removed', () => {
-      receivedStageRemoved = true
-    })
+    const stageEvents: unknown[] = []
+    scheduler.on('node:added', (event) => stageEvents.push(['added', event]))
+    scheduler.on('node:removed', (event) => stageEvents.push(['removed', event]))
     const stage = scheduler.createStage('stage')
-    let receivedTaskAdded = false
-    let receivedTaskRemoved = false
-    stage.on('node:added', () => {
-      receivedTaskAdded = true
-    })
-    stage.on('node:removed', () => {
-      receivedTaskRemoved = true
-    })
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    stage.createTask('task', () => {})
-    stage.removeTask('task')
+
+    const taskEvents: unknown[] = []
+    stage.on('node:added', (event) => taskEvents.push(['added', event]))
+    stage.on('node:removed', (event) => taskEvents.push(['removed', event]))
+    const first = stage.createTask('first', () => {})
+    const second = stage.createTask('second', () => {}, { after: 'first' })
+    stage.removeTask('second')
+    stage.removeTask('first')
     scheduler.removeStage('stage')
-    expect(receivedStageAdded).toBe(true)
-    expect(receivedStageRemoved).toBe(true)
-    expect(receivedTaskAdded).toBe(true)
-    expect(receivedTaskRemoved).toBe(true)
+
+    expect(stageEvents).toEqual([
+      ['added', { key: 'stage', type: 'isolated', value: stage }],
+      ['removed', { key: 'stage', type: 'isolated' }]
+    ])
+    expect(taskEvents).toEqual([
+      ['added', { key: 'first', type: 'isolated', value: first }],
+      ['added', { key: 'second', type: 'connected', value: second }],
+      ['removed', { key: 'second', type: 'connected' }],
+      ['removed', { key: 'first', type: 'isolated' }]
+    ])
   })
 
   it('throws when adding a duplicate task key', () => {
